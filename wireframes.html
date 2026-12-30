@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframes | MeetIntelli AI</title>
+<meta name="description" content="MeetIntelli AI: all 27 screens as wireframes on one board.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="doc wf-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>MeetIntelli AI</span></a>
+  <nav class="site-nav" aria-label="Documents">
+    <a href="index.html">Sitemap</a><a href="presentation.html">Presentation</a><a href="srd.html">SRD</a><a href="architecture.html">Architecture</a><a href="wireframes.html" class="is-active" aria-current="page">Wireframes</a>
+  </nav>
+  <a class="btn btn-primary btn-s site-cta" href="prototype/sign-in.html">Open prototype</a>
+</header>
+<main id="main">
+<div class="wrap">
+<header class="page-head">
+  <p class="kicker"><img src="assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37"><span>MeetIntelli AI</span></p>
+  <h1 class="d-title">Wireframes</h1>
+  <p class="d-lead">All 27 screens on one board. Open any screen to see it full size, as a wireframe or as the finished prototype, with numbered notes that explain it.</p>
+  <p class="d-meta"><span>27 screens in 10 groups</span><span>Names, clients and figures inside the screens are sample data</span></p>
+</header>
+</div>
+
+<section class="wrap d-sec" id="notation">
+  <h2 class="d-h2">How to read them</h2>
+  <ul class="notation">
+    <li><span class="nt-sample"><span class="nt-wire"><i></i><i></i><i></i></span></span><div><b>Wireframe view</b><span>Grey boxes show the layout and the content, without colours or branding.</span></div></li>
+    <li><span class="nt-sample"><b class="pin" title="Note 1">1</b></span><div><b>Numbered note</b><span>An orange number on a screen matches a note in the panel beside it.</span></div></li>
+    <li><span class="nt-sample"><mark class="voice">spoken words</mark></span><div><b>Highlighter</b><span>Marks words that were actually said in a meeting. This is the evidence.</span></div></li>
+    <li><span class="nt-sample"><span class="tag tag-ai">AI draft</span></span><div><b>Dashed label</b><span>Written by the AI and not yet approved by a person.</span></div></li>
+    <li><span class="nt-sample"><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 2</span></span><div><b>Stage bars</b><span>The delivery stage in which a screen or feature arrives: 1 capture and confirm, 2 track and alert, 3 grow and protect.</span></div></li>
+    <li><span class="nt-sample"><a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a></span><div><b>Feature number</b><span>Opens the requirement in the SRD.</span></div></li>
+  </ul>
+  <p class="keys"><span><kbd>←</kbd><kbd>→</kbd>previous and next screen</span><span><kbd>W</kbd>switch between wireframe and prototype</span><span><kbd>N</kbd>notes on or off</span></p>
+</section>
+
+<section class="wrap d-sec" id="path">
+  <h2 class="d-h2">Suggested demo path</h2>
+  <p class="d-sub">10 screens that tell the story in order: one client call, from the live meeting to the confirmed record and the tickets.</p>
+  <ol class="wf-path"><li><a href="prototype/home.html"><span class="wf-n">2</span>Home</a></li><li><a href="prototype/live-meeting.html"><span class="wf-n">5</span>Live meeting</a></li><li><a href="prototype/review.html"><span class="wf-n">6</span>Review and approve</a></li><li><a href="prototype/client-email.html"><span class="wf-n">7</span>Confirmation email</a></li><li><a href="prototype/client-confirmed.html"><span class="wf-n">8</span>Confirmation page</a></li><li><a href="prototype/decision-detail.html"><span class="wf-n">13</span>Decision and evidence</a></li><li><a href="prototype/decision-changes.html"><span class="wf-n">14</span>Decision changes</a></li><li><a href="prototype/action-items.html"><span class="wf-n">15</span>Action items</a></li><li><a href="prototype/create-tickets.html"><span class="wf-n">16</span>Create tickets</a></li><li><a href="prototype/ask-ai.html"><span class="wf-n">17</span>Ask AI</a></li></ol>
+</section>
+
+<section class="wrap d-sec" id="board">
+  <div class="board-head">
+    <div><h2 class="d-h2">Wireframe board</h2><p class="d-sub">Grouped the same way as the <a href="index.html#screens">sitemap</a>.</p></div>
+    <fieldset class="viewswitch">
+      <legend class="vh">Show the screens as</legend>
+      <label><input type="radio" name="wfview" value="wire" checked><span>Wireframes</span></label>
+      <label><input type="radio" name="wfview" value="ui"><span>Prototype look</span></label>
+    </fieldset>
+  </div>
+  <div class="board">
+    <section class="wf-group" id="g-start">
+      <h3 class="wf-group-head"><span>Start</span><small>2 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-sign-in">
+        <a class="wf-shot" href="prototype/sign-in.html?view=wire&amp;notes=1" title="Open screen 1 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/sign-in-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 1, Sign in">
+          <img class="wf-img-ui" src="assets/img/screens/sign-in.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 1, Sign in">
+        </a>
+        <div class="wf-head"><span class="wf-n">1</span><h4>Sign in</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">Staff sign in with the company account.</p>
+        <div class="wf-foot">
+          <span class="chips"></span>
+          <span class="wf-links"><a href="prototype/sign-in.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/sign-in.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-home">
+        <a class="wf-shot" href="prototype/home.html?view=wire&amp;notes=1" title="Open screen 2 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/home-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 2, Home">
+          <img class="wf-img-ui" src="assets/img/screens/home.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 2, Home">
+        </a>
+        <div class="wf-head"><span class="wf-n">2</span><h4>Home</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">What needs the project manager today.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-05" title="Action item extraction">F-05</a> <a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a> <a class="fchip" href="srd.html#f-10" title="Contract scope detection">F-10</a> <a class="fchip" href="srd.html#f-14" title="New-work opportunities">F-14</a></span>
+          <span class="wf-links"><a href="prototype/home.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/home.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-meeting">
+      <h3 class="wf-group-head"><span>Run a meeting</span><small>4 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-meetings">
+        <a class="wf-shot" href="prototype/meetings.html?view=wire&amp;notes=1" title="Open screen 3 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/meetings-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 3, Meetings">
+          <img class="wf-img-ui" src="assets/img/screens/meetings.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 3, Meetings">
+        </a>
+        <div class="wf-head"><span class="wf-n">3</span><h4>Meetings</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">Every recorded meeting in one list.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-01" title="AI meeting transcription">F-01</a> <a class="fchip" href="srd.html#f-07" title="Project-based organization">F-07</a></span>
+          <span class="wf-links"><a href="prototype/meetings.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/meetings.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-new-meeting">
+        <a class="wf-shot" href="prototype/new-meeting.html?view=wire&amp;notes=1" title="Open screen 4 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/new-meeting-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 4, New meeting">
+          <img class="wf-img-ui" src="assets/img/screens/new-meeting.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 4, New meeting">
+        </a>
+        <div class="wf-head"><span class="wf-n">4</span><h4>New meeting</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">Start recording a meeting, or upload one.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-01" title="AI meeting transcription">F-01</a> <a class="fchip" href="srd.html#f-02" title="Multilingual transcription">F-02</a> <a class="fchip" href="srd.html#f-07" title="Project-based organization">F-07</a></span>
+          <span class="wf-links"><a href="prototype/new-meeting.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/new-meeting.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-live-meeting">
+        <a class="wf-shot" href="prototype/live-meeting.html?view=wire&amp;notes=1" title="Open screen 5 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/live-meeting-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 5, Live meeting">
+          <img class="wf-img-ui" src="assets/img/screens/live-meeting.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 5, Live meeting">
+        </a>
+        <div class="wf-head"><span class="wf-n">5</span><h4>Live meeting</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">What the project manager sees while the call is running.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-01" title="AI meeting transcription">F-01</a> <a class="fchip" href="srd.html#f-02" title="Multilingual transcription">F-02</a> <a class="fchip" href="srd.html#f-08" title="Live in-meeting AI query">F-08</a> <a class="fchip" href="srd.html#f-10" title="Contract scope detection">F-10</a> <a class="fchip" href="srd.html#f-14" title="New-work opportunities">F-14</a></span>
+          <span class="wf-links"><a href="prototype/live-meeting.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/live-meeting.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-review">
+        <a class="wf-shot" href="prototype/review.html?view=wire&amp;notes=1" title="Open screen 6 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/review-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 6, Review and approve">
+          <img class="wf-img-ui" src="assets/img/screens/review.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 6, Review and approve">
+        </a>
+        <div class="wf-head"><span class="wf-n">6</span><h4>Review and approve</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">The project manager checks the AI draft before anything is shared.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-03" title="AI meeting summary">F-03</a> <a class="fchip" href="srd.html#f-04" title="Decision extraction">F-04</a> <a class="fchip" href="srd.html#f-05" title="Action item extraction">F-05</a> <a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a> <a class="fchip" href="srd.html#f-11" title="Decision version comparison">F-11</a></span>
+          <span class="wf-links"><a href="prototype/review.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/review.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-client">
+      <h3 class="wf-group-head"><span>Client side, no login</span><small>3 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-client-email">
+        <a class="wf-shot" href="prototype/client-email.html?view=wire&amp;notes=1" title="Open screen 7 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/client-email-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 7, Confirmation email">
+          <img class="wf-img-ui" src="assets/img/screens/client-email.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 7, Confirmation email">
+        </a>
+        <div class="wf-head"><span class="wf-n">7</span><h4>Confirmation email</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">The email the client receives after the project manager approves.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a></span>
+          <span class="wf-links"><a href="prototype/client-email.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/client-email.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-client-confirmed">
+        <a class="wf-shot" href="prototype/client-confirmed.html?view=wire&amp;notes=1" title="Open screen 8 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/client-confirmed-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 8, Confirmation page">
+          <img class="wf-img-ui" src="assets/img/screens/client-confirmed.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 8, Confirmation page">
+        </a>
+        <div class="wf-head"><span class="wf-n">8</span><h4>Confirmation page</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">What the client sees after clicking Confirm.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a> <a class="fchip" href="srd.html#f-15" title="Evidence-backed client approval">F-15</a></span>
+          <span class="wf-links"><a href="prototype/client-confirmed.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/client-confirmed.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-client-change">
+        <a class="wf-shot" href="prototype/client-change.html?view=wire&amp;notes=1" title="Open screen 9 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/client-change-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 9, Request a change">
+          <img class="wf-img-ui" src="assets/img/screens/client-change.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 9, Request a change">
+        </a>
+        <div class="wf-head"><span class="wf-n">9</span><h4>Request a change</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">The client disagrees with one decision.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a></span>
+          <span class="wf-links"><a href="prototype/client-change.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/client-change.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-record">
+      <h3 class="wf-group-head"><span>Meeting record</span><small>2 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-meeting-summary">
+        <a class="wf-shot" href="prototype/meeting-summary.html?view=wire&amp;notes=1" title="Open screen 10 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/meeting-summary-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 10, Meeting summary">
+          <img class="wf-img-ui" src="assets/img/screens/meeting-summary.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 10, Meeting summary">
+        </a>
+        <div class="wf-head"><span class="wf-n">10</span><h4>Meeting summary</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">The finished record of one meeting.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-03" title="AI meeting summary">F-03</a> <a class="fchip" href="srd.html#f-04" title="Decision extraction">F-04</a> <a class="fchip" href="srd.html#f-05" title="Action item extraction">F-05</a></span>
+          <span class="wf-links"><a href="prototype/meeting-summary.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/meeting-summary.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-meeting-transcript">
+        <a class="wf-shot" href="prototype/meeting-transcript.html?view=wire&amp;notes=1" title="Open screen 11 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/meeting-transcript-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 11, Transcript">
+          <img class="wf-img-ui" src="assets/img/screens/meeting-transcript.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 11, Transcript">
+        </a>
+        <div class="wf-head"><span class="wf-n">11</span><h4>Transcript</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">Who said what, and when.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-01" title="AI meeting transcription">F-01</a> <a class="fchip" href="srd.html#f-02" title="Multilingual transcription">F-02</a> <a class="fchip" href="srd.html#f-04" title="Decision extraction">F-04</a> <a class="fchip" href="srd.html#f-05" title="Action item extraction">F-05</a></span>
+          <span class="wf-links"><a href="prototype/meeting-transcript.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/meeting-transcript.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-decisions">
+      <h3 class="wf-group-head"><span>Decisions</span><small>3 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-decisions">
+        <a class="wf-shot" href="prototype/decisions.html?view=wire&amp;notes=1" title="Open screen 12 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/decisions-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 12, Decisions">
+          <img class="wf-img-ui" src="assets/img/screens/decisions.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 12, Decisions">
+        </a>
+        <div class="wf-head"><span class="wf-n">12</span><h4>Decisions</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">One log of every decision, across all projects.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-04" title="Decision extraction">F-04</a> <a class="fchip" href="srd.html#f-07" title="Project-based organization">F-07</a> <a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a> <a class="fchip" href="srd.html#f-11" title="Decision version comparison">F-11</a></span>
+          <span class="wf-links"><a href="prototype/decisions.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/decisions.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-decision-detail">
+        <a class="wf-shot" href="prototype/decision-detail.html?view=wire&amp;notes=1" title="Open screen 13 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/decision-detail-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 13, Decision and evidence">
+          <img class="wf-img-ui" src="assets/img/screens/decision-detail.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 13, Decision and evidence">
+        </a>
+        <div class="wf-head"><span class="wf-n">13</span><h4>Decision and evidence</h4><span class="stage-mark" data-n="3" title="Delivery stage 3"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 3</span></span></div>
+        <p class="wf-purpose">One decision with the proof behind it.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-15" title="Evidence-backed client approval">F-15</a> <a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a> <a class="fchip" href="srd.html#f-06" title="Decision-to-task automation">F-06</a></span>
+          <span class="wf-links"><a href="prototype/decision-detail.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/decision-detail.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-decision-changes">
+        <a class="wf-shot" href="prototype/decision-changes.html?view=wire&amp;notes=1" title="Open screen 14 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/decision-changes-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 14, Decision changes">
+          <img class="wf-img-ui" src="assets/img/screens/decision-changes.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 14, Decision changes">
+        </a>
+        <div class="wf-head"><span class="wf-n">14</span><h4>Decision changes</h4><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span></div>
+        <p class="wf-purpose">An earlier decision compared with the one that replaced it.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-11" title="Decision version comparison">F-11</a></span>
+          <span class="wf-links"><a href="prototype/decision-changes.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/decision-changes.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-actions">
+      <h3 class="wf-group-head"><span>Action items</span><small>2 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-action-items">
+        <a class="wf-shot" href="prototype/action-items.html?view=wire&amp;notes=1" title="Open screen 15 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/action-items-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 15, Action items">
+          <img class="wf-img-ui" src="assets/img/screens/action-items.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 15, Action items">
+        </a>
+        <div class="wf-head"><span class="wf-n">15</span><h4>Action items</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">Commitments from meetings, tracked until done.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-05" title="Action item extraction">F-05</a> <a class="fchip" href="srd.html#f-06" title="Decision-to-task automation">F-06</a></span>
+          <span class="wf-links"><a href="prototype/action-items.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/action-items.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-create-tickets">
+        <a class="wf-shot" href="prototype/create-tickets.html?view=wire&amp;notes=1" title="Open screen 16 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/create-tickets-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 16, Create tickets">
+          <img class="wf-img-ui" src="assets/img/screens/create-tickets.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 16, Create tickets">
+        </a>
+        <div class="wf-head"><span class="wf-n">16</span><h4>Create tickets</h4><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span></div>
+        <p class="wf-purpose">Turn approved decisions into tickets without retyping.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-06" title="Decision-to-task automation">F-06</a></span>
+          <span class="wf-links"><a href="prototype/create-tickets.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/create-tickets.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-ask">
+      <h3 class="wf-group-head"><span>Ask AI</span><small>1 screen</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-ask-ai">
+        <a class="wf-shot" href="prototype/ask-ai.html?view=wire&amp;notes=1" title="Open screen 17 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/ask-ai-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 17, Ask AI">
+          <img class="wf-img-ui" src="assets/img/screens/ask-ai.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 17, Ask AI">
+        </a>
+        <div class="wf-head"><span class="wf-n">17</span><h4>Ask AI</h4><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span></div>
+        <p class="wf-purpose">Ask about any past meeting or decision.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-12" title="AI meeting chatbot">F-12</a></span>
+          <span class="wf-links"><a href="prototype/ask-ai.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/ask-ai.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-projects">
+      <h3 class="wf-group-head"><span>Projects and scope</span><small>4 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-projects">
+        <a class="wf-shot" href="prototype/projects.html?view=wire&amp;notes=1" title="Open screen 18 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/projects-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 18, Projects">
+          <img class="wf-img-ui" src="assets/img/screens/projects.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 18, Projects">
+        </a>
+        <div class="wf-head"><span class="wf-n">18</span><h4>Projects</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">All projects, each with its meetings and decisions.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-07" title="Project-based organization">F-07</a></span>
+          <span class="wf-links"><a href="prototype/projects.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/projects.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-project-overview">
+        <a class="wf-shot" href="prototype/project-overview.html?view=wire&amp;notes=1" title="Open screen 19 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/project-overview-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 19, Project overview">
+          <img class="wf-img-ui" src="assets/img/screens/project-overview.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 19, Project overview">
+        </a>
+        <div class="wf-head"><span class="wf-n">19</span><h4>Project overview</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">Everything about one project on one page.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-07" title="Project-based organization">F-07</a></span>
+          <span class="wf-links"><a href="prototype/project-overview.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/project-overview.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-contract-scope">
+        <a class="wf-shot" href="prototype/contract-scope.html?view=wire&amp;notes=1" title="Open screen 20 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/contract-scope-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 20, Contract and scope">
+          <img class="wf-img-ui" src="assets/img/screens/contract-scope.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 20, Contract and scope">
+        </a>
+        <div class="wf-head"><span class="wf-n">20</span><h4>Contract and scope</h4><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span></div>
+        <p class="wf-purpose">The contract, and every client request checked against it.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-10" title="Contract scope detection">F-10</a></span>
+          <span class="wf-links"><a href="prototype/contract-scope.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/contract-scope.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-scope-alert">
+        <a class="wf-shot" href="prototype/scope-alert.html?view=wire&amp;notes=1" title="Open screen 21 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/scope-alert-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 21, Scope alert">
+          <img class="wf-img-ui" src="assets/img/screens/scope-alert.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 21, Scope alert">
+        </a>
+        <div class="wf-head"><span class="wf-n">21</span><h4>Scope alert</h4><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span></div>
+        <p class="wf-purpose">A client request that is outside the contract.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-10" title="Contract scope detection">F-10</a></span>
+          <span class="wf-links"><a href="prototype/scope-alert.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/scope-alert.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-growth">
+      <h3 class="wf-group-head"><span>New business</span><small>3 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-opportunities">
+        <a class="wf-shot" href="prototype/opportunities.html?view=wire&amp;notes=1" title="Open screen 22 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/opportunities-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 22, Opportunities">
+          <img class="wf-img-ui" src="assets/img/screens/opportunities.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 22, Opportunities">
+        </a>
+        <div class="wf-head"><span class="wf-n">22</span><h4>Opportunities</h4><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span></div>
+        <p class="wf-purpose">Possible new work that clients mentioned in meetings.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-14" title="New-work opportunities">F-14</a></span>
+          <span class="wf-links"><a href="prototype/opportunities.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/opportunities.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-proposals">
+        <a class="wf-shot" href="prototype/proposals.html?view=wire&amp;notes=1" title="Open screen 23 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/proposals-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 23, Proposals">
+          <img class="wf-img-ui" src="assets/img/screens/proposals.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 23, Proposals">
+        </a>
+        <div class="wf-head"><span class="wf-n">23</span><h4>Proposals</h4><span class="stage-mark" data-n="3" title="Delivery stage 3"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 3</span></span></div>
+        <p class="wf-purpose">Proposal drafts made from discovery calls.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-13" title="Proposal from a discovery call">F-13</a></span>
+          <span class="wf-links"><a href="prototype/proposals.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/proposals.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-proposal-draft">
+        <a class="wf-shot" href="prototype/proposal-draft.html?view=wire&amp;notes=1" title="Open screen 24 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/proposal-draft-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 24, Proposal draft">
+          <img class="wf-img-ui" src="assets/img/screens/proposal-draft.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 24, Proposal draft">
+        </a>
+        <div class="wf-head"><span class="wf-n">24</span><h4>Proposal draft</h4><span class="stage-mark" data-n="3" title="Delivery stage 3"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 3</span></span></div>
+        <p class="wf-purpose">Scope, hours and price drafted from one discovery call.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-13" title="Proposal from a discovery call">F-13</a></span>
+          <span class="wf-links"><a href="prototype/proposal-draft.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/proposal-draft.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="wf-group" id="g-admin">
+      <h3 class="wf-group-head"><span>Alerts and setup</span><small>3 screens</small></h3>
+      <div class="wf-grid">
+      <article class="wf" id="s-alerts">
+        <a class="wf-shot" href="prototype/alerts.html?view=wire&amp;notes=1" title="Open screen 25 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/alerts-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 25, Alerts">
+          <img class="wf-img-ui" src="assets/img/screens/alerts.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 25, Alerts">
+        </a>
+        <div class="wf-head"><span class="wf-n">25</span><h4>Alerts</h4><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span></div>
+        <p class="wf-purpose">Everything that needs attention, in one place.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-05" title="Action item extraction">F-05</a> <a class="fchip" href="srd.html#f-10" title="Contract scope detection">F-10</a> <a class="fchip" href="srd.html#f-11" title="Decision version comparison">F-11</a> <a class="fchip" href="srd.html#f-14" title="New-work opportunities">F-14</a></span>
+          <span class="wf-links"><a href="prototype/alerts.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/alerts.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-integrations">
+        <a class="wf-shot" href="prototype/integrations.html?view=wire&amp;notes=1" title="Open screen 26 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/integrations-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 26, Integrations">
+          <img class="wf-img-ui" src="assets/img/screens/integrations.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 26, Integrations">
+        </a>
+        <div class="wf-head"><span class="wf-n">26</span><h4>Integrations</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">The calendars, meeting platforms and project tools MeetIntelli connects to.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-01" title="AI meeting transcription">F-01</a> <a class="fchip" href="srd.html#f-06" title="Decision-to-task automation">F-06</a></span>
+          <span class="wf-links"><a href="prototype/integrations.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/integrations.html">Prototype</a></span>
+        </div>
+      </article>
+      <article class="wf" id="s-settings">
+        <a class="wf-shot" href="prototype/settings.html?view=wire&amp;notes=1" title="Open screen 27 as a wireframe with its notes">
+          <img class="wf-img-wire" src="assets/img/screens/settings-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen 27, Settings">
+          <img class="wf-img-ui" src="assets/img/screens/settings.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen 27, Settings">
+        </a>
+        <div class="wf-head"><span class="wf-n">27</span><h4>Settings</h4><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span></div>
+        <p class="wf-purpose">Languages, consent, approvals, alerts and the rate card.</p>
+        <div class="wf-foot">
+          <span class="chips"><a class="fchip" href="srd.html#f-02" title="Multilingual transcription">F-02</a> <a class="fchip" href="srd.html#f-13" title="Proposal from a discovery call">F-13</a> <a class="fchip" href="srd.html#f-14" title="New-work opportunities">F-14</a></span>
+          <span class="wf-links"><a href="prototype/settings.html?view=wire&amp;notes=1">Wireframe</a><a href="prototype/settings.html">Prototype</a></span>
+        </div>
+      </article>
+      </div>
+    </section>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <img src="assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37">
+  <p>Strictly confidential. EchoLogyx Ltd. Version 1.0, 30&nbsp;December&nbsp;2026.</p>
+  <p>Names, clients and figures inside the screens are sample data.</p>
+</footer>
+
+</body>
+</html>

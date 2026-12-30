@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal draft | MeetIntelli AI prototype</title>
+<meta name="description" content="Scope, hours and price drafted from one discovery call.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 24 of 27</span><strong class="pbar-name">Proposal draft</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-13" title="Proposal from a discovery call">F-13</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="proposal-draft.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="proposal-draft.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="proposal-draft.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="proposals.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="alerts.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo" href="home.html"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>MeetIntelli</a>
+    <nav class="nav" aria-label="Main"><a href="home.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="meetings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>Meetings</span></a><a href="projects.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a><a href="decisions.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Decisions</span></a><a href="action-items.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20"/></svg><span>Action items</span></a><a href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg><span>Ask AI</span></a></nav>
+    <div class="nav-label">New business</div>
+    <nav class="nav" aria-label="New business"><a href="opportunities.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Opportunities</span></a><a href="proposals.html" class="is-active" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Proposals</span></a></nav>
+    <div class="side-foot">
+      <nav class="nav" aria-label="Setup"><a href="integrations.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span>Integrations</span></a><a href="settings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+      <div class="side-user"><span class="avatar" title="Farhana Rahman">FR</span><span>Farhana Rahman<small>Project manager</small></span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <a class="top-search" href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Ask about any past meeting or decision</a>
+      <div class="top-right">
+        <a class="icon-btn" href="alerts.html" aria-label="Alerts" title="Alerts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot"></span></a>
+        <a class="btn btn-primary" href="new-meeting.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New meeting</a>
+      </div>
+    </div>
+<div class="page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="proposals.html">Proposals</a><span class="sep">/</span><span>Tidewater Coffee</span></nav>
+  <div class="head"><div class="head-main">
+    <h1 class="title">B2B wholesale ordering portal</h1>
+    <div class="meta"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Tidewater Coffee</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg>Drafted from the discovery call on Wed&nbsp;16&nbsp;Dec, 52 minutes</span><span class="tag tag-ai">AI draft</span></div>
+  </div>
+  <div class="head-actions"><span class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Export PDF</span><a class="btn btn-primary" href="proposals.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Approve and send</a><b class="pin" title="Note 3">3</b></div></div>
+
+  <div class="cols cols-rail">
+    <div>
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">What the client needs</h2><b class="pin" title="Note 1">1</b><span class="sec-note">In the words of Laura Meyer, Operations director</span></div>
+        <div class="rows">
+          <div class="row row-top"><div class="row-main"><div class="row-title">Wholesale customers order online</div><div class="mt-s"><figure class="say"><blockquote>“Our cafés and offices still <mark>order by phone and email. We want them to order online.</mark>”</blockquote><figcaption><span class="who">Laura Meyer</span><span class="ts">00:06:30</span></figcaption></figure></div></div></div>
+          <div class="row row-top"><div class="row-main"><div class="row-title">Each customer sees their own prices</div><div class="mt-s"><figure class="say"><blockquote>“Each wholesale customer has <mark>their own price list.</mark>”</blockquote><figcaption><span class="who">Laura Meyer</span><span class="ts">00:14:05</span></figcaption></figure></div></div></div>
+          <div class="row row-top"><div class="row-main"><div class="row-title">Live before the spring season</div><div class="mt-s"><figure class="say"><blockquote>“We’d like to <mark>go live before the spring season.</mark>”</blockquote><figcaption><span class="who">Laura Meyer</span><span class="ts">00:31:40</span></figcaption></figure></div></div></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Scope, hours and price</h2><b class="pin" title="Note 2">2</b><span class="btn btn-s push"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</span></div>
+        <table class="tbl">
+          <thead><tr><th>Work</th><th class="num">Hours</th><th class="num">Rate</th><th class="num">Price</th><th>Based on</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">Discovery and UX design</td><td class="num">60</td><td class="num">$40</td><td class="num">$2,400</td><td>Rate card: design</td></tr>
+            <tr><td class="strong">Wholesale customer accounts and login</td><td class="num">80</td><td class="num">$45</td><td class="num">$3,600</td><td>B2B Ordering Portal, 2025</td></tr>
+            <tr><td class="strong">Product catalog with customer price lists</td><td class="num">120</td><td class="num">$45</td><td class="num">$5,400</td><td>Wholesale Catalog Rebuild, 2026</td></tr>
+            <tr><td class="strong">Ordering and reorder flow</td><td class="num">140</td><td class="num">$45</td><td class="num">$6,300</td><td>B2B Ordering Portal, 2025</td></tr>
+            <tr><td class="strong">Payment and invoicing</td><td class="num">90</td><td class="num">$45</td><td class="num">$4,050</td><td>B2B Ordering Portal, 2025</td></tr>
+            <tr><td class="strong">QA and launch support</td><td class="num">70</td><td class="num">$30</td><td class="num">$2,100</td><td>Rate card: QA</td></tr>
+            <tr><td class="strong">Project management</td><td class="num">50</td><td class="num">$40</td><td class="num">$2,000</td><td>Rate card: project management</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td class="num">610</td><td></td><td class="num">$25,850</td><td>About 10 weeks</td></tr></tfoot>
+        </table>
+      </section>
+    </div>
+
+    <aside class="rail">
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Where the numbers come from</h2></div>
+        <div class="panel-kicker">Rate card, per hour</div>
+        <dl class="kv">
+          <dt>Design</dt><dd>$40</dd>
+          <dt>Development</dt><dd>$45</dd>
+          <dt>QA</dt><dd>$30</dd>
+          <dt>Project management</dt><dd>$40</dd>
+        </dl>
+        <p class="mt-s"><a href="settings.html#rates">Open the rate card</a></p>
+        <div class="panel-kicker mt-l">Similar past projects</div>
+        <ul class="rail-list">
+          <li>B2B Ordering Portal, 2025<span class="row-sub">640 hours</span></li>
+          <li>Wholesale Catalog Rebuild, 2026<span class="row-sub">580 hours</span></li>
+        </ul>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Not included</h2></div>
+        <ul class="rail-list">
+          <li>Connection to the accounting system</li>
+          <li>Product photos and texts</li>
+        </ul>
+        <p class="hint mt-m">The client did not ask for these in the call. Add them if needed.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 24 of 27 <span class="stage-mark" data-n="3" title="Delivery stage 3"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 3</span></div>
+  <h2>Proposal draft</h2>
+  <p class="notes-purpose">Scope, hours and price drafted from one discovery call.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>The client’s needs come from the call, each with its timestamp.</span></li><li><span class="pin">2</span><span>Each line shows where its hours and price come from: the rate card or a similar past project.</span></li><li><span class="pin">3</span><span>A person edits and approves before anything is sent.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-13" title="Proposal from a discovery call">F-13</a><span>Proposal from a discovery call</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="proposals.html">23. Proposals</a></li><li><a href="settings.html">27. Settings</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetings | MeetIntelli AI prototype</title>
+<meta name="description" content="Every recorded meeting in one list.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 3 of 27</span><strong class="pbar-name">Meetings</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-01" title="AI meeting transcription">F-01</a><a class="fchip" href="../srd.html#f-07" title="Project-based organization">F-07</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="meetings.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="meetings.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="meetings.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="home.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="new-meeting.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo" href="home.html"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>MeetIntelli</a>
+    <nav class="nav" aria-label="Main"><a href="home.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="meetings.html" class="is-active" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>Meetings</span></a><a href="projects.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a><a href="decisions.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Decisions</span></a><a href="action-items.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20"/></svg><span>Action items</span></a><a href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg><span>Ask AI</span></a></nav>
+    <div class="nav-label">New business</div>
+    <nav class="nav" aria-label="New business"><a href="opportunities.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Opportunities</span></a><a href="proposals.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Proposals</span></a></nav>
+    <div class="side-foot">
+      <nav class="nav" aria-label="Setup"><a href="integrations.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span>Integrations</span></a><a href="settings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+      <div class="side-user"><span class="avatar" title="Farhana Rahman">FR</span><span>Farhana Rahman<small>Project manager</small></span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <a class="top-search" href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Ask about any past meeting or decision</a>
+      <div class="top-right">
+        <a class="icon-btn" href="alerts.html" aria-label="Alerts" title="Alerts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot"></span></a>
+        <a class="btn btn-primary" href="new-meeting.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New meeting</a>
+      </div>
+    </div>
+<div class="page">
+  <div class="head"><div class="head-main">
+    <h1 class="title">Meetings<b class="pin" title="Note 1">1</b></h1>
+    <p class="sub">Client calls, team and project meetings, one-to-ones, onboarding sessions and interviews.</p>
+  </div></div>
+
+  <div class="filters">
+    <span class="select">Project <b>All</b></span>
+    <span class="select">Type <b>All</b></span>
+    <span class="select">Status <b>All</b></span>
+    <span class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Search meetings</span>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>Meeting</th><th>Project<b class="pin" title="Note 2">2</b></th><th>When</th><th>Language<b class="pin" title="Note 3">3</b></th><th>Captured</th><th>Status<b class="pin" title="Note 4">4</b></th></tr></thead>
+    <tbody>
+      <tr><td><a class="strong" href="live-meeting.html">Weekly client call</a><span class="cell-sub">Client call</span></td><td>Checkout Redesign<span class="cell-sub">Harbor &amp; Pine</span></td><td class="nowrap">Today, 15:00</td><td>English</td><td class="muted">In progress</td><td><span class="pill pill-live">Live</span></td></tr>
+      <tr><td><a class="strong" href="meeting-summary.html">Sprint review</a><span class="cell-sub">Project meeting</span></td><td>CRO Dashboard<span class="cell-sub">Internal product</span></td><td class="nowrap">Today, 11:00<span class="cell-sub">38 min</span></td><td>Bengali + English</td><td>2 decisions, 3 action items</td><td><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed</span></td></tr>
+      <tr><td><span class="strong">Interview: frontend developer</span><span class="cell-sub">Candidate interview</span></td><td>Hiring<span class="cell-sub">Private</span></td><td class="nowrap">Today, 16:30</td><td class="muted">Detect</td><td class="muted">Not started</td><td><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>Upcoming</span></td></tr>
+      <tr><td><a class="strong" href="proposal-draft.html">Discovery call</a><span class="cell-sub">Sales call</span></td><td>Tidewater Coffee<span class="cell-sub">Prospect</span></td><td class="nowrap">Wed&nbsp;16&nbsp;Dec<span class="cell-sub">52 min</span></td><td>English</td><td>Proposal draft</td><td><span class="pill pill-info"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Draft ready</span></td></tr>
+      <tr><td><span class="strong">One-to-one: Farhana and Tanvir</span><span class="cell-sub">One-to-one</span></td><td>Internal<span class="cell-sub">Private</span></td><td class="nowrap">Wed&nbsp;16&nbsp;Dec<span class="cell-sub">25 min</span></td><td>Bengali</td><td>2 action items</td><td><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Approved</span></td></tr>
+      <tr><td><span class="strong">A/B test planning</span><span class="cell-sub">Client call</span></td><td>Subscription Funnel Tests<span class="cell-sub">Bloomwell</span></td><td class="nowrap">Tue&nbsp;15&nbsp;Dec<span class="cell-sub">33 min</span></td><td>English</td><td>1 decision, 2 action items</td><td><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Awaiting client</span></td></tr>
+      <tr><td><span class="strong">Onboarding session: new QA engineer</span><span class="cell-sub">Onboarding</span></td><td>People<span class="cell-sub">Internal</span></td><td class="nowrap">Tue&nbsp;15&nbsp;Dec<span class="cell-sub">44 min</span></td><td>Bengali + English</td><td>Summary, 5 action items</td><td><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Approved</span></td></tr>
+      <tr><td><span class="strong">Sprint planning</span><span class="cell-sub">Project meeting</span></td><td>CRO Dashboard<span class="cell-sub">Internal product</span></td><td class="nowrap">Mon&nbsp;14&nbsp;Dec<span class="cell-sub">52 min</span></td><td>Bengali + English</td><td>1 decision, 6 action items</td><td><span class="pill pill-bad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>Change requested</span></td></tr>
+      <tr><td><span class="strong">Weekly client call</span><span class="cell-sub">Client call</span></td><td>Checkout Redesign<span class="cell-sub">Harbor &amp; Pine</span></td><td class="nowrap">Thu&nbsp;10&nbsp;Dec<span class="cell-sub">41 min</span></td><td>English</td><td>1 decision, 3 action items</td><td><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed</span></td></tr>
+      <tr><td><span class="strong">Weekly client call</span><span class="cell-sub">Client call</span></td><td>Checkout Redesign<span class="cell-sub">Harbor &amp; Pine</span></td><td class="nowrap">Thu&nbsp;3&nbsp;Dec<span class="cell-sub">47 min</span></td><td>English</td><td>3 decisions, 4 action items</td><td><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed</span></td></tr>
+    </tbody>
+  </table>
+  <p class="more">Showing the latest 10 of 32 meetings. <span class="btn btn-s">Show more</span></p>
+</div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 3 of 27 <span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 1</span></div>
+  <h2>Meetings</h2>
+  <p class="notes-purpose">Every recorded meeting in one list.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>All meeting types in one place: client calls, sprint meetings, one-to-ones, onboarding and interviews.</span></li><li><span class="pin">2</span><span>Each meeting is filed under a project.</span></li><li><span class="pin">3</span><span>The spoken language is detected for each meeting.</span></li><li><span class="pin">4</span><span>Status shows where the record stands, from Live to Confirmed.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-01" title="AI meeting transcription">F-01</a><span>AI meeting transcription</span></li><li><a class="fchip" href="../srd.html#f-07" title="Project-based organization">F-07</a><span>Project-based organization</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="live-meeting.html">5. Live meeting</a></li><li><a href="meeting-summary.html">10. Meeting summary</a></li><li><a href="new-meeting.html">4. New meeting</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

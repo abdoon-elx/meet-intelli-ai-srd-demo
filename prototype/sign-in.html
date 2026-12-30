@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | MeetIntelli AI prototype</title>
+<meta name="description" content="Staff sign in with the company account.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 1 of 27</span><strong class="pbar-name">Sign in</strong>
+  <span class="pbar-feats"></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="sign-in.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="sign-in.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="sign-in.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step is-off" href="sign-in.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="home.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="signin">
+  <div class="signin-form">
+    <div class="brandline"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>MeetIntelli</span></div>
+    <h1 class="title mt-xl">Sign in<b class="pin" title="Note 1">1</b></h1>
+    <p class="sub">Use your Echologyx work account.</p>
+    <div class="stack mt-l">
+      <a class="btn" href="home.html"><span class="brand-tile">G</span>Continue with Google</a>
+      <a class="btn" href="home.html"><span class="brand-tile">M</span>Continue with Microsoft</a>
+    </div>
+    <div class="signin-or">or</div>
+    <label class="f-label" for="email">Work email</label>
+    <input class="input" id="email" type="email" placeholder="name@company.com" autocomplete="off">
+    <a class="btn btn-primary mt-m" href="home.html">Email me a sign-in link</a>
+    <p class="hint mt-xl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg>Clients do not need an account. They confirm decisions from the email we send them. <a href="client-email.html">See the client email</a><b class="pin" title="Note 2">2</b></p>
+  </div>
+  <div class="signin-side">
+    <div class="signin-lines"><span>What was agreed.</span><span>What changed.</span><span>Who does what next.</span></div>
+    <p>Every meeting ends with a short record that the client has confirmed.</p>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 1 of 27 <span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 1</span></div>
+  <h2>Sign in</h2>
+  <p class="notes-purpose">Staff sign in with the company account.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>Single sign-on with the company account. There is no separate password to remember.</span></li><li><span class="pin">2</span><span>Clients never sign in. They act from the email we send them.</span></li></ol>
+  
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="home.html">2. Home</a></li><li><a href="client-email.html">7. Confirmation email</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

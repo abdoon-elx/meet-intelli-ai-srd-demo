@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create tickets | MeetIntelli AI prototype</title>
+<meta name="description" content="Turn approved decisions into tickets without retyping.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 16 of 27</span><strong class="pbar-name">Create tickets</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-06" title="Decision-to-task automation">F-06</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="create-tickets.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="create-tickets.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="create-tickets.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="action-items.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="ask-ai.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo" href="home.html"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>MeetIntelli</a>
+    <nav class="nav" aria-label="Main"><a href="home.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="meetings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>Meetings</span></a><a href="projects.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a><a href="decisions.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Decisions</span></a><a href="action-items.html" class="is-active" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20"/></svg><span>Action items</span></a><a href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg><span>Ask AI</span></a></nav>
+    <div class="nav-label">New business</div>
+    <nav class="nav" aria-label="New business"><a href="opportunities.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Opportunities</span></a><a href="proposals.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Proposals</span></a></nav>
+    <div class="side-foot">
+      <nav class="nav" aria-label="Setup"><a href="integrations.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span>Integrations</span></a><a href="settings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+      <div class="side-user"><span class="avatar" title="Farhana Rahman">FR</span><span>Farhana Rahman<small>Project manager</small></span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <a class="top-search" href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Ask about any past meeting or decision</a>
+      <div class="top-right">
+        <a class="icon-btn" href="alerts.html" aria-label="Alerts" title="Alerts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot"></span></a>
+        <a class="btn btn-primary" href="new-meeting.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New meeting</a>
+      </div>
+    </div>
+<div class="page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="action-items.html">Action items</a><span class="sep">/</span><span>Create tickets</span></nav>
+  <div class="head"><div class="head-main">
+    <h1 class="title">Create tickets</h1>
+    <div class="meta"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg>Weekly client call, Thu&nbsp;17&nbsp;Dec</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Checkout Redesign, Harbor &amp; Pine</span></div>
+  </div></div>
+
+  <div class="cols cols-rail">
+    <div>
+      <div class="f-row">
+        <div class="f-label">Send to<b class="pin" title="Note 1">1</b></div>
+        <div class="radio-cards">
+          <div class="radio-card is-on"><strong><span class="radio is-on"></span>CRO Dashboard</strong><span class="desc">Echologyx’s own tool, selected by default. Project CHK.</span></div>
+          <div class="radio-card"><strong><span class="radio"></span>Trello</strong><span class="desc">Used by Subscription Funnel Tests.</span></div>
+          <div class="radio-card"><strong><span class="radio"></span>Jira</strong><span class="desc">For projects whose client works in Jira.</span></div>
+        </div>
+        <p class="help">Each project can use a different tool. More tools can be connected in <a href="integrations.html">Integrations</a>.</p>
+      </div>
+
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">New tickets</h2><span class="sec-note">3 of 4 action items selected</span></div>
+        <table class="tbl">
+          <thead><tr><th></th><th>Ticket</th><th>Assignee</th><th>Due</th><th>Links back to</th></tr></thead>
+          <tbody>
+            <tr><td><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="strong">Send the quote for the Klarna integration</td><td><span class="person"><span class="avatar avatar-s" title="Farhana Rahman">FR</span><span class="person-name">Farhana Rahman</span></span></td><td class="nowrap">Mon&nbsp;21&nbsp;Dec</td><td class="nowrap">D-114 <span class="ts">00:21:40</span></td></tr>
+            <tr><td><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="strong">Update the checkout tickets to the single-page&nbsp;layout</td><td><span class="person"><span class="avatar avatar-s" title="Tanvir Ahmed">TA</span><span class="person-name">Tanvir Ahmed</span></span></td><td class="nowrap">Tue&nbsp;22&nbsp;Dec</td><td class="nowrap">D-113 <span class="ts">00:14:55</span></td></tr>
+            <tr><td><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td class="strong">Share the final checkout design file</td><td><span class="person"><span class="avatar avatar-s" title="Nusrat Jahan">NJ</span><span class="person-name">Nusrat Jahan</span></span></td><td class="nowrap">Mon&nbsp;21&nbsp;Dec</td><td class="nowrap">D-112 <span class="ts">00:10:15</span></td></tr>
+            <tr><td><span class="box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td><span class="muted">Send the Klarna merchant account details</span><span class="cell-sub">The client’s own item. It stays in MeetIntelli and goes into the client email.</span></td><td><span class="person"><span class="avatar avatar-client avatar-s" title="Sarah Bennett">SB</span><span class="person-name">Sarah Bennett</span></span></td><td class="nowrap muted">Wed&nbsp;23&nbsp;Dec</td><td class="nowrap muted">Not sent</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Existing tickets to update</h2><b class="pin" title="Note 3">3</b><span class="sec-note">Built on the old three-step decision</span></div>
+        <table class="tbl">
+          <thead><tr><th></th><th>Ticket</th><th>Assignee</th><th>Current status</th><th>Update</th></tr></thead>
+          <tbody>
+            <tr><td><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td><span class="strong">Build step 2: delivery form</span><span class="cell-sub">CHK-214</span></td><td><span class="person"><span class="avatar avatar-s" title="Tanvir Ahmed">TA</span><span class="person-name">Tanvir Ahmed</span></span></td><td><span class="pill pill-info"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>In progress</span></td><td>Add a comment with the new decision and flag the ticket</td></tr>
+            <tr><td><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></td><td><span class="strong">Build step indicator</span><span class="cell-sub">CHK-215</span></td><td><span class="person"><span class="avatar avatar-s" title="Tanvir Ahmed">TA</span><span class="person-name">Tanvir Ahmed</span></span></td><td><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>To do</span></td><td>Add a comment and suggest closing the ticket</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="inline mt-l"><a class="btn btn-primary" href="action-items.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/></svg>Create 3 tickets and update 2</a><a class="btn" href="review.html">Back to review</a></div>
+    </div>
+
+    <aside class="rail">
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">How a ticket will look in the CRO&nbsp;Dashboard</h2><b class="pin" title="Note 2">2</b></div>
+        <div class="panel">
+          <div class="inline"><span class="tag">Task</span><span class="muted">Project CHK</span></div>
+          <div class="strong mt-s" style="font-size:16px;line-height:1.35">Send the quote for the Klarna integration</div>
+          <dl class="kv mt-m">
+            <dt>Assignee</dt><dd>Farhana Rahman</dd>
+            <dt>Due</dt><dd>Mon&nbsp;21&nbsp;Dec&nbsp;2026</dd>
+          </dl>
+          <p class="mt-m" style="font-size:14.5px">Sarah Bennett asked for Klarna as a payment option at checkout. It is outside the contract (section 3.2), so we send a quote.</p>
+          <div class="mt-m"><figure class="say"><blockquote>“That’s outside our current agreement, so <mark>we’ll send you a quote by Monday.</mark>”</blockquote><figcaption><span class="who">Farhana Rahman</span><span class="ts">00:21:40</span></figcaption></figure></div>
+          <p class="hint mt-m"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>Links back to decision D-114 and the transcript in MeetIntelli.</p>
+        </div>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">After the tickets are created</h2></div>
+        <ul class="rail-list">
+          <li>Each assignee is told in the CRO Dashboard.</li>
+          <li>When a ticket is closed in the CRO Dashboard, the action item shows Done here.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 16 of 27 <span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 2</span></div>
+  <h2>Create tickets</h2>
+  <p class="notes-purpose">Turn approved decisions into tickets without retyping.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>Tickets go to the CRO Dashboard by default. A project can use Trello or Jira instead.</span></li><li><span class="pin">2</span><span>Each ticket carries the assignee, the deadline and a link back to the evidence.</span></li><li><span class="pin">3</span><span>Existing tickets built on an old decision are flagged for an update.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-06" title="Decision-to-task automation">F-06</a><span>Decision-to-task automation</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="action-items.html">15. Action items</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

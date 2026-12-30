@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmation email | MeetIntelli AI prototype</title>
+<meta name="description" content="The email the client receives after the project manager approves.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 7 of 27</span><strong class="pbar-name">Confirmation email</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-09" title="Client decision confirmation">F-09</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="client-email.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="client-email.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="client-email.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="review.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="client-confirmed.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="outside">
+  <div class="mail">
+    <div class="mail-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg>Inbox<span class="push">sarah.bennett@harborandpine.example</span></div>
+    <div class="mail-head">
+      <div class="mail-subject">Please confirm: 3 decisions from today’s call (Checkout Redesign)</div>
+      <div class="mail-from"><span class="avatar" title="Farhana Rahman">FR</span><span>Farhana Rahman, Echologyx<small>To Sarah Bennett. Thu&nbsp;17&nbsp;Dec&nbsp;2026, 16:02</small></span><b class="pin" title="Note 1">1</b></div>
+    </div>
+    <div class="mail-body">
+      <p>Hi Sarah,</p>
+      <p>Thank you for today’s call. Here is what we agreed. Please confirm, so the team can start.</p>
+      <div class="mail-list">
+        <div class="mail-item">
+          <span class="mail-n">1</span><h3>New checkout page design approved. The team will proceed with implementation.</h3>
+          <figure class="say"><blockquote>“We’re happy with the <mark>new checkout design. Please go ahead and build it.</mark>”</blockquote><figcaption><span class="who">Your words, at</span><span class="ts">00:09:40</span><b class="pin" title="Note 2">2</b></figcaption></figure>
+        </div>
+        <div class="mail-item">
+          <span class="mail-n">2</span><h3>Checkout becomes a single page with the order summary on the right.</h3>
+          <figure class="say"><blockquote>“Instead of three steps, we’d now like <mark>the whole checkout on one page, with the order summary on the right.</mark>”</blockquote><figcaption><span class="who">Your words, at</span><span class="ts">00:14:10</span></figcaption></figure>
+          <div class="inline"><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Changed</span><span class="muted">This replaces the three-step checkout you confirmed on 4&nbsp;December.</span></div>
+        </div>
+        <div class="mail-item">
+          <span class="mail-n">3</span><h3>Klarna is added to the project scope as a new payment gateway, subject to our quote.</h3>
+          <figure class="say"><blockquote>“<mark>Yes, please add it.</mark> Send me the quote.”</blockquote><figcaption><span class="who">Your words, at</span><span class="ts">00:22:05</span></figcaption></figure>
+          <div class="inline"><span class="muted">Klarna is not in the current contract. You will receive our quote by Monday 21&nbsp;December.</span></div>
+        </div>
+      </div>
+      <div class="mail-cta">
+        <a class="btn btn-primary btn-l" href="client-confirmed.html">Confirm all 3 decisions</a><b class="pin" title="Note 3">3</b>
+        <p class="hint mt-m">No account or password needed. This link is personal to you and works for 14 days.</p>
+        <p class="mt-s"><a href="client-change.html">Something is not right? Request a change</a><b class="pin" title="Note 4">4</b></p>
+      </div>
+      <p class="mt-l"><strong>One thing we need from you:</strong> the Klarna merchant account details, by Wednesday 23&nbsp;December.</p>
+    </div>
+    <div class="mail-foot">Sent with MeetIntelli AI for Echologyx Ltd. The quotes come from the recording of the call, which you agreed to.</div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 7 of 27 <span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 1</span></div>
+  <h2>Confirmation email</h2>
+  <p class="notes-purpose">The email the client receives after the project manager approves.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>Sent only after the project manager has approved.</span></li><li><span class="pin">2</span><span>Each decision shows the client’s own words and the time they were said.</span></li><li><span class="pin">3</span><span>One click confirms everything. No account and no password.</span></li><li><span class="pin">4</span><span>A client who disagrees can ask for a change instead.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-09" title="Client decision confirmation">F-09</a><span>Client decision confirmation</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="client-confirmed.html">8. Confirmation page</a></li><li><a href="client-change.html">9. Request a change</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

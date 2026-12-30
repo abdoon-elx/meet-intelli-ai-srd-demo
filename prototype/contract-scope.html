@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract and scope | MeetIntelli AI prototype</title>
+<meta name="description" content="The contract, and every client request checked against it.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 20 of 27</span><strong class="pbar-name">Contract and scope</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-10" title="Contract scope detection">F-10</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="contract-scope.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="contract-scope.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="contract-scope.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="project-overview.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="scope-alert.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo" href="home.html"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>MeetIntelli</a>
+    <nav class="nav" aria-label="Main"><a href="home.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="meetings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>Meetings</span></a><a href="projects.html" class="is-active" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a><a href="decisions.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Decisions</span></a><a href="action-items.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20"/></svg><span>Action items</span></a><a href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg><span>Ask AI</span></a></nav>
+    <div class="nav-label">New business</div>
+    <nav class="nav" aria-label="New business"><a href="opportunities.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Opportunities</span></a><a href="proposals.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Proposals</span></a></nav>
+    <div class="side-foot">
+      <nav class="nav" aria-label="Setup"><a href="integrations.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span>Integrations</span></a><a href="settings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+      <div class="side-user"><span class="avatar" title="Farhana Rahman">FR</span><span>Farhana Rahman<small>Project manager</small></span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <a class="top-search" href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Ask about any past meeting or decision</a>
+      <div class="top-right">
+        <a class="icon-btn" href="alerts.html" aria-label="Alerts" title="Alerts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot"></span></a>
+        <a class="btn btn-primary" href="new-meeting.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New meeting</a>
+      </div>
+    </div>
+<div class="page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span class="sep">/</span><span>Checkout Redesign</span></nav>
+  <div class="head"><div class="head-main">
+    <h1 class="title">Checkout Redesign</h1>
+    <div class="meta"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Harbor &amp; Pine</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/></svg>CRO Dashboard, project CHK</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Started 2&nbsp;Nov&nbsp;2026</span><span class="avatars"><span class="avatar avatar-client" title="Sarah Bennett">SB</span><span class="avatar avatar-client" title="Daniel Reid">DR</span><span class="avatar" title="Farhana Rahman">FR</span><span class="avatar" title="Tanvir Ahmed">TA</span><span class="avatar" title="Nusrat Jahan">NJ</span><span class="avatar" title="Imran Hossain">IH</span></span></div>
+  </div></div>
+  <nav class="tabs" aria-label="Sections"><a href="project-overview.html">Overview</a><a href="meetings.html">Meetings<span class="tab-n">7</span></a><a href="decisions.html">Decisions<span class="tab-n">12</span></a><a href="action-items.html">Action items<span class="tab-n">4</span></a><a href="contract-scope.html" class="is-active" aria-current="page">Contract and scope</a></nav>
+  <div class="cols cols-rail">
+    <div>
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Contract</h2><b class="pin" title="Note 1">1</b></div>
+        <div class="panel">
+          <div class="inline">
+            <span class="row-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
+            <span><span class="strong">Harbor-Pine-Statement-of-Work-v1.2.pdf</span><span class="row-sub">Signed 2&nbsp;Nov&nbsp;2026. 18 pages. Uploaded by Farhana Rahman.</span></span>
+            <span class="push inline"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>14 scope items read</span><span class="btn btn-s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Upload a new version</span></span>
+          </div>
+        </div>
+        <table class="tbl mt-m">
+          <thead><tr><th>Section</th><th>What the contract covers</th></tr></thead>
+          <tbody>
+            <tr><td class="nowrap muted">3.1</td><td>Redesign of the cart and checkout pages, for desktop and mobile</td></tr>
+            <tr><td class="nowrap muted">3.2</td><td>Payments: card payments through Stripe, and PayPal</td></tr>
+            <tr><td class="nowrap muted">3.3</td><td>Guest checkout and account checkout</td></tr>
+            <tr><td class="nowrap muted">3.4</td><td>Order confirmation page and emails</td></tr>
+            <tr><td class="nowrap muted">3.5</td><td>Two rounds of design revisions</td></tr>
+            <tr><td class="nowrap muted">6.2</td><td>New integrations and features that are not listed in section 3 are quoted separately</td></tr>
+          </tbody>
+        </table>
+        <p class="more">Showing 6 of 14 scope items. <span class="btn btn-s">Show all</span></p>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Client requests checked against the contract</h2><b class="pin" title="Note 2">2</b></div>
+        <table class="tbl">
+          <thead><tr><th>Request</th><th>Heard in</th><th>Result</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td><a class="strong" href="scope-alert.html">Add Klarna as a payment option</a><span class="cell-sub">Section 3.2 lists Stripe and PayPal only.</span></td><td class="nowrap">Thu&nbsp;17&nbsp;Dec<span class="cell-sub"><span class="ts">00:21:05</span></span></td><td><span class="pill pill-bad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>Out of scope</span></td><td>Quote suggested: $1,620<span class="cell-sub"><a href="scope-alert.html">Review the alert</a></span></td></tr>
+            <tr><td><span class="strong">Whole checkout on one page</span><span class="cell-sub">A layout change inside the redesign, section 3.1.</span></td><td class="nowrap">Thu&nbsp;17&nbsp;Dec<span class="cell-sub"><span class="ts">00:14:10</span></span></td><td><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>In scope</span></td><td>No extra cost<span class="cell-sub">Decision D-113</span></td></tr>
+            <tr><td><span class="strong">Show delivery estimates at checkout</span><span class="cell-sub">The contract does not say.</span></td><td class="nowrap">Thu&nbsp;10&nbsp;Dec<span class="cell-sub"><span class="ts">00:35:20</span></span></td><td><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Unclear</span></td><td>Marked as in scope<span class="cell-sub">By Farhana Rahman, 11&nbsp;Dec</span></td></tr>
+            <tr><td><span class="strong">Add Apple Pay</span><span class="cell-sub">Section 3.2 lists Stripe and PayPal only.</span></td><td class="nowrap">Thu&nbsp;3&nbsp;Dec<span class="cell-sub"><span class="ts">00:15:20</span></span></td><td><span class="pill pill-bad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>Out of scope</span></td><td>Quote accepted: $1,350<span class="cell-sub">By Sarah Bennett, 8&nbsp;Dec</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <aside class="rail">
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Extra work found</h2><b class="pin" title="Note 3">3</b></div>
+        <div class="stat"><div class="stat-top"><span class="stat-label">Requests outside the contract</span><span class="stat-value">2</span></div></div>
+        <div class="stat"><div class="stat-top"><span class="stat-label">Quoted</span><span class="stat-value">$2,970</span></div></div>
+        <div class="stat"><div class="stat-top"><span class="stat-label">Accepted by the client so far</span><span class="stat-value">$1,350</span></div></div>
+        <p class="hint mt-m">Without the alert, this work is often done for free.</p>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">How the check works</h2></div>
+        <ul class="rail-list">
+          <li>The AI reads the scope items once, when the contract is uploaded.</li>
+          <li>During a meeting, each client request is compared with them.</li>
+          <li>You decide what happens next: quote it, mark it as in scope, or dismiss it.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 20 of 27 <span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 2</span></div>
+  <h2>Contract and scope</h2>
+  <p class="notes-purpose">The contract, and every client request checked against it.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>The project manager uploads the contract, and the system reads its scope items.</span></li><li><span class="pin">2</span><span>Each client request is checked against the contract.</span></li><li><span class="pin">3</span><span>Out-of-scope requests become quotes, not free work.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-10" title="Contract scope detection">F-10</a><span>Contract scope detection</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="scope-alert.html">21. Scope alert</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

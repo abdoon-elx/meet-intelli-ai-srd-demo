@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting summary | MeetIntelli AI prototype</title>
+<meta name="description" content="The finished record of one meeting.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 10 of 27</span><strong class="pbar-name">Meeting summary</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-03" title="AI meeting summary">F-03</a><a class="fchip" href="../srd.html#f-04" title="Decision extraction">F-04</a><a class="fchip" href="../srd.html#f-05" title="Action item extraction">F-05</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="meeting-summary.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="meeting-summary.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="meeting-summary.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="client-change.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="meeting-transcript.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo" href="home.html"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>MeetIntelli</a>
+    <nav class="nav" aria-label="Main"><a href="home.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="meetings.html" class="is-active" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>Meetings</span></a><a href="projects.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a><a href="decisions.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Decisions</span></a><a href="action-items.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20"/></svg><span>Action items</span></a><a href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg><span>Ask AI</span></a></nav>
+    <div class="nav-label">New business</div>
+    <nav class="nav" aria-label="New business"><a href="opportunities.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Opportunities</span></a><a href="proposals.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Proposals</span></a></nav>
+    <div class="side-foot">
+      <nav class="nav" aria-label="Setup"><a href="integrations.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span>Integrations</span></a><a href="settings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+      <div class="side-user"><span class="avatar" title="Farhana Rahman">FR</span><span>Farhana Rahman<small>Project manager</small></span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <a class="top-search" href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Ask about any past meeting or decision</a>
+      <div class="top-right">
+        <a class="icon-btn" href="alerts.html" aria-label="Alerts" title="Alerts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot"></span></a>
+        <a class="btn btn-primary" href="new-meeting.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New meeting</a>
+      </div>
+    </div>
+<div class="page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="meetings.html">Meetings</a><span class="sep">/</span><span>CRO Dashboard</span></nav>
+  <div class="head"><div class="head-main">
+    <h1 class="title">Sprint review</h1>
+    <div class="meta"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>CRO Dashboard</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Thu&nbsp;17&nbsp;Dec&nbsp;2026, 11:00 to 11:38</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Bengali + English</span><span class="avatars"><span class="avatar avatar-client" title="Tom">T</span><span class="avatar" title="Farhana Rahman">FR</span><span class="avatar" title="Abdoon Nur">AN</span><span class="avatar" title="Tanvir Ahmed">TA</span><span class="avatar" title="Nusrat Jahan">NJ</span></span></div>
+  </div>
+  <div class="head-actions"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Approved by Farhana Rahman, 11:52</span></div></div>
+  <nav class="tabs" aria-label="Sections"><a href="meeting-summary.html" class="is-active" aria-current="page">Summary</a><a href="meeting-transcript.html">Transcript</a><a href="meeting-summary.html#decisions">Decisions<span class="tab-n">2</span></a><a href="meeting-summary.html#actions">Action items<span class="tab-n">3</span></a></nav>
+  <div class="cols cols-rail">
+    <div>
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Summary</h2><b class="pin" title="Note 1">1</b></div>
+        <p style="font-size:16.5px;line-height:1.55;max-width:66ch">The team reviewed the sprint with Tom. Tom approved the new Client Slide Deck design, and the team chose one fullstack Next.js app instead of a separate frontend and backend. Abdoon will add the Design Generation Engine to the CRO Dashboard by next Thursday.</p>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Key points</h2><b class="pin" title="Note 2">2</b></div>
+        <div class="rows">
+          <div class="row"><span class="row-main">Fullstack Next.js was chosen because it makes deployment simpler.</span><a class="ts" href="meeting-transcript.html#t000712" title="Open the transcript at 00:07:12">00:07:12</a></div>
+          <div class="row"><span class="row-main">Tom approved the new Client Slide Deck design.</span><a class="ts" href="meeting-transcript.html#t001835" title="Open the transcript at 00:18:35">00:18:35</a></div>
+          <div class="row"><span class="row-main">The Design Generation Engine goes into the CRO Dashboard next.</span><a class="ts" href="meeting-transcript.html#t002450" title="Open the transcript at 00:24:50">00:24:50</a></div>
+          <div class="row"><span class="row-main">The updated design file is shared today.</span><a class="ts" href="meeting-transcript.html#t002705" title="Open the transcript at 00:27:05">00:27:05</a></div>
+        </div>
+      </section>
+
+      <section class="sec" id="decisions">
+        <div class="sec-head"><h2 class="sec-title">Decisions</h2><b class="pin" title="Note 3">3</b><span class="sec-note">2, both confirmed</span></div>
+        <div class="rows">
+          <div class="row row-top">
+            <div class="row-main">
+              <div class="row-title">The team agreed to use fullstack Next.js instead of separate frontend and backend.</div>
+              <div class="inline mt-s"><span class="tag">Technology selection</span></div>
+              <div class="mt-s" lang="bn"><figure class="say"><blockquote>“Frontend আর backend আলাদা না রেখে <mark>fullstack Next.js ব্যবহার করলে deployment অনেক সহজ&nbsp;হবে।</mark>”</blockquote><figcaption><span class="who">Abdoon Nur</span><a class="ts" href="meeting-transcript.html#t000712" title="Open the transcript at 00:07:12">00:07:12</a></figcaption></figure></div>
+            </div>
+            <div class="row-end"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed</span></div>
+          </div>
+          <div class="row row-top">
+            <div class="row-main">
+              <a class="row-title" href="decision-detail.html" style="color:inherit">Tom approved the new Client Slide Deck design. The team will proceed with implementation.</a>
+              <div class="inline mt-s"><span class="tag">Design approval</span><a href="decision-detail.html">Open the evidence</a></div>
+              <div class="mt-s"><figure class="say"><blockquote>“I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>”</blockquote><figcaption><span class="who">Tom</span><a class="ts" href="meeting-transcript.html#t001835" title="Open the transcript at 00:18:35">00:18:35</a></figcaption></figure></div>
+            </div>
+            <div class="row-end"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed by Tom</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="actions">
+        <div class="sec-head"><h2 class="sec-title">Action items</h2><b class="pin" title="Note 4">4</b><span class="sec-note">3, of which 1 needs your approval</span></div>
+        <table class="tbl">
+          <thead><tr><th>Task</th><th>Assignee</th><th>Deadline</th><th>Source</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">Implement Design Generation Engine into CRO Dashboard</td><td><span class="person"><span class="avatar avatar-s" title="Abdoon Nur">AN</span><span class="person-name">Abdoon Nur</span></span></td><td class="nowrap">Thu&nbsp;24&nbsp;Dec<span class="cell-sub">said “next Thursday”</span></td><td><a class="ts" href="meeting-transcript.html#t002450" title="Open the transcript at 00:24:50">00:24:50</a></td><td><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pending PM approval</span></td></tr>
+            <tr><td class="strong">Build the Client Slide Deck components</td><td><span class="person"><span class="avatar avatar-s" title="Tanvir Ahmed">TA</span><span class="person-name">Tanvir Ahmed</span></span></td><td class="nowrap">Mon&nbsp;21&nbsp;Dec</td><td><a class="ts" href="meeting-transcript.html#t001920" title="Open the transcript at 00:19:20">00:19:20</a></td><td><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>To do</span><span class="cell-sub">Ticket CRO-482</span></td></tr>
+            <tr><td class="strong">Share the updated design file</td><td><span class="person"><span class="avatar avatar-s" title="Nusrat Jahan">NJ</span><span class="person-name">Nusrat Jahan</span></span></td><td class="nowrap">Thu&nbsp;17&nbsp;Dec</td><td><a class="ts" href="meeting-transcript.html#t002705" title="Open the transcript at 00:27:05">00:27:05</a></td><td><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Done</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <aside class="rail">
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Recording</h2></div>
+        <div class="player"><span class="play"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span><span class="wave" aria-hidden="true"><i style="height:51%"></i><i style="height:52%"></i><i style="height:59%"></i><i style="height:64%"></i><i style="height:85%"></i><i style="height:88%"></i><i style="height:63%"></i><i style="height:64%"></i><i style="height:71%"></i><i style="height:68%"></i><i style="height:67%"></i><i style="height:87%"></i><i style="height:82%"></i><i style="height:93%"></i><i style="height:100%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:47%"></i><i style="height:41%"></i><i style="height:33%"></i><i style="height:38%"></i><i style="height:16%"></i><i style="height:22%"></i><i style="height:26%"></i><i style="height:21%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:77%"></i><i style="height:66%"></i><i style="height:73%"></i><i style="height:58%"></i><i style="height:31%"></i><i style="height:46%"></i><i style="height:75%"></i></span><span class="player-time">00:38:04</span></div>
+        <p class="mt-s"><a href="meeting-transcript.html">Open the transcript</a></p>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">Confirmation</h2></div>
+        <ul class="rail-list">
+          <li>11:52 Approved by Farhana Rahman</li>
+          <li>11:53 Sent to Tom by email</li>
+          <li>12:07 Tom confirmed both decisions</li>
+        </ul>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">In the meeting</h2></div>
+        <ul class="stack-s">
+          <li><span class="person"><span class="avatar avatar-client" title="Tom">T</span><span class="person-name">Tom<span class="person-role">Stakeholder</span></span></span></li>
+          <li><span class="person"><span class="avatar" title="Farhana Rahman">FR</span><span class="person-name">Farhana Rahman<span class="person-role">Project manager</span></span></span></li>
+          <li><span class="person"><span class="avatar" title="Abdoon Nur">AN</span><span class="person-name">Abdoon Nur<span class="person-role">Senior software engineer</span></span></span></li>
+          <li><span class="person"><span class="avatar" title="Tanvir Ahmed">TA</span><span class="person-name">Tanvir Ahmed<span class="person-role">Frontend developer</span></span></span></li>
+          <li><span class="person"><span class="avatar" title="Nusrat Jahan">NJ</span><span class="person-name">Nusrat Jahan<span class="person-role">UX designer</span></span></span></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 10 of 27 <span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 1</span></div>
+  <h2>Meeting summary</h2>
+  <p class="notes-purpose">The finished record of one meeting.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>A short summary of the whole meeting.</span></li><li><span class="pin">2</span><span>Each key point jumps to that moment in the transcript.</span></li><li><span class="pin">3</span><span>Decisions found by the AI, each with its evidence.</span></li><li><span class="pin">4</span><span>Action items with assignee, deadline, source and status. “Next Thursday” has become a date.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-03" title="AI meeting summary">F-03</a><span>AI meeting summary</span></li><li><a class="fchip" href="../srd.html#f-04" title="Decision extraction">F-04</a><span>Decision extraction</span></li><li><a class="fchip" href="../srd.html#f-05" title="Action item extraction">F-05</a><span>Action item extraction</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="meeting-transcript.html">11. Transcript</a></li><li><a href="decision-detail.html">13. Decision and evidence</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

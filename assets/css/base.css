@@ -1,0 +1,150 @@
+/* MeetIntelli AI: shared tokens, fonts and small components.
+   Used by the documents (site.css), the prototype (app.css) and the deck (deck.css). */
+
+/* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face{font-family:"Hedvig Letters Serif";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../fonts/hedvig-letters-serif-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hedvig Letters Serif";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../fonts/hedvig-letters-serif-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;size-adjust:97%;
+  src:url(../fonts/hanken-grotesk-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;size-adjust:97%;
+  src:url(../fonts/hanken-grotesk-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Bengali letters only, a little larger so they sit level with the serif in a mixed sentence. */
+@font-face{font-family:"Tiro Bangla";font-style:normal;font-weight:400;font-display:swap;size-adjust:107%;
+  src:url(../fonts/tiro-bangla-bengali.woff2) format("woff2");
+  unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
+
+/* ---------- Tokens ----------
+   Ink and pen blue are the product. Highlighter yellow marks words that were
+   actually spoken. Echologyx orange belongs to the documentation layer only
+   (annotation pins, the prototype bar). */
+:root{
+  --ink:#14213D; --ink-2:#3D4A66; --ink-3:#66728C; --ink-4:#9AA3B8;
+  --line:#DCE1EB; --line-2:#ECEFF5; --desk:#F4F6FA; --paper:#FFFFFF;
+  --pen:#2046D6; --pen-dark:#1838B3; --pen-tint:#E9EEFD;
+  --mark:#FFE766;
+  --ok:#0B7A53; --ok-tint:#E1F4EB;
+  --wait:#8F5600; --wait-tint:#FFF0CC;
+  --bad:#BF2F28; --bad-tint:#FCE7E5; --bad-line:#F1C1BC;
+  --elx:#F76730;
+  --side-bg:#14213D; --side-fg:#FFFFFF; --side-mute:#B4BDD1; --side-line:#2B3859; --side-on:#25335B;
+  --client-tint:#FFE9DC; --client-ink:#9A3D12;
+  --r-s:5px; --r-m:8px; --r-l:12px;
+  /* The serif is the record: headlines, the product name and words people actually said. It has one weight, so size sets the
+     level of a heading, not boldness. The sans is the interface; its figures share one width, so times and dates line up. */
+  --font:"Hanken Grotesk","Tiro Bangla","Noto Sans Bengali","Segoe UI",system-ui,-apple-system,sans-serif;
+  --display:"Hedvig Letters Serif","Tiro Bangla","Noto Serif Bengali",Georgia,"Times New Roman",serif;
+  --voice:var(--display);
+  --shadow-pop:0 14px 34px -10px rgba(20,33,61,.3);
+}
+
+/* ---------- Reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:15px;line-height:1.5;color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-synthesis:none;
+  text-wrap:pretty} /* no single short word left alone on a last line */
+h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd,table{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--pen);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px;border-radius:3px}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+table{border-collapse:collapse}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico-fill{fill:currentColor;stroke:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Headline face: everything set in it, on every page ----------
+   Sizes are set where each element is styled. The word gaps of the serif are narrow, so headlines get a little more. */
+/* Prototype */
+.notes h2,.side-logo,.title,.sec-title,.fig-value,.live-title,.signin-lines,.mail-subject,.brandline,.quote-sum,
+/* Document pages */
+.brand,.d-title,.d-h2,.d-h3,.arch-later,.s-later,.hero-lines,.node b,.feat-name,.tier-head h2,.arch-out header b,.why b,.astep-head h3,.wf-group-head,
+.cover-title,.cover-lines,
+/* Slides */
+.slide-brand,.s-title,.t-product,.t-lines,.probs b,.sidebox h3,.dtier header b,.fcols header b,.stair b,.dstep b,.safe b,.ask-title{font-family:var(--display);font-weight:400;word-spacing:.06em}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border:1px solid var(--line);
+  border-radius:var(--r-m);background:var(--paper);color:var(--ink);font-weight:600;font-size:14.5px;line-height:1;cursor:pointer;white-space:nowrap}
+.btn:hover{text-decoration:none;border-color:var(--ink-4)}
+.btn-primary{background:var(--pen);border-color:var(--pen);color:#fff}
+.btn-primary:hover{background:var(--pen-dark);border-color:var(--pen-dark)}
+.btn-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-quiet{border-color:transparent;background:transparent;color:var(--pen);padding:0 8px}
+.btn-quiet:hover{border-color:transparent;text-decoration:underline}
+.btn-s{height:30px;padding:0 11px;font-size:13.5px;border-radius:var(--r-s);gap:6px}
+.btn-l{height:46px;padding:0 22px;font-size:16px}
+.btn-danger{color:var(--bad)}
+.btn .ico{width:17px;height:17px}
+.btn-s .ico{width:15px;height:15px}
+
+/* ---------- Status pill: icon + label, never colour alone ---------- */
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px 0 7px;border-radius:999px;font-size:13px;font-weight:600;
+  white-space:nowrap;background:var(--desk);color:var(--ink-2);vertical-align:middle}
+.pill .ico{width:14px;height:14px;stroke-width:2.2}
+.pill-ok{background:var(--ok-tint);color:var(--ok)}
+.pill-wait{background:var(--wait-tint);color:var(--wait)}
+.pill-bad{background:var(--bad-tint);color:var(--bad)}
+.pill-info{background:var(--pen-tint);color:var(--pen-dark)}
+.pill-live{background:var(--bad);color:#fff;padding-left:9px}
+.pill-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+
+/* ---------- Small labels ---------- */
+.tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:4px;border:1px solid var(--line);font-size:12.5px;
+  font-weight:600;color:var(--ink-2);white-space:nowrap;background:var(--paper);vertical-align:middle}
+.tag-ai{border-style:dashed;color:var(--ink-3)}
+.tag .ico{width:13px;height:13px}
+.fchip{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;background:var(--desk);color:var(--ink-2);
+  font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
+a.fchip:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:none}
+
+/* Delivery stage marker: one, two or three filled bars. Order is shown by count, not by colour. */
+.stage-mark{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;vertical-align:middle}
+.stage-bars{display:inline-flex;gap:2px}
+.stage-bars i{width:5px;height:13px;border-radius:1.5px;background:var(--line)}
+.stage-mark[data-n="1"] .stage-bars i:nth-child(-n+1),
+.stage-mark[data-n="2"] .stage-bars i:nth-child(-n+2),
+.stage-mark[data-n="3"] .stage-bars i:nth-child(-n+3){background:var(--ink)}
+
+/* ---------- Spoken words: serif voice + highlighter ---------- */
+.say{margin:0}
+.say blockquote{font-family:var(--voice);font-size:16px;line-height:1.62;color:var(--ink)}
+mark{background:linear-gradient(to bottom,transparent 8%,var(--mark) 8%,var(--mark) 92%,transparent 92%);color:inherit;padding:0 .1em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.say figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:7px;font-size:13.5px;color:var(--ink-3)}
+.say .who{font-weight:600;color:var(--ink-2)}
+.voice{font-family:var(--voice)}
+.nb{white-space:nowrap}
+
+/* Timestamp: the link back to the moment in the recording */
+.ts{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px 0 7px;border:1px solid var(--line);border-radius:999px;font-family:var(--font);
+  font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--pen);background:var(--paper);white-space:nowrap;vertical-align:middle;line-height:1}
+.ts::before{content:"";border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+a.ts:hover{border-color:var(--pen);text-decoration:none}
+
+/* ---------- People ---------- */
+.avatar{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pen-tint);color:var(--pen-dark);
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;flex:none;line-height:1}
+.avatar-client{background:var(--client-tint);color:var(--client-ink)}
+.avatar-s{width:22px;height:22px;font-size:10px}
+.avatar-l{width:40px;height:40px;font-size:15px}
+.avatars{display:inline-flex}
+.avatars .avatar{box-shadow:0 0 0 2px var(--paper)}
+.avatars .avatar + .avatar{margin-left:-4px}
+.person{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.person-name{font-weight:600;white-space:nowrap}
+.person-role{display:block;font-size:13px;color:var(--ink-3);font-weight:400}
+
+/* ---------- Logo ---------- */
+.logo-mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--mark);color:#14213D;flex:none}
+.logo-mark .ico{width:17px;height:17px;stroke-width:3}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

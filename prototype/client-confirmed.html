@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmation page | MeetIntelli AI prototype</title>
+<meta name="description" content="What the client sees after clicking Confirm.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 8 of 27</span><strong class="pbar-name">Confirmation page</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-09" title="Client decision confirmation">F-09</a><a class="fchip" href="../srd.html#f-15" title="Evidence-backed client approval">F-15</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="client-confirmed.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="client-confirmed.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="client-confirmed.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="client-email.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="client-change.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="outside">
+  <div class="clientpage">
+    <div class="clientpage-brand"><img src="../assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37"><span>Checkout Redesign</span></div>
+    <div class="stamp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <h1 class="title">Thank you, Sarah. 3 decisions confirmed.<b class="pin" title="Note 1">1</b></h1>
+    <p class="sub">Confirmed on Thursday 17&nbsp;December&nbsp;2026 at 16:41. We have emailed you a copy.</p>
+    <div class="rows mt-l">
+      <div class="row"><span class="row-main">New checkout page design approved. The team will proceed with implementation.</span><span class="row-end"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed</span></span></div>
+      <div class="row"><span class="row-main">Checkout becomes a single page with the order summary on the right.</span><span class="row-end"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed</span></span></div>
+      <div class="row"><span class="row-main">Klarna is added to the project scope as a new payment gateway, subject to our quote.</span><span class="row-end"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed</span></span></div>
+    </div>
+    <p class="mt-l">Echologyx can now start work on these decisions.</p>
+    <p class="hint mt-m"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>We keep your confirmation with the date, the time, your email address and the matching part of the call recording.<b class="pin" title="Note 2">2</b></p>
+    <div class="inline mt-l"><span class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download a copy</span><a class="btn btn-quiet" href="client-change.html">Request a change</a></div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 8 of 27 <span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 1</span></div>
+  <h2>Confirmation page</h2>
+  <p class="notes-purpose">What the client sees after clicking Confirm.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>Opens straight from the email link, without login.</span></li><li><span class="pin">2</span><span>The confirmation is stored with the date, time, email address and the matching part of the recording.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-09" title="Client decision confirmation">F-09</a><span>Client decision confirmation</span></li><li><a class="fchip" href="../srd.html#f-15" title="Evidence-backed client approval">F-15</a><span>Evidence-backed client approval</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="decision-detail.html">13. Decision and evidence</a></li><li><a href="client-change.html">9. Request a change</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

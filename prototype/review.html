@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review and approve | MeetIntelli AI prototype</title>
+<meta name="description" content="The project manager checks the AI draft before anything is shared.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 6 of 27</span><strong class="pbar-name">Review and approve</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-03" title="AI meeting summary">F-03</a><a class="fchip" href="../srd.html#f-04" title="Decision extraction">F-04</a><a class="fchip" href="../srd.html#f-05" title="Action item extraction">F-05</a><a class="fchip" href="../srd.html#f-09" title="Client decision confirmation">F-09</a><a class="fchip" href="../srd.html#f-11" title="Decision version comparison">F-11</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="review.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="review.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="review.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="live-meeting.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="client-email.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="app">
+  <aside class="side">
+    <a class="side-logo" href="home.html"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>MeetIntelli</a>
+    <nav class="nav" aria-label="Main"><a href="home.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="meetings.html" class="is-active" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>Meetings</span></a><a href="projects.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a><a href="decisions.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Decisions</span></a><a href="action-items.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20"/></svg><span>Action items</span></a><a href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg><span>Ask AI</span></a></nav>
+    <div class="nav-label">New business</div>
+    <nav class="nav" aria-label="New business"><a href="opportunities.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Opportunities</span></a><a href="proposals.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Proposals</span></a></nav>
+    <div class="side-foot">
+      <nav class="nav" aria-label="Setup"><a href="integrations.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span>Integrations</span></a><a href="settings.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+      <div class="side-user"><span class="avatar" title="Farhana Rahman">FR</span><span>Farhana Rahman<small>Project manager</small></span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <a class="top-search" href="ask-ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Ask about any past meeting or decision</a>
+      <div class="top-right">
+        <a class="icon-btn" href="alerts.html" aria-label="Alerts" title="Alerts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot"></span></a>
+        <a class="btn btn-primary" href="new-meeting.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New meeting</a>
+      </div>
+    </div>
+<div class="page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="meetings.html">Meetings</a><span class="sep">/</span><span>Weekly client call</span></nav>
+  <div class="head"><div class="head-main">
+    <h1 class="title">Review and approve</h1>
+    <div class="meta"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg>Weekly client call</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Checkout Redesign, Harbor &amp; Pine</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Thu&nbsp;17&nbsp;Dec, 15:00 to 15:47</span></div>
+  </div></div>
+
+  <div class="banner">
+    <span class="banner-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
+    <div class="banner-main">
+      <div class="banner-title">The draft was ready 4 minutes after the meeting ended<b class="pin" title="Note 1">1</b></div>
+      <div class="banner-text">Check it, correct anything that is wrong, then approve. Nothing goes to the client or to the CRO Dashboard before you approve.</div>
+    </div>
+    <div class="banner-actions"><span class="tag tag-ai">AI draft</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><h2 class="sec-title">Summary</h2><span class="btn btn-s push"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</span></div>
+    <div class="rows">
+      <div class="row"><span class="row-main">Harbor &amp; Pine approved the new checkout design, so the build can start.</span><span class="ts">00:09:40</span></div>
+      <div class="row"><span class="row-main">The checkout changes from three steps to one page, with the order summary on the right.</span><span class="ts">00:14:10</span></div>
+      <div class="row"><span class="row-main">The client asked for Klarna. It is outside the contract, so we send a quote by Monday.</span><span class="ts">00:21:05</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2 class="sec-title">Decisions</h2><b class="pin" title="Note 2">2</b><span class="sec-note">3 found</span></div>
+    <div class="rows">
+      <div class="row row-top"><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div class="row-main">
+          <div class="row-title">New checkout page design approved. The team will proceed with implementation.</div>
+          <div class="inline mt-s"><span class="tag">Design approval</span><span class="muted">Decided by Sarah Bennett</span></div>
+          <div class="mt-s"><figure class="say"><blockquote>“We’re happy with the <mark>new checkout design. Please go ahead and build it.</mark>”</blockquote><figcaption><span class="who">Sarah Bennett</span><span class="ts">00:09:40</span></figcaption></figure></div>
+        </div>
+        <div class="row-end"><span class="btn btn-s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</span></div>
+      </div>
+      <div class="row row-top"><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div class="row-main">
+          <div class="row-title">Checkout becomes a single page with the order summary on the right.</div>
+          <div class="inline mt-s"><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Changed</span><span class="muted">Replaces “Checkout has three steps” from Thu&nbsp;3&nbsp;Dec.</span><a href="decision-changes.html">Compare the two versions</a><b class="pin" title="Note 3">3</b></div>
+          <div class="mt-s"><figure class="say"><blockquote>“Instead of three steps, we’d now like <mark>the whole checkout on one page, with the order summary on the right.</mark>”</blockquote><figcaption><span class="who">Sarah Bennett</span><span class="ts">00:14:10</span></figcaption></figure></div>
+        </div>
+        <div class="row-end"><span class="btn btn-s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</span></div>
+      </div>
+      <div class="row row-top"><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div class="row-main">
+          <div class="row-title">Klarna is added to the project scope as a new payment gateway, subject to our quote.</div>
+          <div class="inline mt-s"><span class="tag">Scope change</span><span class="muted">Outside the contract, section 3.2.</span><a href="scope-alert.html">Open the scope alert</a></div>
+          <div class="mt-s"><figure class="say"><blockquote>“<mark>Yes, please add it.</mark> Send me the quote.”</blockquote><figcaption><span class="who">Sarah Bennett</span><span class="ts">00:22:05</span></figcaption></figure></div>
+        </div>
+        <div class="row-end"><span class="btn btn-s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2 class="sec-title">Action items</h2><b class="pin" title="Note 4">4</b><span class="sec-note">4 found</span></div>
+    <table class="tbl">
+      <thead><tr><th>Task</th><th>Assignee</th><th>Deadline</th><th>Source</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="strong">Send the quote for the Klarna integration</td><td><span class="person"><span class="avatar avatar-s" title="Farhana Rahman">FR</span><span class="person-name">Farhana Rahman</span></span></td><td class="nowrap">Mon&nbsp;21&nbsp;Dec<span class="cell-sub">said “by Monday”</span></td><td><span class="ts">00:21:40</span></td><td><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pending PM approval</span></td></tr>
+        <tr><td class="strong">Update the checkout tickets to the single-page layout</td><td><span class="person"><span class="avatar avatar-s" title="Tanvir Ahmed">TA</span><span class="person-name">Tanvir Ahmed</span></span></td><td class="nowrap">Tue&nbsp;22&nbsp;Dec</td><td><span class="ts">00:14:55</span></td><td><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pending PM approval</span></td></tr>
+        <tr><td class="strong">Share the final checkout design file</td><td><span class="person"><span class="avatar avatar-s" title="Nusrat Jahan">NJ</span><span class="person-name">Nusrat Jahan</span></span></td><td class="nowrap">Mon&nbsp;21&nbsp;Dec</td><td><span class="ts">00:10:15</span></td><td><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pending PM approval</span></td></tr>
+        <tr><td class="strong">Send the Klarna merchant account details<span class="cell-sub">Client’s own action item</span></td><td><span class="person"><span class="avatar avatar-client avatar-s" title="Sarah Bennett">SB</span><span class="person-name">Sarah Bennett</span></span></td><td class="nowrap">Wed&nbsp;23&nbsp;Dec</td><td><span class="ts">00:23:10</span></td><td><span class="pill pill-wait"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pending PM approval</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="approve">
+    <div class="approve-main">
+      <div class="strong">When you approve</div>
+      <ul class="approve-list">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>The 3 decisions are emailed to Sarah Bennett, who confirms with one click.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>3 tickets are created in the CRO Dashboard, project CHK. <a href="create-tickets.html">Preview the tickets</a></span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tanvir Ahmed and Nusrat Jahan are told about the changed decision.</span></li>
+      </ul>
+    </div>
+    <div class="inline"><a class="btn" href="meetings.html">Save draft</a><a class="btn btn-primary btn-l" href="client-email.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Approve and send</a><b class="pin" title="Note 5">5</b></div>
+  </div>
+</div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 6 of 27 <span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 1</span></div>
+  <h2>Review and approve</h2>
+  <p class="notes-purpose">The project manager checks the AI draft before anything is shared.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>The AI writes the draft. Nothing is shared until the project manager approves.</span></li><li><span class="pin">2</span><span>Each decision carries the words that were said and their timestamp.</span></li><li><span class="pin">3</span><span>A decision that replaces an earlier one is flagged as changed.</span></li><li><span class="pin">4</span><span>Action items start as “Pending PM approval”, each with an assignee and a deadline.</span></li><li><span class="pin">5</span><span>One button sends the client email and creates the tickets.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-03" title="AI meeting summary">F-03</a><span>AI meeting summary</span></li><li><a class="fchip" href="../srd.html#f-04" title="Decision extraction">F-04</a><span>Decision extraction</span></li><li><a class="fchip" href="../srd.html#f-05" title="Action item extraction">F-05</a><span>Action item extraction</span></li><li><a class="fchip" href="../srd.html#f-09" title="Client decision confirmation">F-09</a><span>Client decision confirmation</span></li><li><a class="fchip" href="../srd.html#f-11" title="Decision version comparison">F-11</a><span>Decision version comparison</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="client-email.html">7. Confirmation email</a></li><li><a href="decision-changes.html">14. Decision changes</a></li><li><a href="create-tickets.html">16. Create tickets</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

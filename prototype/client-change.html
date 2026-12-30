@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a change | MeetIntelli AI prototype</title>
+<meta name="description" content="The client disagrees with one decision.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('view')==='wire')d.setAttribute('data-view','wire');if(q.get('notes')==='1'||q.get('notes')==='0')d.setAttribute('data-notes',q.get('notes'));if(q.get('capture')==='1')d.setAttribute('data-capture','1');})();</script>
+</head>
+<body class="proto">
+<header class="pbar">
+  <a class="pbar-link" href="../index.html" title="Back to the sitemap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Sitemap</span></a>
+  <a class="pbar-link" href="../wireframes.html" title="All 27 screens on one page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>All screens</span></a>
+  <span class="pbar-sep"></span>
+  <span class="pbar-num">Screen 9 of 27</span><strong class="pbar-name">Request a change</strong>
+  <span class="pbar-feats"><a class="fchip" href="../srd.html#f-09" title="Client decision confirmation">F-09</a></span>
+  <span class="pbar-sample">Sample data</span>
+  <div class="pbar-tools">
+    <span class="pbar-seg" role="group" aria-label="View"><a href="client-change.html" data-set="ui" data-keep="0" title="Shortcut: W">Prototype</a><a href="client-change.html?view=wire" data-set="wire" data-keep="0" title="Shortcut: W">Wireframe</a></span>
+    <a class="pbar-toggle" href="client-change.html?notes=1" data-set="notes" data-keep="0" title="Show or hide the numbered notes. Shortcut: N"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></svg>Notes</a>
+    <span class="pbar-sep"></span>
+    <a class="pbar-step" href="client-confirmed.html" rel="prev" title="Previous screen. Shortcut: left arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+    <a class="pbar-step" href="meeting-summary.html" rel="next" title="Next screen. Shortcut: right arrow">Next<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</header>
+<div class="stage">
+  <div class="screen">
+<div class="outside">
+  <div class="clientpage">
+    <div class="clientpage-brand"><img src="../assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37"><span>Checkout Redesign</span></div>
+    <div class="change-form">
+      <h1 class="title">Request a change</h1>
+      <p class="sub">Tell us what is not right. Farhana Rahman at Echologyx gets your note straight away.</p>
+      <div class="f-row mt-l">
+        <div class="f-label">Which decision?<b class="pin" title="Note 1">1</b></div>
+        <div class="rows">
+          <div class="row"><span class="radio"></span><span class="row-main">New checkout page design approved. The team will proceed with implementation.</span></div>
+          <div class="row row-top"><span class="radio is-on"></span><span class="row-main"><span class="row-title">Checkout becomes a single page with the order summary on the right.</span>
+            <span class="mt-s" style="display:block"><figure class="say"><blockquote>“Instead of three steps, we’d now like <mark>the whole checkout on one page, with the order summary on the right.</mark>”</blockquote><figcaption><span class="who">Your words, at</span><span class="ts">00:14:10</span></figcaption></figure></span></span></div>
+          <div class="row"><span class="radio"></span><span class="row-main">Klarna is added to the project scope as a new payment gateway, subject to our quote.</span></div>
+        </div>
+      </div>
+      <div class="f-row">
+        <label class="f-label" for="chg">What should it say?</label>
+        <textarea class="input input-area" id="chg">One page is right. On mobile, please keep the order summary below the form.</textarea>
+      </div>
+      <div class="check"><span class="box is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Confirm the other 2 decisions now</span></div>
+      <div class="inline mt-l"><a class="btn btn-primary" href="#sent">Send request</a><b class="pin" title="Note 2">2</b><a class="btn" href="client-email.html">Back to the email</a></div>
+    </div>
+    <div class="banner banner-ok sent-panel" id="sent">
+      <span class="banner-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+      <div class="banner-main">
+        <div class="banner-title">Request sent</div>
+        <div class="banner-text">Farhana Rahman has your note about the checkout layout. The other 2 decisions are confirmed. You will get a new email once the wording is updated.</div>
+        <p class="mt-m"><a href="client-change.html">Send another request</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+  <aside class="notes" aria-label="Notes for this screen">
+  <div class="notes-kicker">Screen 9 of 27 <span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span>Stage 1</span></div>
+  <h2>Request a change</h2>
+  <p class="notes-purpose">The client disagrees with one decision.</p>
+  <h3>Notes</h3>
+  <ol class="notes-list"><li><span class="pin">1</span><span>The client can dispute one decision and still confirm the others.</span></li><li><span class="pin">2</span><span>The project manager is told at once, and the decision shows “Change requested”.</span></li></ol>
+  <h3>Features shown</h3>
+  <ul class="notes-feats"><li><a class="fchip" href="../srd.html#f-09" title="Client decision confirmation">F-09</a><span>Client decision confirmation</span></li></ul>
+  <h3>Leads to</h3>
+  <ul class="notes-next"><li><a href="decisions.html">12. Decisions</a></li></ul>
+</aside>
+</div>
+<script src="../assets/js/proto.js"></script>
+</body>
+</html>

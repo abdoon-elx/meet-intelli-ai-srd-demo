@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-Tier Architecture | MeetIntelli AI</title>
+<meta name="description" content="MeetIntelli AI: the initial decision for a 3-Tier Architecture, how one meeting moves through the tiers, and the safeguards.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="logo-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>MeetIntelli AI</span></a>
+  <nav class="site-nav" aria-label="Documents">
+    <a href="index.html">Sitemap</a><a href="presentation.html">Presentation</a><a href="srd.html">SRD</a><a href="architecture.html" class="is-active" aria-current="page">Architecture</a><a href="wireframes.html">Wireframes</a>
+  </nav>
+  <a class="btn btn-primary btn-s site-cta" href="prototype/sign-in.html">Open prototype</a>
+</header>
+<main id="main">
+<div class="wrap">
+<header class="page-head">
+  <p class="kicker"><img src="assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37"><span>MeetIntelli AI</span></p>
+  <h1 class="d-title">3-Tier Architecture</h1>
+  <p class="d-lead">The initial decision for MeetIntelli AI. The system is built in three tiers. Each tier has one job and only talks to the tier next to it.</p>
+  <p class="d-meta"><span>Initial decision, 30&nbsp;December&nbsp;2026</span><span>Draft for management review</span></p>
+</header>
+</div>
+
+<section class="wrap" id="tiers" aria-label="The three tiers">
+  <div class="arch">
+    <section class="tier tier-presentation" aria-label="Presentation tier">
+      <header class="tier-head"><h2>Presentation tier</h2><span>What people see</span></header>
+      <ul class="blocks">
+        <li class="block"><b>Web app for staff</b><p>Meetings, decisions, action items, Ask AI and setup, in the browser.</p></li>
+        <li class="block"><b>Client email and confirmation page</b><p>One click from an email. No account.</p><span class="chips"><a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a></span></li>
+        <li class="block"><b>AI notetaker and room recorder</b><p>Joins the online call, or records the room from a laptop or phone.</p><span class="chips"><a class="fchip" href="srd.html#f-01" title="AI meeting transcription">F-01</a></span></li>
+        <li class="block"><b>Alerts</b><p>In the app and by email, sent to the right role.</p></li>
+      </ul>
+    </section>
+    <div class="tier-link"><i></i><span>Every request is checked: who is asking, and what may they see</span><i></i></div>
+    <div class="tier-row">
+    <section class="tier tier-application" aria-label="Application tier">
+      <header class="tier-head"><h2>Application tier</h2><span>What the system does</span></header>
+      <ul class="blocks">
+        <li class="block"><b>Capture</b><p>Joins or records the meeting and checks consent first.</p><span class="chips"><a class="fchip" href="srd.html#f-01" title="AI meeting transcription">F-01</a></span></li>
+        <li class="block"><b>Transcription</b><p>Speech to text in Bengali, English or both, with names and timestamps.</p><span class="chips"><a class="fchip" href="srd.html#f-02" title="Multilingual transcription">F-02</a></span></li>
+        <li class="block"><b>Understanding</b><p>Writes the summary and finds the decisions and action items.</p><span class="chips"><a class="fchip" href="srd.html#f-03" title="AI meeting summary">F-03</a> <a class="fchip" href="srd.html#f-04" title="Decision extraction">F-04</a> <a class="fchip" href="srd.html#f-05" title="Action item extraction">F-05</a></span></li>
+        <li class="block"><b>Approval and confirmation</b><p>Holds every AI draft until the project manager approves, then asks the client to confirm.</p><span class="chips"><a class="fchip" href="srd.html#f-09" title="Client decision confirmation">F-09</a></span></li>
+        <li class="block"><b>Checks and alerts</b><p>Compares requests with the contract, links changed decisions and spots new work.</p><span class="chips"><a class="fchip" href="srd.html#f-10" title="Contract scope detection">F-10</a> <a class="fchip" href="srd.html#f-11" title="Decision version comparison">F-11</a> <a class="fchip" href="srd.html#f-14" title="New-work opportunities">F-14</a></span></li>
+        <li class="block"><b>Ticket sync</b><p>Creates tickets in the project tool and reads their status back.</p><span class="chips"><a class="fchip" href="srd.html#f-06" title="Decision-to-task automation">F-06</a></span></li>
+        <li class="block"><b>Questions and answers</b><p>Answers from the records a user may see, and shows the source.</p><span class="chips"><a class="fchip" href="srd.html#f-08" title="Live in-meeting AI query">F-08</a> <a class="fchip" href="srd.html#f-12" title="AI meeting chatbot">F-12</a></span></li>
+        <li class="block"><b>Proposal drafting</b><p>Drafts scope, hours and price from the rate card and past projects.</p><span class="chips"><a class="fchip" href="srd.html#f-13" title="Proposal from a discovery call">F-13</a></span></li>
+      </ul>
+    </section>
+    <aside class="arch-out" aria-label="Outside services">
+      <header><b>Outside services</b><span>Connected, not built by us</span></header>
+      <ul>
+        <li><b>Calendars</b><span>Google Calendar, Outlook Calendar</span></li>
+        <li><b>Meeting platforms</b><span>Google Meet, Zoom, Microsoft Teams</span></li>
+        <li><b>Speech-to-text service</b><span>To be chosen</span></li>
+        <li><b>AI language model</b><span>Used under <span class="nb">no-training terms</span></span></li>
+        <li><b>Project tools</b><span>CRO Dashboard, Trello, Jira</span></li>
+        <li><b>Email service</b><span>Company email service</span></li>
+      </ul>
+    </aside>
+    </div>
+    <div class="tier-link"><i></i><span>Only the application tier can read or change the records</span><i></i></div>
+    <section class="tier tier-data" aria-label="Data tier">
+      <header class="tier-head"><h2>Data tier</h2><span>What is kept</span></header>
+      <ul class="blocks">
+        <li class="block"><b>Recordings</b><p>The audio of each meeting, kept for the period set per project.</p></li>
+        <li class="block"><b>Transcripts</b><p>Every line with its speaker and timestamp.</p></li>
+        <li class="block"><b>Projects, decisions and action items</b><p>Filed by project, with every version of a decision.</p><span class="chips"><a class="fchip" href="srd.html#f-07" title="Project-based organization">F-07</a></span></li>
+        <li class="block"><b>Approvals and audit log</b><p>Who approved, who confirmed, and when.</p></li>
+        <li class="block"><b>Contracts and rate card</b><p>The scope items read from each contract, and our rates.</p></li>
+        <li class="block"><b>Evidence packs</b><p>Statement, transcript reference and audio clip, locked after confirmation.</p><span class="chips"><a class="fchip" href="srd.html#f-15" title="Evidence-backed client approval">F-15</a></span></li>
+      </ul>
+    </section>
+  </div>
+  <p class="d-note">This is the complete product. Stage 1, the internal pilot, builds the parts for 7 of the 15 features. The <a href="srd.html#stages">SRD, section 10</a>, shows what is delivered when.</p>
+</section>
+
+<section class="wrap d-sec" id="why">
+  <h2 class="d-h2">Why three tiers</h2>
+  <ul class="why">
+    <li><b>Safer</b><p>Recordings and decisions sit in the data tier. No browser, phone or client link can reach them directly.</p></li>
+    <li><b>Easier to change</b><p>We can change a screen, or add a phone app, without touching the rules or the stored records.</p></li>
+    <li><b>Easier to grow</b><p>When more meetings are recorded at once, we enlarge the tier that does the work and leave the others as they are.</p></li>
+  </ul>
+</section>
+
+<section class="wrap d-sec" id="flow">
+  <h2 class="d-h2">One meeting, six steps</h2>
+  <p class="d-sub">Every meeting goes through the same six steps. Read each step from top to bottom: what people see, what the system does, and what is kept.</p>
+  <div class="lanes">
+    <ul class="lane-names" aria-hidden="true">
+      <li class="lane-presentation"><b>Presentation tier</b><span>What people see</span></li>
+      <li class="lane-application"><b>Application tier</b><span>What the system does</span></li>
+      <li class="lane-data"><b>Data tier</b><span>What is kept</span></li>
+    </ul>
+    <ol class="aflow">
+      <li class="astep astep-sys">
+        <div class="astep-head"><span class="flow-n">1</span><h3>Record</h3><span class="astep-who"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>System</span></div>
+        <div class="cell cell-presentation"><span class="cell-tier">Presentation tier</span><p>The AI notetaker in the call, or a recorder in the room</p><a href="prototype/new-meeting.html" title="Open screen 4, New meeting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Screen 4</a></div>
+        <div class="cell cell-application"><span class="cell-tier">Application tier</span><p>Tells everyone, then records the audio</p></div>
+        <div class="cell cell-data"><span class="cell-tier">Data tier</span><p>The recording</p></div>
+      </li>
+      <li class="astep astep-ai">
+        <div class="astep-head"><span class="flow-n">2</span><h3>Transcribe</h3><span class="astep-who"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>AI</span></div>
+        <div class="cell cell-presentation"><span class="cell-tier">Presentation tier</span><p>The transcript, with names and times</p><a href="prototype/meeting-transcript.html" title="Open screen 11, Transcript"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Screen 11</a></div>
+        <div class="cell cell-application"><span class="cell-tier">Application tier</span><p>Turns speech into text</p></div>
+        <div class="cell cell-data"><span class="cell-tier">Data tier</span><p>The transcript</p></div>
+      </li>
+      <li class="astep astep-ai">
+        <div class="astep-head"><span class="flow-n">3</span><h3>Understand</h3><span class="astep-who"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>AI</span></div>
+        <div class="cell cell-presentation"><span class="cell-tier">Presentation tier</span><p>Private alerts for our team during the call</p><a href="prototype/live-meeting.html" title="Open screen 5, Live meeting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Screen 5</a></div>
+        <div class="cell cell-application"><span class="cell-tier">Application tier</span><p>Finds decisions, action items, changes and extra work</p></div>
+        <div class="cell cell-data"><span class="cell-tier">Data tier</span><p>The AI draft</p></div>
+      </li>
+      <li class="astep astep-person">
+        <div class="astep-head"><span class="flow-n">4</span><h3>Approve</h3><span class="astep-who"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Project manager</span></div>
+        <div class="cell cell-presentation"><span class="cell-tier">Presentation tier</span><p>The draft, ready to correct and approve</p><a href="prototype/review.html" title="Open screen 6, Review and approve"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Screen 6</a></div>
+        <div class="cell cell-application"><span class="cell-tier">Application tier</span><p>Holds everything back until a person approves</p></div>
+        <div class="cell cell-data"><span class="cell-tier">Data tier</span><p>The approved record</p></div>
+      </li>
+      <li class="astep astep-person">
+        <div class="astep-head"><span class="flow-n">5</span><h3>Confirm</h3><span class="astep-who"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Client</span></div>
+        <div class="cell cell-presentation"><span class="cell-tier">Presentation tier</span><p>An email with one button. No login</p><a href="prototype/client-email.html" title="Open screen 7, Confirmation email"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Screen 7</a></div>
+        <div class="cell cell-application"><span class="cell-tier">Application tier</span><p>Sends the email and records the answer</p></div>
+        <div class="cell cell-data"><span class="cell-tier">Data tier</span><p>The confirmation and its proof</p></div>
+      </li>
+      <li class="astep astep-sys">
+        <div class="astep-head"><span class="flow-n">6</span><h3>Track</h3><span class="astep-who"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>System</span></div>
+        <div class="cell cell-presentation"><span class="cell-tier">Presentation tier</span><p>Action items, alerts and Ask AI</p><a href="prototype/action-items.html" title="Open screen 15, Action items"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Screen 15</a></div>
+        <div class="cell cell-application"><span class="cell-tier">Application tier</span><p>Creates tickets, sends reminders and answers questions</p></div>
+        <div class="cell cell-data"><span class="cell-tier">Data tier</span><p>Action items and their status</p></div>
+      </li>
+    </ol>
+  </div>
+  <div class="azones" aria-hidden="true">
+    <span class="azone azone-draft"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Steps 1 to 3: only our own team can see the result</span>
+    <span class="azone azone-shared"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>From step 4: shared only after the project manager approves</span>
+  </div>
+  <ul class="legend alegend" aria-label="Who acts in each step">
+    <li><span class="akey akey-sys"></span>The system</li>
+    <li><span class="akey akey-ai"></span>The AI, a draft until a person approves</li>
+    <li><span class="akey akey-person"></span>A person</li>
+  </ul>
+</section>
+
+<section class="wrap d-sec" id="live">
+  <h2 class="d-h2">During the meeting</h2>
+  <p class="d-sub">While the call is running, the transcript appears within a few seconds. Every line is checked, and the right person is told at once.</p>
+  <div class="live-head" aria-hidden="true"><span>Said in the call</span><span>What MeetIntelli AI does</span><span>Who is told</span></div>
+  <ol class="live-rows">
+    <li>
+      <div class="live-said"><figure class="say"><blockquote>“Could you also <mark>add Klarna as a payment option</mark> at&nbsp;checkout?”</blockquote><figcaption><span class="who">Sarah Bennett, Harbor &amp; Pine</span><a class="ts" href="prototype/live-meeting.html" title="Open the transcript at 00:21:05">00:21:05</a></figcaption></figure></div>
+      <div class="live-does"><p>Compares the request with the contract. Section 3.2 covers Stripe and PayPal only.</p></div>
+      <div class="live-told"><p>A scope alert goes to the project manager and the developer during the call. The client does not see it.</p><p class="live-ref"><a class="fchip" href="srd.html#f-10" title="Contract scope detection">F-10</a><a href="prototype/scope-alert.html">Screen 21: Scope alert</a></p></div>
+    </li>
+    <li>
+      <div class="live-said"><figure class="say"><blockquote>“Next year we’re also thinking about <mark>a loyalty app for our regular customers.</mark>”</blockquote><figcaption><span class="who">Sarah Bennett, Harbor &amp; Pine</span><a class="ts" href="prototype/live-meeting.html" title="Open the transcript at 00:18:20">00:18:20</a></figcaption></figure></div>
+      <div class="live-does"><p>Recognizes a hint of new work, even though the client did not ask for anything.</p></div>
+      <div class="live-told"><p>The account director is told during the call, with the exact words.</p><p class="live-ref"><a class="fchip" href="srd.html#f-14" title="New-work opportunities">F-14</a><a href="prototype/opportunities.html">Screen 22: Opportunities</a></p></div>
+    </li>
+    <li>
+      <div class="live-said"><figure class="say"><blockquote>“Instead of three steps, we’d now like <mark>the whole checkout on one page, with the order summary on the right.</mark>”</blockquote><figcaption><span class="who">Sarah Bennett, Harbor &amp; Pine</span><a class="ts" href="prototype/live-meeting.html" title="Open the transcript at 00:14:10">00:14:10</a></figcaption></figure></div>
+      <div class="live-does"><p>Finds the earlier decision from 3&nbsp;December and links the two as versions.</p></div>
+      <div class="live-told"><p>After the project manager approves, the people with open tickets on the old version are told.</p><p class="live-ref"><a class="fchip" href="srd.html#f-11" title="Decision version comparison">F-11</a><a href="prototype/decision-changes.html">Screen 14: Decision changes</a></p></div>
+    </li>
+    <li>
+      <div class="live-said"><p class="typed"><span>Typed by a team member</span>What did we agree about guest checkout?</p></div>
+      <div class="live-does"><p>Searches this project’s past meetings and answers with the meeting and the timestamp.</p></div>
+      <div class="live-told"><p>Only the person who asked sees the answer.</p><p class="live-ref"><a class="fchip" href="srd.html#f-08" title="Live in-meeting AI query">F-08</a><a href="prototype/live-meeting.html">Screen 5: Live meeting</a></p></div>
+    </li>
+  </ol>
+  <p class="d-note">Sample data from the prototype: a weekly client call on the Checkout Redesign project.</p>
+</section>
+
+<section class="wrap d-sec" id="safeguards">
+  <h2 class="d-h2">Safeguards</h2>
+  <p class="d-sub">Eight rules apply to every feature. The pitch commits to three of them by name: consent for every recording, no-training AI terms, and a person approves every update.</p>
+  <div class="tbl-scroll">
+  <table class="d-tbl">
+    <thead><tr><th></th><th>Rule</th><th>What it means</th><th>Where it applies</th></tr></thead>
+    <tbody>
+      <tr><td class="strong nowrap">Q-1</td><td class="strong">Consent</td><td>A meeting is recorded only after everyone has been told. The notetaker announces itself.</td><td>Step 1, before recording starts</td></tr>
+      <tr><td class="strong nowrap">Q-2</td><td class="strong">A person approves</td><td>Nothing the AI writes reaches a client or a project tool until a person has approved it.</td><td>Step 4, before anything leaves the system</td></tr>
+      <tr><td class="strong nowrap">Q-3</td><td class="strong">Access</td><td>Staff sign in with the company account. People see only their own projects. A client link opens only that client’s decisions and expires.</td><td>Every screen, and the link in the client email</td></tr>
+      <tr><td class="strong nowrap">Q-4</td><td class="strong">Data protection</td><td>Recordings, transcripts and contracts are encrypted in transit and at rest. AI providers are used under <span class="nb">no-training terms</span>.</td><td>Stored data and the AI services</td></tr>
+      <tr><td class="strong nowrap">Q-5</td><td class="strong">Speed</td><td>Live transcript and alerts appear within a few seconds. Summary, decisions and action items are ready about 10 minutes after the meeting ends.<small>A target, to be measured in the pilot.</small></td><td>Steps 2 and 3</td></tr>
+      <tr><td class="strong nowrap">Q-6</td><td class="strong">Accuracy</td><td>About 80% of AI notes are kept as written by the project manager. Bengali accuracy is measured on our own recordings.<small>A target, to be measured in the pilot.</small></td><td>Steps 2 and 3, measured in the pilot</td></tr>
+      <tr><td class="strong nowrap">Q-7</td><td class="strong">Audit trail</td><td>Every approval, confirmation and change is logged with the person and the time.</td><td>Steps 4, 5 and 6</td></tr>
+      <tr><td class="strong nowrap">Q-8</td><td class="strong">Retention</td><td>Audio and transcripts are kept for the period set per project and deleted on request.</td><td>Stored data</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap d-sec" id="choices">
+  <h2 class="d-h2">Choices still open</h2>
+  <p class="d-sub">The three tiers are the initial decision. Four technology choices inside them are still open.</p>
+  <div class="tbl-scroll">
+  <table class="d-tbl">
+    <thead><tr><th>Part</th><th>What we need</th><th>How it is decided</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">Speech-to-text service</td><td>A service that handles Bengali, English and both mixed in one sentence.</td><td>Chosen by an accuracy test on our own recordings, before Stage 1 is built.</td></tr>
+      <tr><td class="strong">AI language model</td><td>A large language model used through an API, for example Claude, under <span class="nb">no-training terms</span>.</td><td>Chosen with the same test recordings, on quality and cost.</td></tr>
+      <tr><td class="strong">AI notetaker</td><td>A meeting bot that joins Google Meet, Zoom and Microsoft Teams calls.</td><td>Build it, or use a licensed service. Decided before Stage 1 is built.</td></tr>
+      <tr><td class="strong">Hosting and storage</td><td>A managed database and encrypted file storage.</td><td>The hosting region needs a decision from management and a check against client contracts.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="d-note">The open questions are also listed in the <a href="srd.html#assumptions">SRD, section 11</a>.</p>
+</section>
+
+<div class="wrap"><p class="arch-later">If needed, we can scale the system to a microservice architecture later.</p></div>
+</main>
+<footer class="site-foot">
+  <img src="assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37">
+  <p>Strictly confidential. EchoLogyx Ltd. Version 1.0, 30&nbsp;December&nbsp;2026.</p>
+  <p>Names, clients and figures inside the screens are sample data.</p>
+</footer>
+
+</body>
+</html>
