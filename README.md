@@ -32,6 +32,15 @@ node src/check.mjs            # check every link and anchor
 Needs Node 22 or newer. The three `capture` steps also need Chrome or Chromium, and the two PDF steps need
 `pdfinfo` and `pdftotext` (poppler-utils). Nothing is installed from npm.
 
+## The public demo
+
+<https://abdoon-elx.github.io/meet-intelli-ai-srd-demo/> shows the `gh-pages` branch of this repository.
+To publish a change, rebuild, commit, and push both branches. The page follows a few minutes later.
+
+```sh
+git push origin main main:gh-pages
+```
+
 ## Good to know
 
 - Names, clients, dates and figures inside the screens are **sample data**.
