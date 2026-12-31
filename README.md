@@ -1,4 +1,4 @@
-# MeetIntelli AI: package for management
+# MeetIntelli AI: package for top management
 
 Open **`index.html`** in a browser. It is the landing page and shows the sitemap of everything below.
 All pages are static files with relative links. No server and no internet connection are needed.

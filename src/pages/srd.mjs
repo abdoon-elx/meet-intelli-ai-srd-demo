@@ -58,7 +58,7 @@ export default function () {
 
   const history = `<table class="d-tbl">
     <thead><tr><th>Version</th><th>Date</th><th>Change</th><th>By</th></tr></thead>
-    <tbody><tr><td>${meta.version}</td><td class="nowrap">${meta.date}</td><td>First draft for management review</td><td class="nowrap">${meta.author}</td></tr></tbody>
+    <tbody><tr><td>${meta.version}</td><td class="nowrap">${meta.date}</td><td>First draft for top management review</td><td class="nowrap">${meta.author}</td></tr></tbody>
   </table>`;
 
   const cover = `<div class="cover print-only">
@@ -105,7 +105,7 @@ ${cover}
   <div class="srd-body">
 ${open('summary')}
   <p>${meta.promise} ${meta.promise2}</p>
-  <p>This document says what the product must do. It is written for management, so it uses plain language and leaves out technical detail. Every feature can be seen in the prototype.</p>
+  <p>This document says what the product must do. It is written for top management, so it uses plain language and leaves out technical detail. Every feature can be seen in the prototype.</p>
   <dl class="facts">
     ${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('\n    ')}
   </dl>

@@ -480,6 +480,6 @@ ${slides}
   return {
     file: 'presentation.html',
     html: htmlDoc({ title: `Presentation | ${meta.product}`, css: ['deck.css'], body, bodyClass: 'deck', headExtra: boot, scripts: ['deck.js', 'deck-viz.js'],
-      description: `${meta.product}: the business case for management. Market, demand, plan and possible profit in ${total} slides.` }),
+      description: `${meta.product}: the business case for top management. Market, demand, plan and possible profit in ${total} slides.` }),
   };
 }

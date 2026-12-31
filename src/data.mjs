@@ -13,7 +13,7 @@ export const meta = {
   author: 'Abdoon Nur',
   authorRole: 'Senior Software Engineer',
   version: '1.0',
-  status: 'Draft for management review',
+  status: 'Draft for top management review',
   date: '31 December 2026',
   pitchRef: 'MeetIntelli AI pitch, 23/12/2026',
   srdPdf: 'docs/MeetIntelli-AI-SRD.pdf',
