@@ -24,7 +24,7 @@ body.deck{background:#0C152B;color:var(--ink);overflow:hidden;font-size:16px;
 .slide-no{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
 .slide-notes{display:none}
 
-/* ---------- The four parts of the story, at the top of every slide ---------- */
+/* ---------- The five parts of the story, at the top of every slide ---------- */
 .parts{position:absolute;left:64px;top:20px;display:flex;font-size:13px;font-weight:650;line-height:1}
 .parts li{display:flex;align-items:center}
 .parts li + li::before{content:"";width:20px;height:1px;margin:0 8px;background:var(--ink-4)}
@@ -59,7 +59,7 @@ a.cite:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:no
 .t-product span:last-child{margin-left:6px;padding-left:18px;border-left:1.5px solid var(--ink-4);font-family:var(--font);font-size:19px;font-weight:600;letter-spacing:0;word-spacing:0;color:var(--ink-3)}
 .t-lines{margin-top:22px;padding-left:28px;border-left:10px solid var(--mark);font-size:91px;line-height:1.03;letter-spacing:-.03em}
 .t-lines a{display:block;width:fit-content;white-space:nowrap;color:inherit}
-.t-lines a:hover{text-decoration:none;background:linear-gradient(to bottom,transparent 60%,var(--mark) 60%,var(--mark) 90%,transparent 90%)}
+.t-lines a:hover{text-decoration:none;background:linear-gradient(to bottom,transparent 60%,var(--mark-soft) 60%,var(--mark-soft) 90%,transparent 90%)}
 .t-promise{margin-top:28px;font-size:22px;line-height:1.45;color:var(--ink-2);max-width:900px}
 .t-meta{position:absolute;left:64px;right:64px;bottom:12px;display:flex;gap:64px;padding-top:13px;border-top:1.5px solid var(--ink)}
 .t-meta dt{font-size:13px;color:var(--ink-3);font-weight:600}
@@ -71,14 +71,17 @@ a.cite:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:no
 .viz-head{display:flex;align-items:center;gap:10px;min-height:30px;margin-bottom:8px}
 .viz-head b{font-size:15px;font-weight:700;line-height:1.3}
 .viz-head > :nth-child(2){margin-left:auto}
-.viz-toggle{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink-2);
+.viz-toggle{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--btn-line);border-radius:7px;background:var(--paper);color:var(--ink-2);
   font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
-.viz-toggle:hover{border-color:var(--ink-4);color:var(--ink)}
-.viz-toggle[aria-pressed="true"]{background:var(--desk);color:var(--ink)}
+.viz-toggle:hover{border-color:var(--mark-deep);background:var(--mark-tint);color:var(--ink)}
+.viz-toggle[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
 .viz-toggle .ico{width:14px;height:14px}
 .viz-numbers{display:none}
 .viz.is-table .viz-plot{display:none}
 .viz.is-table .viz-numbers{display:block}
+.viz.is-table .viz-key{display:none}
+.viz-head > .viz-key + .viz-toggle{margin-left:0}
+.viz.is-table .viz-key + .viz-toggle{margin-left:auto}
 .viz-foot{margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
 
 .viz-svg{display:block;max-width:none;overflow:visible}
@@ -93,6 +96,14 @@ a.cite:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:no
 .viz-svg .viz-ref-text{font-size:13px;font-weight:650;fill:var(--ink-2)}
 .viz-l{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .viz-bar{fill:var(--c)}
+/* Prices: solid up to the cheapest plan, light up to the most expensive one. Dashed is our own estimate, like the dashed tag. */
+.viz-upto{fill:var(--c);fill-opacity:.38}
+.viz-est{fill:var(--c);fill-opacity:.1;stroke:var(--c);stroke-width:1.5;stroke-dasharray:5 3.5}
+.viz-key{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink-2)}
+.viz-key li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.viz-key i{width:16px;height:11px;border-radius:2px;background:var(--c)}
+.viz-key .is-upto{opacity:.38}
+.viz-key .is-est{border:1.5px dashed var(--ink-3);background:transparent}
 .viz-dot,.viz-mark{fill:var(--c);stroke:var(--paper);stroke-width:2}
 .viz-svg .viz-end-v{font-weight:750;fill:var(--ink);font-variant-numeric:tabular-nums}
 .viz-lead,.viz-drop{stroke:var(--ink-4);stroke-width:1}
@@ -108,6 +119,7 @@ a.cite:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:no
 .viz-svg .viz-name{font-size:15px;font-weight:600;fill:var(--ink)}
 .viz-svg .viz-sub{font-size:12.5px;fill:var(--ink-3)}
 .viz-svg .viz-value{font-size:15px;font-weight:750;fill:var(--ink);font-variant-numeric:tabular-nums}
+.viz-svg .viz-value.viz-none{font-weight:550;fill:var(--ink-2)}
 .viz-svg .viz-row-sum .viz-name{font-weight:750}
 .viz-link{stroke:var(--ink-4);stroke-width:1}
 .viz-svg .viz-x{font-size:13px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
@@ -121,6 +133,12 @@ a.cite:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:no
 .viz-table .num{text-align:right}
 .viz-table thead th{padding-top:4px;border-bottom:1.5px solid var(--ink);font-size:13px;font-weight:700;color:var(--ink-3)}
 .viz-table tbody th{font-weight:650}
+.viz-table-text{table-layout:fixed}
+.viz-table-text td,.viz-table-text th{padding:9px 8px 9px 0;font-size:14px;line-height:1.42;vertical-align:top}
+.viz-table-text th:first-child{width:158px}
+.viz-table-text td{color:var(--ink-2)}
+.viz-table-text td b{margin-right:3px;font-weight:650;color:var(--ink)}
+.viz-table-text th small{display:block;font-size:12.5px;font-weight:500;color:var(--ink-3)}
 
 /* The marks arrive once, each time a slide opens: bars grow from their baseline, lines are drawn from left to right. */
 @keyframes viz-x{from{transform:scaleX(0)}}
@@ -163,7 +181,16 @@ html[data-capture] .slide *{animation:none!important}
 .cols-market{grid-template-columns:800px minmax(0,1fr);gap:40px}
 .cols-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
 
-/* ---------- 4. The gap ---------- */
+/* ---------- 4. Competitors and their prices ---------- */
+.cols-rivals{grid-template-columns:800px minmax(0,1fr);gap:44px;margin-top:18px}
+.byhand h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
+.byhand p{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.42;color:var(--ink-2)}
+.byhand h3 + p{border-top:1.5px solid var(--ink)}
+.byhand .fact-v{margin-bottom:4px}
+.byhand .tag-est{margin-left:12px;letter-spacing:0}
+.byhand-end b{color:var(--ink)}
+
+/* ---------- 5. The gap ---------- */
 .gap{width:100%;margin-top:16px;table-layout:fixed}
 .gap th,.gap td{height:43px;padding:0 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
 .gap thead th{height:50px;padding-bottom:7px;border-bottom:1.5px solid var(--ink);font-weight:400;vertical-align:bottom}
@@ -189,7 +216,7 @@ html[data-capture] .slide *{animation:none!important}
 .gap-key .gm .ico{width:11px;height:11px}
 .gap-key .gap-key-note{color:var(--ink-3)}
 
-/* ---------- 5. The need ---------- */
+/* ---------- 6. The need ---------- */
 .wafs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:22px}
 .wafs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-content:start;border-radius:6px;outline-offset:8px}
 .waf{display:grid;grid-template-columns:repeat(10,14px);gap:3px}
@@ -217,48 +244,137 @@ html[data-capture] .slide *{animation:none!important}
 .seg-key li{display:inline-flex;align-items:center;gap:7px}
 .seg-key i{flex:none;width:11px;height:11px;border-radius:3px;background:var(--c)}
 
-/* ---------- 6. Who will buy ---------- */
-.cols-buyers{grid-template-columns:560px minmax(0,1fr);gap:48px}
-.firsts{margin-top:18px}
-.firsts h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
-.firsts ul{margin-top:8px;border-bottom:1px solid var(--line)}
-.firsts li{position:relative;padding:6px 0 6px 20px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.35;color:var(--ink-2)}
-.firsts li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:2px;background:var(--ink)}
-.onein{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;padding-top:8px}
+/* ---------- 7. Who pays for it, and how many of them there are ---------- */
+.cols-buyers{grid-template-columns:minmax(0,1fr) 484px;gap:52px}
+.roles{width:100%}
+.roles th,.roles td{padding:13px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.roles thead th{padding:0 0 7px;border-bottom:1.5px solid var(--ink);font-size:13px;font-weight:700;color:var(--ink-3)}
+.roles tbody th{width:192px;padding-right:12px;font-size:17.5px;font-weight:700;line-height:1.3}
+.roles tbody th small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:var(--ink-3)}
+.roles tbody td{font-size:15.5px;line-height:1.42;color:var(--ink-2)}
+.roles tbody td:nth-child(2){width:150px;padding-right:18px;font-size:16.5px;font-weight:650;color:var(--ink)}
+.roles .is-main th,.roles .is-main td:nth-child(2){font-size:20px;font-weight:750}
+.roles .is-main td{padding-bottom:16px}
+.onein{margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
 /* One dot for every firm in "1 in N". The marked one is the customer. */
 .dots{display:grid;grid-template-columns:repeat(var(--cols,20),9px);gap:4px}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--viz-mute)}
-.dots i.on{position:relative;z-index:1;background:var(--pen);box-shadow:0 0 0 4px var(--mark)}
-.onein-text p{margin-top:8px;font-size:16.5px;line-height:1.42;color:var(--ink-2)}
-.onein-more{grid-column:1 / -1;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.42;color:var(--ink-2)}
-.onein-more b{color:var(--ink)}
+.dots i.on{position:relative;z-index:1;background:var(--mark);box-shadow:0 0 0 4px var(--mark-soft)}
+.onein p{display:flex;align-items:center;gap:20px;margin-top:14px;font-size:15.5px;line-height:1.42;color:var(--ink-2)}
+.onein .fact-v{flex:none}
 
-/* ---------- 7. What we offer: the sentence, what happens to it, what it is worth ---------- */
-.paths{margin-top:20px;border-bottom:1px solid var(--line)}
-.paths > li{display:grid;grid-template-columns:400px minmax(0,1fr) 296px;gap:36px;align-items:center;padding:19px 0;border-top:1px solid var(--line)}
-.paths > li:first-child{border-top:1.5px solid var(--ink)}
-.path-say .say blockquote{font-size:20px;line-height:1.4}
+/* ---------- 8. Why switch: the sentence, what happens to it today, what happens with us, what it is worth ---------- */
+.paths{width:100%;margin-top:18px;table-layout:fixed}
+.paths th,.paths td{padding:15px 28px 15px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.paths thead th{padding-top:0;padding-bottom:7px;border-bottom:1.5px solid var(--ink);font-size:13px;font-weight:700;color:var(--ink-3)}
+.paths th:nth-child(1){width:334px} .paths th:nth-child(2){width:252px} .paths th:nth-child(3){width:330px}
+.paths th:last-child,.paths td:last-child{padding-right:0}
+.path-say .say blockquote{font-size:18.5px;line-height:1.4}
 .path-say .say figcaption{margin-top:6px}
+.path-today{font-size:15.5px;line-height:1.42;color:var(--ink-2)}
+.path-today div{display:flex;gap:9px}
+.path-today .ico{width:17px;height:17px;margin-top:3px;color:var(--viz-mute);stroke-width:2.6}
 .path-steps{counter-reset:step}
-.path-steps li{counter-increment:step;position:relative;padding:3px 0 3px 32px;font-size:15.5px;line-height:1.35;color:var(--ink-2)}
-.path-steps li::before{content:counter(step);position:absolute;left:0;top:2px;display:grid;place-items:center;width:21px;height:21px;border:1.5px solid var(--ink);border-radius:50%;
+.path-steps li{counter-increment:step;position:relative;padding:2px 0 5px 32px;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.path-steps li::before{content:counter(step);position:absolute;left:0;top:1px;display:grid;place-items:center;width:21px;height:21px;border:1.5px solid var(--ink);border-radius:50%;
   font-size:12px;font-weight:750;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.path-steps li + li::after{content:"";position:absolute;left:10px;top:-4px;width:1.5px;height:6px;background:var(--ink)}
-.path-end b{display:block;font-size:19px;line-height:1.28;font-weight:750;text-wrap:balance}
-.path-end span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.path-end a:not(.fchip){flex-basis:100%;display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:13.5px;font-weight:650}
+.path-end b{display:block;font-size:18px;line-height:1.28;font-weight:750;text-wrap:balance}
+.path-end > span{display:block;margin-top:6px}
+.path-end .phase-mark{font-size:13.5px;font-weight:650}
+.path-end a{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:13.5px;font-weight:650}
 .path-end a .ico{width:10px;height:10px}
-.path-foot{display:flex;align-items:center;gap:10px;margin-top:16px}
-.path-foot span{flex:1;font-size:15.5px;color:var(--ink-2)}
+.reasons{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:20px}
+.reasons li{position:relative;padding-left:27px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.reasons b{display:block;font-size:16.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+.reasons .logo-mark{position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:5px}
+.reasons .logo-mark .ico{width:12px;height:12px}
 
-/* ---------- 8 to 10. The three profit slides: numbers you can move ---------- */
+/* ---------- 9. Phase 1 as one line of five steps, and what waits ---------- */
+.five{counter-reset:five;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:36px}
+.five li{counter-increment:five;position:relative}
+.five li::before{content:counter(five);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+.five li:not(:last-child)::after{content:"";position:absolute;left:42px;right:8px;top:16px;height:2px;background:var(--ink)}
+.five a{display:block;margin-top:12px;padding-right:22px;color:var(--ink)}
+.five a:hover{text-decoration:none}
+.five b{display:block;font-size:25px;font-weight:750;line-height:1.2;letter-spacing:-.015em}
+.five a span{display:block;margin-top:5px;min-height:46px;font-size:16.5px;line-height:1.38;color:var(--ink-2)}
+.five small{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:14px;font-weight:650;color:var(--pen)}
+.five small .ico{width:10px;height:10px}
+.five a:hover small{text-decoration:underline}
+.waits{display:grid;grid-template-columns:508px minmax(0,1fr) 262px;gap:44px;margin-top:40px;padding-top:24px;border-top:1.5px solid var(--ink)}
+.waits h3{display:flex;align-items:center;gap:9px;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+.waits section > p{margin-top:1px;font-size:13.5px;color:var(--ink-3)}
+.waits li{position:relative;padding:5px 0 5px 17px;font-size:16px;line-height:1.35;color:var(--ink-2)}
+.waits li::before{content:"";position:absolute;left:1px;top:13px;width:6px;height:6px;border-radius:2px;background:var(--ink-4)}
+.waits ul{margin-top:9px}
+.wait-2 ul{columns:2;column-gap:26px}
+.wait-2 li{break-inside:avoid}
+.seenow .btn{display:flex;justify-content:flex-start;margin-top:8px}
+.seenow p + .btn{margin-top:12px}
+
+/* ---------- 10. How we make money ---------- */
+.cols-pricing{grid-template-columns:minmax(0,1fr) 440px;gap:56px}
+.plans{width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+.plans th,.plans td{padding:8px 0;border-bottom:1px solid var(--line);text-align:right;font-size:16.5px}
+.plans tbody th{text-align:left;font-size:15px;font-weight:500;color:var(--ink-2)}
+.plans thead td{width:262px}
+.plans thead th{padding-top:0;border-bottom:1.5px solid var(--ink);font-size:16.5px;font-weight:750}
+.plans thead td{border-bottom:1.5px solid var(--ink)}
+.plans thead i{display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:3px;background:var(--c)}
+.plans tbody td{font-weight:600}
+.plans .plans-price td{padding:7px 0;font-size:31px;line-height:1.15;font-weight:750;letter-spacing:-.022em}
+.plans .tag-est{margin-left:8px}
+.plans-note{margin-top:10px;font-size:14px;line-height:1.42;color:var(--ink-2)}
+.goals{margin-top:26px;padding-top:16px;border-top:1.5px solid var(--ink)}
+.goals h3{font-size:15px;font-weight:700;line-height:1.3}
+.goal{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;margin-top:16px}
+.goal p{font-size:13px;line-height:1.3;color:var(--ink-3)}
+.goal p b{display:block;font-size:15px;font-weight:650;color:var(--ink)}
+.goal-bar{display:flex;align-items:center;gap:10px;padding-right:62px}
+.goal-bar .seg-bar{flex:none;height:38px}
+.goal-bar .seg-bar span{padding:0 6px;font-size:13px;white-space:nowrap}
+.goal-bar .seg-bar span:only-child{border-radius:0 4px 4px 0}
+.goal-bar .seg-bar span:first-child{border-top-left-radius:0;border-bottom-left-radius:0}
+.goal-bar > b{margin-right:-62px;font-size:16.5px;font-weight:750;font-variant-numeric:tabular-nums}
+.ways h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
+.ways ul{margin-top:11px;border-top:1.5px solid var(--ink)}
+.ways li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:11px 0 12px;border-bottom:1px solid var(--line)}
+.ways li > .logo-mark{width:19px;height:19px;margin-top:1px;border-radius:5px}
+.ways li > .logo-mark .ico{width:12px;height:12px}
+.ways li > .ico{width:19px;height:19px;margin-top:1px;stroke-width:2.8;color:var(--viz-mute)}
+.ways li p{font-size:15px;line-height:1.4;color:var(--ink-2)}
+.ways li p:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;color:var(--ink)}
+.ways li b{font-weight:700}
+.ways .is-no b{font-weight:600;color:var(--ink-2)}
+.verdict{font-size:13.5px;font-weight:650;color:var(--ink-3);white-space:nowrap}
+.is-yes .verdict{color:var(--ink)}
+.ways-end{margin-top:14px;font-size:15.5px;line-height:1.42;color:var(--ink-2)}
+.ways-end b{color:var(--ink)}
+
+/* ---------- 11. The first ten customers ---------- */
+.cols-ten{grid-template-columns:minmax(0,1fr) 440px;gap:52px}
+.ten{width:100%}
+.ten th,.ten td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ten thead th{padding:0 0 8px;border-bottom:1.5px solid var(--ink);font-size:13px;font-weight:700;color:var(--ink-3)}
+.ten thead .tag-est{height:20px;margin-left:6px;padding:0 6px;font-size:11.5px}
+.ten tbody th{padding-right:24px;font-size:17.5px;font-weight:700;line-height:1.3}
+.ten tbody th span{display:block;margin-top:3px;font-size:15px;font-weight:400;line-height:1.42;color:var(--ink-2)}
+.ten tbody td:last-child{width:104px;font-size:14.5px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+/* Ten numbered places, one for each customer */
+.ten .seats{width:172px}
+.seats i{display:inline-grid;place-items:center;width:25px;height:25px;margin:0 4px 4px 0;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:750;font-style:normal;font-variant-numeric:tabular-nums}
+.audit{margin-top:12px;padding-top:2px;border-top:1px solid var(--line)}
+.audit > p{margin-top:8px;font-size:15.5px;line-height:1.42;color:var(--ink-2)}
+.audit > p b{color:var(--ink)}
+
+/* ---------- 12 to 14. The three profit slides: numbers you can move ---------- */
 .cols-calc{grid-template-columns:392px minmax(0,1fr);gap:56px}
 .cols-earn{grid-template-columns:660px minmax(0,1fr);gap:48px}
 .cols-payback{grid-template-columns:850px minmax(0,1fr);gap:32px}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
-.pick{height:32px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-2);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
-.pick:hover{border-color:var(--ink-4);color:var(--ink)}
-.pick[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.pick{height:32px;padding:0 13px;border:1px solid var(--btn-line);border-radius:999px;background:var(--paper);color:var(--ink-2);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.pick:hover{border-color:var(--mark-deep);background:var(--mark-tint);color:var(--ink)}
+.pick[aria-pressed="true"]{border-color:var(--mark);background:var(--mark);color:var(--on-mark)}
 .seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px}
 .seg .pick{height:26px;padding:0 11px;border:0;font-size:13px}
 .ctl{display:block;margin-top:13px}
@@ -268,12 +384,12 @@ html[data-capture] .slide *{animation:none!important}
 .ctl-hint{display:block;font-size:12.5px;line-height:1.35;color:var(--ink-3)}
 .ctl input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:1px 0 0;background:transparent;cursor:pointer}
 .ctl input[type=range]:focus-visible{outline:none}
-.ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--pen) var(--p,50%),var(--line) var(--p,50%))}
-.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:2px solid var(--pen);border-radius:50%;background:var(--paper);box-shadow:0 1px 3px rgba(20,33,61,.28)}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--mark) var(--p,50%),var(--line) var(--p,50%))}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid #fff;border-radius:50%;background:var(--mark);box-shadow:0 0 0 1px var(--mark),0 1px 4px rgba(20,33,61,.4)}
 .ctl input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--pen-tint),0 0 0 5.5px var(--pen)}
 .ctl input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
-.ctl input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--pen)}
-.ctl input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid var(--pen);border-radius:50%;background:var(--paper)}
+.ctl input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--mark)}
+.ctl input[type=range]::-moz-range-thumb{width:14px;height:14px;border:3px solid #fff;border-radius:50%;background:var(--mark);box-shadow:0 0 0 1px var(--mark),0 1px 4px rgba(20,33,61,.4)}
 .ctl input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px var(--pen-tint),0 0 0 5.5px var(--pen)}
 .calc-note{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink-3)}
 
@@ -310,7 +426,7 @@ html[data-capture] .slide *{animation:none!important}
 .assume li::before{content:"";position:absolute;left:1px;top:10px;width:5px;height:5px;border-radius:1.5px;background:var(--ink-3)}
 .assume p{margin-top:5px;font-size:13px;line-height:1.48;color:var(--ink-2)}
 
-/* ---------- 11. Risks ---------- */
+/* ---------- 15. Risks ---------- */
 .cols-risks{grid-template-columns:minmax(0,1fr) 330px;gap:44px;margin-top:26px}
 .risks{width:100%}
 .risks th,.risks td{padding:15px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -330,14 +446,14 @@ html[data-capture] .slide *{animation:none!important}
 .gates li::before{content:"";position:absolute;left:1px;top:11px;width:6px;height:6px;border-radius:2px;background:var(--ink)}
 .sidebox p{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--ink-3)}
 
-/* ---------- 12. Decision needed ---------- */
+/* ---------- 16. Decision needed ---------- */
 .slide-ask{background:var(--ink);color:#fff}
 .slide-ask .slide-foot{color:var(--side-mute)}
 .slide-ask .slide-brand{color:#fff}
 .slide-ask .parts a{color:var(--side-mute)}
 .slide-ask .parts a:hover,.slide-ask .parts .is-on a{color:#fff}
 .slide-ask .parts li + li::before{background:#4A5878}
-.ask-kicker{display:inline-block;font-size:15.5px;font-weight:750;color:var(--ink);background:var(--mark);padding:3px 10px;border-radius:5px}
+.ask-kicker{display:inline-block;font-size:15.5px;font-weight:750;color:var(--on-mark);background:var(--mark);padding:3px 10px;border-radius:5px}
 .ask-title{font-size:63px;line-height:1.05;letter-spacing:-.026em;max-width:1040px;margin-top:18px;text-wrap:balance}
 .ask-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
 .ask-cols section{border-top:1.5px solid rgba(255,255,255,.4);padding-top:13px}
@@ -346,18 +462,17 @@ html[data-capture] .slide *{animation:none!important}
 .ask-cols li:last-child{border-bottom:0}
 .ask-cols li b{font-weight:750}
 .ask-links{display:flex;gap:12px;margin-top:26px}
-.ask-links .btn{border-color:#fff}
 .ask-note{margin-top:16px;font-size:14px;color:var(--side-mute)}
 
-/* ---------- 13. Sources and estimates ---------- */
-.srcs{margin-top:14px;columns:2;column-gap:44px;font-size:12.5px;line-height:1.4;color:var(--ink-2)}
-.srcs li{position:relative;break-inside:avoid;padding:0 0 5px 28px}
+/* ---------- 17. Sources and estimates ---------- */
+.srcs{margin-top:18px;columns:2;column-gap:40px;font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+.srcs li{position:relative;break-inside:avoid;padding:0 0 9px 28px}
 .srcs li::before{content:counter(list-item);position:absolute;left:0;top:0;display:grid;place-items:center;min-width:18px;height:16px;padding:0 4px;border-radius:4px;background:var(--desk);
   font-size:10.5px;font-weight:750;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .srcs b{font-weight:700;color:var(--ink)}
 .srcs a{font-weight:600;white-space:nowrap}
-.slide-sources .assume{margin-top:6px;padding:9px 13px 10px}
-.slide-sources .assume p{margin-top:3px;line-height:1.42}
+.slide-sources .assume{margin-top:14px;padding:9px 13px 10px}
+.slide-sources .assume p{margin-top:3px;font-size:13.5px;line-height:1.46}
 
 /* ---------- Controls ---------- */
 .deck-bar{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0C152B;color:#DCE2EE;font-size:13.5px;border-top:1px solid #25335B}

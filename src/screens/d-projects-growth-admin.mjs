@@ -8,7 +8,7 @@ const SOW = 'Harbor-Pine-Statement-of-Work-v1.2.pdf';
 const projectHead = active => `${crumbs([['Projects', 'projects.html'], 'Checkout Redesign'])}
   <div class="head"><div class="head-main">
     <h1 class="title">Checkout Redesign${active === 'overview' ? pin(1) : ''}</h1>
-    <div class="meta"><span>${icon('user')}${HP}</span><span>${icon('ticket')}CRO Dashboard, project CHK</span><span>${icon('clock')}Started 2 Nov 2026</span>${avatars(['sarah', 'daniel', 'farhana', 'tanvir', 'nusrat', 'imran'])}</div>
+    <div class="meta"><span>${icon('user')}${HP}</span><span>${icon('ticket')}CRO Dashboard, project CHK</span><span>${icon('clock')}Started 2 Nov 2026</span>${avatars(['sarah', 'daniel', 'olivia', 'jack', 'grace', 'henry'])}</div>
   </div></div>
   ${tabs([
     ['Overview', 'project-overview.html', active === 'overview'],
@@ -61,7 +61,7 @@ export default {
           </a>
           <a class="row" href="opportunities.html">
             <span class="row-ico is-info">${icon('bulb')}</span>
-            <span class="row-main"><span class="row-title">New-work opportunity: loyalty app</span><span class="row-sub">Mentioned by Sarah Bennett today. Imran Hossain was told at 15:19.</span></span>
+            <span class="row-main"><span class="row-title">New-work opportunity: loyalty app</span><span class="row-sub">Mentioned by Sarah Bennett today. Henry Walsh was told at 15:19.</span></span>
             <span class="row-end"><span class="btn btn-s">Open</span></span>
           </a>
         </div>
@@ -92,7 +92,7 @@ export default {
         <div class="sec-head"><h2 class="sec-title">Project</h2></div>
         <dl class="kv">
           <dt>Client</dt><dd>${HP}</dd>
-          <dt>Project manager</dt><dd>Farhana Rahman</dd>
+          <dt>Project manager</dt><dd>Olivia Hart</dd>
           <dt>Project tool</dt><dd>CRO Dashboard, project&nbsp;CHK</dd>
           <dt>Contract</dt><dd><a href="contract-scope.html">Statement of Work v1.2</a></dd>
           <dt>Recording</dt><dd>Client agreed on 5&nbsp;Nov&nbsp;2026</dd>
@@ -103,10 +103,10 @@ export default {
         <ul class="stack-s">
           <li>${person('sarah', { role: true })}</li>
           <li>${person('daniel', { role: true })}</li>
-          <li>${person('farhana', { role: true })}</li>
-          <li>${person('tanvir', { role: true })}</li>
-          <li>${person('nusrat', { role: true })}</li>
-          <li>${person('imran', { role: true })}</li>
+          <li>${person('olivia', { role: true })}</li>
+          <li>${person('jack', { role: true })}</li>
+          <li>${person('grace', { role: true })}</li>
+          <li>${person('henry', { role: true })}</li>
         </ul>
       </section>
     </aside>
@@ -123,7 +123,7 @@ export default {
         <div class="panel">
           <div class="inline">
             <span class="row-ico">${icon('doc')}</span>
-            <span><span class="strong">${SOW}</span><span class="row-sub">Signed 2 Nov 2026. 18 pages. Uploaded by Farhana Rahman.</span></span>
+            <span><span class="strong">${SOW}</span><span class="row-sub">Signed 2 Nov 2026. 18 pages. Uploaded by Olivia Hart.</span></span>
             <span class="push inline">${pill('ok', '14 scope items read')}<span class="btn btn-s">${icon('upload')}Upload a new version</span></span>
           </div>
         </div>
@@ -148,7 +148,7 @@ export default {
           <tbody>
             <tr><td><a class="strong" href="scope-alert.html">Add Klarna as a payment option</a><span class="cell-sub">Section 3.2 lists Stripe and PayPal only.</span></td><td class="nowrap">Thu 17 Dec<span class="cell-sub">${ts('00:21:05')}</span></td><td>${pill('bad', 'Out of scope')}</td><td>Quote suggested: $1,620<span class="cell-sub"><a href="scope-alert.html">Review the alert</a></span></td></tr>
             <tr><td><span class="strong">Whole checkout on one page</span><span class="cell-sub">A layout change inside the redesign, section 3.1.</span></td><td class="nowrap">Thu 17 Dec<span class="cell-sub">${ts('00:14:10')}</span></td><td>${pill('ok', 'In scope')}</td><td>No extra cost<span class="cell-sub">Decision D-113</span></td></tr>
-            <tr><td><span class="strong">Show delivery estimates at checkout</span><span class="cell-sub">The contract does not say.</span></td><td class="nowrap">Thu 10 Dec<span class="cell-sub">${ts('00:35:20')}</span></td><td>${pill('wait', 'Unclear')}</td><td>Marked as in scope<span class="cell-sub">By Farhana Rahman, 11 Dec</span></td></tr>
+            <tr><td><span class="strong">Show delivery estimates at checkout</span><span class="cell-sub">The contract does not say.</span></td><td class="nowrap">Thu 10 Dec<span class="cell-sub">${ts('00:35:20')}</span></td><td>${pill('wait', 'Unclear')}</td><td>Marked as in scope<span class="cell-sub">By Olivia Hart, 11 Dec</span></td></tr>
             <tr><td><span class="strong">Add Apple Pay</span><span class="cell-sub">Section 3.2 lists Stripe and PayPal only.</span></td><td class="nowrap">Thu 3 Dec<span class="cell-sub">${ts('00:15:20')}</span></td><td>${pill('bad', 'Out of scope')}</td><td>Quote accepted: $1,350<span class="cell-sub">By Sarah Bennett, 8 Dec</span></td></tr>
           </tbody>
         </table>
@@ -206,11 +206,11 @@ export default {
         <div class="sec-head"><h2 class="sec-title">What happened</h2><span class="sec-note">Thursday 17 December 2026</span></div>
         <ol class="timeline">
           <li class="is-done"><time>15:21</time><span>Sarah Bennett asked for Klarna<small>At 00:21:05 in the recording.</small></span></li>
-          <li class="is-done"><time>15:21</time><span>The alert reached Farhana Rahman and Tanvir Ahmed${pin(2)}<small>A few seconds later, on the live meeting screen. Only the Echologyx team could see it.</small></span></li>
-          <li class="is-done"><time>15:21</time><span>Farhana told the client it is outside the agreement<small>“We’ll send you a quote by Monday.” At 00:21:40.</small></span></li>
+          <li class="is-done"><time>15:21</time><span>The alert reached Olivia Hart and Jack Turner${pin(2)}<small>A few seconds later, on the live meeting screen. Only the Echologyx team could see it.</small></span></li>
+          <li class="is-done"><time>15:21</time><span>Olivia told the client it is outside the agreement<small>“We’ll send you a quote by Monday.” At 00:21:40.</small></span></li>
           <li class="is-done"><time>15:22</time><span>Sarah approved adding it, subject to the quote<small>“Yes, please add it. Send me the quote.” At 00:22:05.</small></span></li>
           <li class="is-done"><time>16:41</time><span>Sarah confirmed the decision by email<small>Decision D-114.</small></span></li>
-          <li><time>21 Dec</time><span>The quote is due<small>Action item for Farhana Rahman, ticket CHK-231.</small></span></li>
+          <li><time>21 Dec</time><span>The quote is due<small>Action item for Olivia Hart, ticket CHK-231.</small></span></li>
         </ol>
       </section>
     </div>
@@ -255,7 +255,7 @@ export default {
       </div>
       <div class="approve-side">
         <div class="panel-kicker">Who was told${pin(2)}</div>
-        ${person('imran', { role: true })}
+        ${person('henry', { role: true })}
         <p class="hint mt-s">Told today at 15:19, three minutes after it was said, with the quote and the timestamp.</p>
         <div class="inline mt-m"><span class="btn btn-primary">Start follow-up</span>${btn('Draft a proposal', 'proposals.html')}<span class="btn btn-quiet">Dismiss</span></div>
       </div>
@@ -271,10 +271,10 @@ export default {
     <table class="tbl">
       <thead><tr><th>Opportunity</th><th>Client</th><th>Heard in</th><th>Account director</th><th>Status${pin(3)}</th><th>Next step</th></tr></thead>
       <tbody>
-        <tr><td class="strong">Loyalty app</td><td>${HP}</td><td>Weekly client call<span class="cell-sub">Thu 17 Dec ${ts('00:18:20')}</span></td><td>${person('imran', { size: 's' })}</td><td>${pill('info', 'New')}</td><td class="muted">Not started</td></tr>
-        <tr><td class="strong">Email flows for subscribers</td><td>Bloomwell</td><td>A/B test planning<span class="cell-sub">Tue 15 Dec ${ts('00:29:10')}</span></td><td>${person('imran', { size: 's' })}</td><td>${pill('wait', 'Following up')}</td><td>Call booked for Mon 21 Dec</td></tr>
-        <tr><td class="strong">Subscription funnel tests</td><td>Bloomwell</td><td>Quarterly review<span class="cell-sub">Wed 14 Oct ${ts('00:41:15')}</span></td><td>${person('imran', { size: 's' })}</td><td>${pill('ok', 'Won')}</td><td>Proposal accepted, $9,400</td></tr>
-        <tr><td class="strong">Returns portal</td><td>${HP}</td><td>Weekly client call<span class="cell-sub">Thu 19 Nov ${ts('00:37:40')}</span></td><td>${person('imran', { size: 's' })}</td><td>${pill('mute', 'Dismissed')}</td><td class="muted">The client has no budget before 2028</td></tr>
+        <tr><td class="strong">Loyalty app</td><td>${HP}</td><td>Weekly client call<span class="cell-sub">Thu 17 Dec ${ts('00:18:20')}</span></td><td>${person('henry', { size: 's' })}</td><td>${pill('info', 'New')}</td><td class="muted">Not started</td></tr>
+        <tr><td class="strong">Email flows for subscribers</td><td>Bloomwell</td><td>A/B test planning<span class="cell-sub">Tue 15 Dec ${ts('00:29:10')}</span></td><td>${person('henry', { size: 's' })}</td><td>${pill('wait', 'Following up')}</td><td>Call booked for Mon 21 Dec</td></tr>
+        <tr><td class="strong">Subscription funnel tests</td><td>Bloomwell</td><td>Quarterly review<span class="cell-sub">Wed 14 Oct ${ts('00:41:15')}</span></td><td>${person('henry', { size: 's' })}</td><td>${pill('ok', 'Won')}</td><td>Proposal accepted, $9,400</td></tr>
+        <tr><td class="strong">Returns portal</td><td>${HP}</td><td>Weekly client call<span class="cell-sub">Thu 19 Nov ${ts('00:37:40')}</span></td><td>${person('henry', { size: 's' })}</td><td>${pill('mute', 'Dismissed')}</td><td class="muted">The client has no budget before 2028</td></tr>
       </tbody>
     </table>
   </section>
@@ -293,7 +293,7 @@ export default {
       <thead><tr><th>Proposal</th><th>Client</th><th>Drafted from</th><th class="num">Hours</th><th class="num">Price${pin(2)}</th><th>Status${pin(3)}</th></tr></thead>
       <tbody>
         <tr><td><a class="strong" href="proposal-draft.html">B2B wholesale ordering portal</a>${pin(1)}</td><td>Tidewater Coffee</td><td>Discovery call<span class="cell-sub">Wed 16 Dec, 52 minutes</span></td><td class="num">610</td><td class="num">$25,850</td><td>${pill('wait', 'Draft, needs review')}<span class="cell-sub">Ready 6 minutes after the call</span></td></tr>
-        <tr><td class="strong">Store speed audit</td><td>Kestrel Bikes</td><td>Discovery call<span class="cell-sub">Wed 2 Dec, 34 minutes</span></td><td class="num">60</td><td class="num">$2,700</td><td>${pill('info', 'Sent')}<span class="cell-sub">By Imran Hossain, Fri 4 Dec</span></td></tr>
+        <tr><td class="strong">Store speed audit</td><td>Kestrel Bikes</td><td>Discovery call<span class="cell-sub">Wed 2 Dec, 34 minutes</span></td><td class="num">60</td><td class="num">$2,700</td><td>${pill('info', 'Sent')}<span class="cell-sub">By Henry Walsh, Fri 4 Dec</span></td></tr>
         <tr><td class="strong">Subscription funnel tests</td><td>Bloomwell</td><td>Quarterly review<span class="cell-sub">Wed 14 Oct, 58 minutes</span></td><td class="num">220</td><td class="num">$9,400</td><td>${pill('ok', 'Won')}<span class="cell-sub">Accepted on Mon 26 Oct</span></td></tr>
       </tbody>
     </table>
@@ -403,19 +403,19 @@ export default {
     <div>
       <div class="sec-head"><h2 class="sec-title">Today</h2><span class="sec-note">Thursday 17 December</span></div>
       <div class="rows rows-al">
-        ${al({ time: '16:41', kind: 'ok', ico: 'check-circle', title: 'Sarah Bennett confirmed 3 decisions', sub: `Checkout Redesign, ${HP}. One click from the email.`, to: 'Farhana Rahman, project manager', href: 'decisions.html', extraTo: pin(2), extraEnd: pin(3), cta: 'Open decisions' })}
-        ${al({ time: '16:02', kind: 'wait', ico: 'compare', title: 'The checkout layout decision changed', sub: 'Three steps became one page. 2 tickets are built on the old decision.', to: 'Tanvir Ahmed and Nusrat Jahan, who build it', href: 'decision-changes.html', cta: 'See what changed' })}
-        ${al({ time: '15:21', kind: 'bad', ico: 'alert', title: 'Scope alert: Klarna payment option is outside the contract', sub: 'Raised during the weekly client call. Suggested quote: $1,620.', to: 'Farhana Rahman and Tanvir Ahmed, in the meeting', href: 'scope-alert.html', cta: 'Review alert' })}
-        ${al({ time: '15:19', kind: 'info', ico: 'bulb', title: 'New-work opportunity: loyalty app', sub: `Mentioned by Sarah Bennett, ${HP}.`, to: 'Imran Hossain, account director', href: 'opportunities.html' })}
-        ${al({ time: '12:07', kind: 'ok', ico: 'check-circle', title: 'Tom confirmed 2 decisions', sub: 'CRO Dashboard, sprint review.', to: 'Farhana Rahman, project manager', href: 'decision-detail.html', cta: 'Open evidence' })}
-        ${al({ time: '11:42', kind: 'wait', ico: 'list', title: '1 action item needs approval', sub: 'Implement Design Generation Engine into CRO Dashboard. Abdoon Nur, due Thu 24 Dec.', to: 'Farhana Rahman, project manager', href: 'action-items.html', cta: 'Review item' })}
-        ${al({ time: '09:00', kind: 'bad', ico: 'clock', title: 'Overdue: send the test plan for the annual price test', sub: 'Subscription Funnel Tests. Due Wed 16 Dec.', to: 'Rafiq Islam, the owner, and Farhana Rahman', href: 'action-items.html' })}
+        ${al({ time: '16:41', kind: 'ok', ico: 'check-circle', title: 'Sarah Bennett confirmed 3 decisions', sub: `Checkout Redesign, ${HP}. One click from the email.`, to: 'Olivia Hart, project manager', href: 'decisions.html', extraTo: pin(2), extraEnd: pin(3), cta: 'Open decisions' })}
+        ${al({ time: '16:02', kind: 'wait', ico: 'compare', title: 'The checkout layout decision changed', sub: 'Three steps became one page. 2 tickets are built on the old decision.', to: 'Jack Turner and Grace Palmer, who build it', href: 'decision-changes.html', cta: 'See what changed' })}
+        ${al({ time: '15:21', kind: 'bad', ico: 'alert', title: 'Scope alert: Klarna payment option is outside the contract', sub: 'Raised during the weekly client call. Suggested quote: $1,620.', to: 'Olivia Hart and Jack Turner, in the meeting', href: 'scope-alert.html', cta: 'Review alert' })}
+        ${al({ time: '15:19', kind: 'info', ico: 'bulb', title: 'New-work opportunity: loyalty app', sub: `Mentioned by Sarah Bennett, ${HP}.`, to: 'Henry Walsh, account director', href: 'opportunities.html' })}
+        ${al({ time: '12:07', kind: 'ok', ico: 'check-circle', title: 'Paul confirmed 2 decisions', sub: 'CRO Dashboard, sprint review.', to: 'Olivia Hart, project manager', href: 'decision-detail.html', cta: 'Open evidence' })}
+        ${al({ time: '11:42', kind: 'wait', ico: 'list', title: '1 action item needs approval', sub: 'Implement Design Generation Engine into CRO Dashboard. Ryan Blake, due Thu 24 Dec.', to: 'Olivia Hart, project manager', href: 'action-items.html', cta: 'Review item' })}
+        ${al({ time: '09:00', kind: 'bad', ico: 'clock', title: 'Overdue: send the test plan for the annual price test', sub: 'Subscription Funnel Tests. Due Wed 16 Dec.', to: 'Noah Carter, the owner, and Olivia Hart', href: 'action-items.html' })}
       </div>
 
       <div class="sec-head mt-xl"><h2 class="sec-title">Yesterday</h2><span class="sec-note">Wednesday 16 December</span></div>
       <div class="rows rows-al">
-        ${al({ time: '17:05', ico: 'doc', kind: 'info', title: 'A proposal draft is ready: Tidewater Coffee', sub: 'B2B wholesale ordering portal. 610 hours, $25,850.', to: 'Imran Hossain and Farhana Rahman', href: 'proposal-draft.html', cta: 'Open draft' })}
-        ${al({ time: '10:30', ico: 'edit', kind: 'bad', title: 'Tom asked for a change to a decision', sub: 'CRO Dashboard, D-106. “Please add CSV too.”', to: 'Farhana Rahman, project manager', href: 'decisions.html', cta: 'Open decisions' })}
+        ${al({ time: '17:05', ico: 'doc', kind: 'info', title: 'A proposal draft is ready: Tidewater Coffee', sub: 'B2B wholesale ordering portal. 610 hours, $25,850.', to: 'Henry Walsh and Olivia Hart', href: 'proposal-draft.html', cta: 'Open draft' })}
+        ${al({ time: '10:30', ico: 'edit', kind: 'bad', title: 'Paul asked for a change to a decision', sub: 'CRO Dashboard, D-106. “Please add CSV too.”', to: 'Olivia Hart, project manager', href: 'decisions.html', cta: 'Open decisions' })}
       </div>
     </div>
 
@@ -560,13 +560,13 @@ export default {
         <table class="tbl">
           <thead><tr><th>Person</th><th>Role in MeetIntelli</th><th>Can see</th></tr></thead>
           <tbody>
-            <tr><td>${person('farhana', { size: 's' })}</td><td>Project manager</td><td>Own projects</td></tr>
-            <tr><td>${person('mahmud', { size: 's' })}</td><td>Project manager</td><td>Own projects</td></tr>
-            <tr><td>${person('imran', { size: 's' })}</td><td>Account director</td><td>Own clients, opportunities and proposals</td></tr>
-            <tr><td>${person('abdoon', { size: 's' })}</td><td>Team member</td><td>Own projects</td></tr>
-            <tr><td>${person('tanvir', { size: 's' })}</td><td>Team member</td><td>Own projects</td></tr>
-            <tr><td>${person('nusrat', { size: 's' })}</td><td>Team member</td><td>Own projects</td></tr>
-            <tr><td>${person('rafiq', { size: 's' })}</td><td>Team member</td><td>Own projects</td></tr>
+            <tr><td>${person('olivia', { size: 's' })}</td><td>Project manager</td><td>Own projects</td></tr>
+            <tr><td>${person('megan', { size: 's' })}</td><td>Project manager</td><td>Own projects</td></tr>
+            <tr><td>${person('henry', { size: 's' })}</td><td>Account director</td><td>Own clients, opportunities and proposals</td></tr>
+            <tr><td>${person('ryan', { size: 's' })}</td><td>Team member</td><td>Own projects</td></tr>
+            <tr><td>${person('jack', { size: 's' })}</td><td>Team member</td><td>Own projects</td></tr>
+            <tr><td>${person('grace', { size: 's' })}</td><td>Team member</td><td>Own projects</td></tr>
+            <tr><td>${person('noah', { size: 's' })}</td><td>Team member</td><td>Own projects</td></tr>
           </tbody>
         </table>
         <p class="hint mt-m">${icon('mail')}Clients are not listed here. They never need an account.</p>

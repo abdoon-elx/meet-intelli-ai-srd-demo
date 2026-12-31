@@ -75,12 +75,12 @@ html{scroll-padding-top:84px}
 .sm-head p{color:var(--ink-2);margin-top:4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-left:auto;font-size:13.5px;color:var(--ink-2)}
 .legend li{display:flex;align-items:center;gap:7px}
-.legend .stage-mark{font-size:13.5px}
+.legend .phase-mark{font-size:13.5px}
 
 .tree{margin-top:30px}
 .tree-root{display:flex;justify-content:center}
 .node{display:block;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);padding:11px 14px 12px;color:var(--ink);height:100%}
-a.node:hover{background:var(--pen-tint);border-color:var(--pen);text-decoration:none}
+a.node:hover{background:var(--mark-tint);border-color:var(--mark-deep);text-decoration:none}
 .node b{display:flex;align-items:center;gap:8px;font-size:19.5px;line-height:1.25;letter-spacing:-.008em}
 .node b .ico{width:17px;height:17px;color:var(--ink-3)}
 .node small{display:block;font-size:13px;color:var(--ink-3);line-height:1.4;margin-top:4px}
@@ -113,7 +113,7 @@ a.node:hover{background:var(--pen-tint);border-color:var(--pen);text-decoration:
 .sm-s{display:flex;align-items:center;gap:8px;min-height:34px;padding:4px 8px;border-radius:7px;color:var(--ink);font-weight:600;font-size:14.5px;line-height:1.25}
 .sm-s:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:none}
 .sm-n{flex:none;width:19px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-3);font-weight:700;font-size:13px}
-.sm-s .stage-mark{margin-left:auto}
+.sm-s .phase-mark{margin-left:auto}
 
 /* Feature index and "how to present" */
 .find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:18px;border-top:1.5px solid var(--ink)}
@@ -197,12 +197,12 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 .flow-n{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:750;font-size:14.5px;font-variant-numeric:tabular-nums;align-self:start}
 .flow-name b{display:block;font-weight:700;font-size:17px;line-height:1.3}
 .flow-name small{font-size:13.5px;color:var(--ink-3)}
-.stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:44px;padding:13px 16px 14px;background:var(--desk);border-radius:10px}
-.stage-head h3.d-h3{margin:0}
-.stage-head .stage-mark{align-self:center}
-.stage-head p{flex-basis:100%;color:var(--ink-2);font-size:15.5px;margin:0}
+.phase-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:44px;padding:13px 16px 14px;background:var(--desk);border-radius:10px}
+.phase-head h3.d-h3{margin:0}
+.phase-head .phase-mark{align-self:center}
+.phase-head p{flex-basis:100%;color:var(--ink-2);font-size:15.5px;margin:0}
 .feat{border-top:1.5px solid var(--ink);padding-top:14px;margin-top:28px}
-.stage-head + .feat{margin-top:18px}
+.phase-head + .feat{margin-top:18px}
 .feat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .feat-id{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink-3)}
 .feat-name{font-size:22px;line-height:1.3;letter-spacing:-.01em}
@@ -346,7 +346,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 .wf-path li{position:relative}
 .wf-path li:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:7px;height:7px;margin-top:-4px;border-top:1.5px solid var(--ink-4);border-right:1.5px solid var(--ink-4);transform:rotate(45deg)}
 .wf-path a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px 0 9px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:650;font-size:14.5px;background:var(--paper)}
-.wf-path a:hover{background:var(--pen-tint);border-color:var(--pen);text-decoration:none}
+.wf-path a:hover{background:var(--mark-tint);border-color:var(--mark-deep);text-decoration:none}
 .wf-n{flex:none;min-width:20px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-3);font-weight:700;font-size:13px}
 .wf-path .wf-n{min-width:0}
 .board-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 32px;padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
@@ -365,14 +365,14 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 .wf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px;margin-top:14px}
 .wf{display:flex;flex-direction:column;min-width:0}
 .wf-shot{display:block;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--desk);aspect-ratio:8 / 5}
-.wf-shot:hover{border-color:var(--pen);box-shadow:0 0 0 3px var(--pen-tint)}
+.wf-shot:hover{border-color:var(--mark-deep);box-shadow:0 0 0 3px var(--mark-soft)}
 .wf-shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .wf-img-ui{display:none}
 .wf-page:has(input[name="wfview"][value="ui"]:checked) .wf-img-ui{display:block}
 .wf-page:has(input[name="wfview"][value="ui"]:checked) .wf-img-wire{display:none}
 .wf-head{display:flex;align-items:baseline;gap:8px;margin-top:11px}
 .wf-head h4{font-size:16.5px;font-weight:700;line-height:1.3}
-.wf-head .stage-mark{margin-left:auto;align-self:center}
+.wf-head .phase-mark{margin-left:auto;align-self:center}
 .wf-purpose{font-size:14.5px;line-height:1.45;color:var(--ink-2);margin-top:2px}
 .wf-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px}
 .wf-foot .chips{line-height:1.8}
@@ -429,7 +429,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
   .d-h2{font-size:25px;font-variant-ligatures:none}
   .d-h3{font-size:18px}
   .srd-body h3.d-h3{margin:20px 0 8px}
-  .srd-body .stage-head h3.d-h3{margin:0}
+  .srd-body .phase-head h3.d-h3{margin:0}
   .srd-body > section{margin-top:34px}
   .srd-body > section:first-of-type{margin-top:0}
   .d-tbl{font-size:12.6px}
@@ -444,13 +444,13 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
   .toc-print .d-tbl{margin-top:0}
   .flow-list li{padding:7px 0;grid-template-columns:30px 118px minmax(0,1fr)}
   .d-note{break-before:avoid}
-  /* The note inside a stage band sits in its first row. Without this, its "avoid" forbids the page break before the whole band, and the band gets cut in two instead. */
-  .stage-head .d-note{break-before:auto}
+  /* The note inside a phase band sits in its first row. Without this, its "avoid" forbids the page break before the whole band, and the band gets cut in two instead. */
+  .phase-head .d-note{break-before:auto}
   .flow-name b{font-size:14px}
   .flow-name small{font-size:11.5px}
   .flow-n{width:23px;height:23px;font-size:12px}
-  .stage-head{margin-top:26px;padding:10px 14px}
-  .stage-head p{font-size:12.6px}
+  .phase-head{margin-top:26px;padding:10px 14px}
+  .phase-head p{font-size:12.6px}
   .feat{margin-top:18px;padding-top:10px}
   .feat-name{font-size:17.5px}
   .feat-screen{font-size:11.5px;font-weight:500;color:var(--ink-3)!important}
@@ -473,8 +473,8 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 
   .tbl-rules td:nth-child(2){white-space:nowrap}
   .tbl-rules small{display:inline}
-  .feat,.reqs li,tr,.example,.stage-head,.flow-list li,.demo,.d-list li,.d-list.keep,.facts dt,.facts dd{break-inside:avoid}
-  h2,h3,h4,.feat-head,.feat-short,.stage-head{break-after:avoid}
+  .feat,.reqs li,tr,.example,.phase-head,.flow-list li,.demo,.d-list li,.d-list.keep,.facts dt,.facts dd{break-inside:avoid}
+  h2,h3,h4,.feat-head,.feat-short,.phase-head{break-after:avoid}
   thead{display:table-header-group}
 
   .cover{break-after:page;min-height:232mm;display:flex;flex-direction:column;padding-top:30mm}

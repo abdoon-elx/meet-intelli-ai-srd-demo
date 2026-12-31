@@ -1,6 +1,6 @@
 // Wireframe board: every screen on one page, in wireframe view, grouped the same way as the sitemap.
-import { meta, groups, screens, screenById, demoPath, stages } from '../data.mjs';
-import { docPage, icon, stageMark, featChip, pin, aiTag } from '../lib.mjs';
+import { meta, groups, screens, screenById, demoPath, phases } from '../data.mjs';
+import { docPage, icon, phaseMark, featChip, pin, aiTag } from '../lib.mjs';
 
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
@@ -10,7 +10,7 @@ export default function () {
           <img class="wf-img-wire" src="assets/img/screens/${s.id}-wire.webp" width="720" height="450" loading="lazy" alt="Wireframe of screen ${s.n}, ${s.title}">
           <img class="wf-img-ui" src="assets/img/screens/${s.id}.webp" width="1440" height="900" loading="lazy" alt="Prototype view of screen ${s.n}, ${s.title}">
         </a>
-        <div class="wf-head"><span class="wf-n">${s.n}</span><h4>${s.title}</h4>${stageMark(s.stage, false)}</div>
+        <div class="wf-head"><span class="wf-n">${s.n}</span><h4>${s.title}</h4>${phaseMark(s.phase, false)}</div>
         <p class="wf-purpose">${s.purpose}</p>
         <div class="wf-foot">
           <span class="chips">${s.feats.map(f => featChip(f)).join(' ')}</span>
@@ -46,7 +46,7 @@ export default function () {
     <li><span class="nt-sample">${pin(1)}</span><div><b>Numbered note</b><span>An orange number on a screen matches a note in the panel beside it.</span></div></li>
     <li><span class="nt-sample"><mark class="voice">spoken words</mark></span><div><b>Highlighter</b><span>Marks words that were actually said in a meeting. This is the evidence.</span></div></li>
     <li><span class="nt-sample">${aiTag()}</span><div><b>Dashed label</b><span>Written by the AI and not yet approved by a person.</span></div></li>
-    <li><span class="nt-sample">${stageMark(2)}</span><div><b>Stage bars</b><span>The delivery stage in which a screen or feature arrives: ${stages.map(t => `${t.n} ${t.name.toLowerCase()}`).join(', ')}.</span></div></li>
+    <li><span class="nt-sample">${phaseMark(2)}</span><div><b>Phase bars</b><span>The delivery phase in which a screen or feature arrives: ${phases.map(t => `${t.n} ${t.name.toLowerCase()}`).join(', ')}.</span></div></li>
     <li><span class="nt-sample">${featChip('F-09')}</span><div><b>Feature number</b><span>Opens the requirement in the SRD.</span></div></li>
   </ul>
   <p class="keys"><span><kbd>←</kbd><kbd>→</kbd>previous and next screen</span><span><kbd>W</kbd>switch between wireframe and prototype</span><span><kbd>N</kbd>notes on or off</span></p>

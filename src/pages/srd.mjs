@@ -1,6 +1,6 @@
 // Software Requirements Document: one page for the web, and the print layout that becomes the PDF.
-import { meta, problems, stages, pilotGate, architecture, tiers, features, roles, nfrs, integrations, groups, screens, screenById, featureById, screensFor, flow, assumptions, openQuestions, outOfScope, glossary } from '../data.mjs';
-import { docPage, icon, stageMark, say, pill, tag } from '../lib.mjs';
+import { meta, problems, phases, pilotGate, architecture, tiers, features, roles, nfrs, integrations, groups, screens, screenById, featureById, screensFor, flow, assumptions, openQuestions, outOfScope, glossary } from '../data.mjs';
+import { docPage, icon, phaseMark, say, pill, tag } from '../lib.mjs';
 
 const SECTIONS = [
   ['summary', 'Summary'],
@@ -12,7 +12,7 @@ const SECTIONS = [
   ['architecture', 'System architecture'],
   ['integrations', 'Integrations'],
   ['screens', 'Features and screens'],
-  ['stages', 'Delivery in three stages'],
+  ['phases', 'Delivery in three phases'],
   ['assumptions', 'Assumptions and open questions'],
   ['glossary', 'Glossary'],
 ];
@@ -50,9 +50,9 @@ export default function () {
     ['Product', `${meta.product}, an internal product of ${meta.company}. We use it in-house first and sell it later.`],
     ['Users', 'Project managers, team members, account directors and management. Clients take part by email and never need an account.'],
     ['Languages', 'Bengali, English, and both mixed in one sentence.'],
-    ['In this document', `${features.length} features in ${stages.length} delivery stages, shown on ${screens.length} screens.`],
+    ['In this document', `${features.length} features in ${phases.length} delivery phases, shown on ${screens.length} screens.`],
     ['Architecture', `${architecture.name}, the initial decision: presentation, application and data.`],
-    ['Decision needed', 'Approval to build Stage 1 and run the internal pilot.'],
+    ['Decision needed', 'Approval to build Phase 1 and run the internal pilot.'],
     ['Related document', `${meta.pitchRef}: business case, costs and timeline.`],
   ];
 
@@ -113,13 +113,13 @@ ${open('summary')}
   <figure class="demo demo-wide">
     <div class="demo-part">
       <div class="demo-label">${icon('mic')}Said in the meeting<span class="push">Sprint review, 17 December</span></div>
-      ${say('I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>', 'Tom', '00:18:35')}
+      ${say('I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>', 'Paul', '00:18:35')}
     </div>
     <div class="demo-arrow">MeetIntelli AI writes the record. The project manager approves it.</div>
     <div class="demo-part">
       <div class="demo-label">${icon('check-circle')}Kept as a decision<span class="push">${tag('D-111')}</span></div>
-      <p class="demo-decision">Tom approved the new Client Slide Deck design. The team will proceed with implementation.</p>
-      <div class="demo-row">${pill('ok', 'Confirmed by Tom, 12:07')}<span>Ticket CRO-482 for Tanvir Ahmed, due Mon 21 Dec</span></div>
+      <p class="demo-decision">Paul approved the new Client Slide Deck design. The team will proceed with implementation.</p>
+      <div class="demo-row">${pill('ok', 'Confirmed by Paul, 12:07')}<span>Ticket CRO-482 for Jack Turner, due Mon 21 Dec</span></div>
     </div>
     <figcaption class="demo-foot">Sample data from the prototype.</figcaption>
   </figure>
@@ -154,9 +154,9 @@ ${open('users')}
 
 ${open('features')}
   <p>The ${features.length} features come from the product brief and keep its order. Each one has a few requirements. A requirement number such as FR-04.2 means feature 4, requirement 2. “The system” means ${meta.product}.</p>
-  ${stages.map(t => `<div class="stage-block">
-  <div class="stage-head" id="stage-${t.n}">${stageMark(t.n, false)}<h3 class="d-h3">Stage ${t.n}: ${t.name}</h3><span class="d-note">${t.label}</span><p>${t.goal}</p></div>
-  ${features.filter(f => f.stage === t.n).map(featureBlock).join('\n  ')}
+  ${phases.map(t => `<div class="phase-block">
+  <div class="phase-head" id="phase-${t.n}">${phaseMark(t.n, false)}<h3 class="d-h3">Phase ${t.n}: ${t.name}</h3><span class="d-note">${t.label}</span><p>${t.goal}</p></div>
+  ${features.filter(f => f.phase === t.n).map(featureBlock).join('\n  ')}
   </div>`).join('\n  ')}
 </section>
 
@@ -199,12 +199,12 @@ ${open('integrations')}
 ${open('screens')}
   <p>Every feature can be seen in the prototype. The numbers are the screen numbers used in the prototype and on the wireframe board.</p>
   <table class="d-tbl">
-    <thead><tr><th>Feature</th><th>Stage</th><th>Main screen</th><th>Also shown on</th></tr></thead>
+    <thead><tr><th>Feature</th><th>Phase</th><th>Main screen</th><th>Also shown on</th></tr></thead>
     <tbody>
       ${features.map(f => {
         const main = screenById[f.screen];
         const others = screensFor(f.id).filter(s => s.id !== f.screen);
-        return `<tr><td class="fcell"><span class="strong">${f.id}</span> ${f.name}</td><td class="nowrap">${stageMark(f.stage, false)} ${f.stage}</td><td class="nowrap">${screenLink(main)}</td><td>${others.length ? others.map(screenLink).join(', ') : ''}</td></tr>`;
+        return `<tr><td class="fcell"><span class="strong">${f.id}</span> ${f.name}</td><td class="nowrap">${phaseMark(f.phase, false)} ${f.phase}</td><td class="nowrap">${screenLink(main)}</td><td>${others.length ? others.map(screenLink).join(', ') : ''}</td></tr>`;
       }).join('\n      ')}
     </tbody>
   </table>
@@ -217,19 +217,19 @@ ${open('screens')}
   </table>
 </section>
 
-${open('stages')}
-  <p>The product is built in three stages. Each stage is useful on its own, and each one ends with a decision by management.</p>
+${open('phases')}
+  <p>The product is built in three phases. Each phase is useful on its own, and each one ends with a decision by management.</p>
   <table class="d-tbl">
-    <thead><tr><th>Stage</th><th>What it delivers</th><th>Features</th><th>When</th></tr></thead>
+    <thead><tr><th>Phase</th><th>What it delivers</th><th>Features</th><th>When</th></tr></thead>
     <tbody>
-      ${stages.map(t => `<tr><td class="nowrap"><span class="strong">Stage ${t.n}</span><small>${t.name}</small></td><td>${t.goal}<small>${t.label}</small></td><td class="chips">${features.filter(f => f.stage === t.n).map(f => chip(f.id)).join(' ')}</td><td>${t.when}</td></tr>`).join('\n      ')}
+      ${phases.map(t => `<tr><td class="nowrap"><span class="strong">Phase ${t.n}</span><small>${t.name}</small></td><td>${t.goal}<small>${t.label}</small></td><td class="chips">${features.filter(f => f.phase === t.n).map(f => chip(f.id)).join(' ')}</td><td>${t.when}</td></tr>`).join('\n      ')}
     </tbody>
   </table>
   <h3 class="d-h3">${pilotGate.title}</h3>
   <ul class="d-list keep">
     ${pilotGate.items.map(g => `<li>${g}</li>`).join('\n    ')}
   </ul>
-  <p class="d-note">Dates and gates come from the ${meta.pitchRef}, and the stages follow its Steps 1, 2 and 3. Costs, hours and the possible profit are in the presentation and in the pitch.</p>
+  <p class="d-note">Dates and gates come from the ${meta.pitchRef}, and the phases follow its Steps 1, 2 and 3. Costs, hours and the possible profit are in the presentation and in the pitch.</p>
 </section>
 
 ${open('assumptions')}
@@ -263,5 +263,5 @@ ${open('glossary')}
 </div>
 </div>`;
 
-  return docPage({ file: 'srd.html', title: 'Software Requirements Document', active: 'srd', body, bodyClass: 'srd-page', description: `${meta.product}: software requirements document. ${features.length} features in ${stages.length} delivery stages.` });
+  return docPage({ file: 'srd.html', title: 'Software Requirements Document', active: 'srd', body, bodyClass: 'srd-page', description: `${meta.product}: software requirements document. ${features.length} features in ${phases.length} delivery phases.` });
 }

@@ -77,9 +77,9 @@ export const radio = (on = false) => `<span class="radio${on ? ' is-on' : ''}"><
 export const toggle = (on = true) => `<span class="toggle${on ? ' is-on' : ''}"></span>`;
 export const btn = (label, href, cls = '', ico = '') => `<a class="btn${cls ? ' ' + cls : ''}" href="${href}">${ico ? icon(ico) : ''}${label}</a>`;
 
-/** Delivery stage of a screen or feature: one, two or three filled bars. */
-export const stageMark = (n, label = true) =>
-  `<span class="stage-mark" data-n="${n}" title="Delivery stage ${n}"><span class="stage-bars"><i></i><i></i><i></i></span>${label ? `Stage ${n}` : `<span class="vh">Stage ${n}</span>`}</span>`;
+/** Delivery phase of a screen or feature: one, two or three filled bars. */
+export const phaseMark = (n, label = true) =>
+  `<span class="phase-mark" data-n="${n}" title="Delivery phase ${n}"><span class="phase-bars"><i></i><i></i><i></i></span>${label ? `Phase ${n}` : `<span class="vh">Phase ${n}</span>`}</span>`;
 
 export const featChip = (fid, root = '') => {
   const f = featureById[fid];
@@ -90,14 +90,14 @@ export const featChip = (fid, root = '') => {
 // ---------------------------------------------------------------- People (sample data)
 export const HP = 'Harbor &amp; Pine';
 export const PEOPLE = {
-  farhana: { name: 'Farhana Rahman', role: 'Project manager' },
-  abdoon: { name: 'Abdoon Nur', role: 'Senior software engineer' },
-  tanvir: { name: 'Tanvir Ahmed', role: 'Frontend developer' },
-  nusrat: { name: 'Nusrat Jahan', role: 'UX designer' },
-  imran: { name: 'Imran Hossain', role: 'Account director' },
-  rafiq: { name: 'Rafiq Islam', role: 'QA engineer' },
-  mahmud: { name: 'Mahmud Karim', role: 'Project manager' },
-  tom: { name: 'Tom', role: 'Stakeholder', org: 'Stakeholder', client: true },
+  olivia: { name: 'Olivia Hart', role: 'Project manager' },
+  ryan: { name: 'Ryan Blake', role: 'Senior software engineer' },
+  jack: { name: 'Jack Turner', role: 'Frontend developer' },
+  grace: { name: 'Grace Palmer', role: 'UX designer' },
+  henry: { name: 'Henry Walsh', role: 'Account director' },
+  noah: { name: 'Noah Carter', role: 'QA engineer' },
+  megan: { name: 'Megan Foster', role: 'Project manager' },
+  paul: { name: 'Paul', role: 'Stakeholder', org: 'Stakeholder', client: true },
   sarah: { name: 'Sarah Bennett', role: `Head of E-commerce, ${HP}`, org: HP, client: true },
   daniel: { name: 'Daniel Reid', role: `Marketing manager, ${HP}`, org: HP, client: true },
   laura: { name: 'Laura Meyer', role: 'Operations director, Tidewater Coffee', org: 'Tidewater Coffee', client: true },
@@ -129,7 +129,7 @@ export const wave = (bars, seed, played = 0, keys = []) => {
 };
 
 // ---------------------------------------------------------------- Page chrome
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C94C18'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
 
 export function htmlDoc({ title, root = '', css = [], body, bodyClass = '', headExtra = '', scripts = [], description = '' }) {
   return `<!doctype html>
@@ -213,7 +213,7 @@ export function appShell(active, body) {
     <nav class="nav" aria-label="New business">${navLinks(NAV_GROWTH, active)}</nav>
     <div class="side-foot">
       <nav class="nav" aria-label="Setup">${navLinks(NAV_FOOT, active)}</nav>
-      <div class="side-user">${av('farhana')}<span>Farhana Rahman<small>Project manager</small></span></div>
+      <div class="side-user">${av('olivia')}<span>Olivia Hart<small>Project manager</small></span></div>
     </div>
   </aside>
   <div class="main">
@@ -265,7 +265,7 @@ export function protoPage(id, inner) {
 </header>`;
 
   const notes = `<aside class="notes" aria-label="Notes for this screen">
-  <div class="notes-kicker">Screen ${s.n} of ${total} ${stageMark(s.stage)}</div>
+  <div class="notes-kicker">Screen ${s.n} of ${total} ${phaseMark(s.phase)}</div>
   <h2>${s.title}</h2>
   <p class="notes-purpose">${s.purpose}</p>
   <h3>Notes</h3>

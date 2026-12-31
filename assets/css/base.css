@@ -20,18 +20,23 @@
   unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
 
 /* ---------- Tokens ----------
-   Ink and pen blue are the product. Highlighter yellow marks words that were
-   actually spoken. Echologyx orange belongs to the documentation layer only
-   (annotation pins, the prototype bar). */
+   Ink is the text. The deep Echologyx orange (the hue of the company logo, one shade darker) is the brand and the
+   action: the logo, the buttons, progress, whatever is switched on, and the numbered notes. White goes on it.
+   The soft orange is only the highlighter behind words that were actually spoken. Pen blue is for links and charts.
+   Red is for warnings. It leans to crimson, so nobody takes a warning for a button. */
 :root{
   --ink:#14213D; --ink-2:#3D4A66; --ink-3:#66728C; --ink-4:#9AA3B8;
   --line:#DCE1EB; --line-2:#ECEFF5; --desk:#F4F6FA; --paper:#FFFFFF;
   --pen:#2046D6; --pen-dark:#1838B3; --pen-tint:#E9EEFD;
-  --mark:#FFE766;
+  --elx:#C94C18; --elx-deep:#A93C0F;     /* the deep orange, and one step deeper for a button under the pointer */
+  --mark:var(--elx); --mark-deep:var(--elx-deep);   /* the same inside the product, where the wireframe view turns it grey */
+  --on-mark:#FFFFFF;                     /* text and ticks on the orange */
+  --mark-soft:#FFD4AB;                   /* the highlighter behind spoken words */
+  --mark-tint:#FFF1E4;                   /* the palest step: a chosen card, a white button under the pointer */
+  --btn-line:var(--mark);                /* the outline of a white button */
   --ok:#0B7A53; --ok-tint:#E1F4EB;
-  --wait:#8F5600; --wait-tint:#FFF0CC;
-  --bad:#BF2F28; --bad-tint:#FCE7E5; --bad-line:#F1C1BC;
-  --elx:#F76730;
+  --wait:#8A4500; --wait-tint:#FFE7CF;
+  --bad:#B81D3C; --bad-tint:#FCE7EA; --bad-line:#F1BEC7;
   --side-bg:#14213D; --side-fg:#FFFFFF; --side-mute:#B4BDD1; --side-line:#2B3859; --side-on:#25335B;
   --client-tint:#FFE9DC; --client-ink:#9A3D12;
   --r-s:5px; --r-m:8px; --r-l:12px;
@@ -69,17 +74,16 @@ table{border-collapse:collapse}
 .brand,.d-title,.d-h2,.d-h3,.arch-later,.hero-lines,.node b,.feat-name,.tier-head h2,.arch-out header b,.why b,.astep-head h3,.wf-group-head,
 .cover-title,.cover-lines,
 /* Slides */
-.slide-brand,.b-title,.t-product,.t-lines,.firsts h3,.back h3,.sidebox h3,.ask-title{font-family:var(--display);font-weight:400;word-spacing:.06em}
+.slide-brand,.b-title,.t-product,.t-lines,.byhand h3,.waits h3,.ways h3,.back h3,.sidebox h3,.ask-title{font-family:var(--display);font-weight:400;word-spacing:.06em}
 
-/* ---------- Buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border:1px solid var(--line);
+/* ---------- Buttons: the main action is filled with orange, the others are white with an orange outline ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border:1px solid var(--btn-line);
   border-radius:var(--r-m);background:var(--paper);color:var(--ink);font-weight:600;font-size:14.5px;line-height:1;cursor:pointer;white-space:nowrap}
-.btn:hover{text-decoration:none;border-color:var(--ink-4)}
-.btn-primary{background:var(--pen);border-color:var(--pen);color:#fff}
-.btn-primary:hover{background:var(--pen-dark);border-color:var(--pen-dark)}
-.btn-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:hover{text-decoration:none;border-color:var(--mark-deep);background:var(--mark-tint)}
+.btn-primary{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
+.btn-primary:hover{background:var(--mark-deep);border-color:var(--mark-deep)}
 .btn-quiet{border-color:transparent;background:transparent;color:var(--pen);padding:0 8px}
-.btn-quiet:hover{border-color:transparent;text-decoration:underline}
+.btn-quiet:hover{border-color:transparent;background:transparent;text-decoration:underline}
 .btn-s{height:30px;padding:0 11px;font-size:13.5px;border-radius:var(--r-s);gap:6px}
 .btn-l{height:46px;padding:0 22px;font-size:16px}
 .btn-danger{color:var(--bad)}
@@ -106,18 +110,18 @@ table{border-collapse:collapse}
   font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
 a.fchip:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:none}
 
-/* Delivery stage marker: one, two or three filled bars. Order is shown by count, not by colour. */
-.stage-mark{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;vertical-align:middle}
-.stage-bars{display:inline-flex;gap:2px}
-.stage-bars i{width:5px;height:13px;border-radius:1.5px;background:var(--line)}
-.stage-mark[data-n="1"] .stage-bars i:nth-child(-n+1),
-.stage-mark[data-n="2"] .stage-bars i:nth-child(-n+2),
-.stage-mark[data-n="3"] .stage-bars i:nth-child(-n+3){background:var(--ink)}
+/* Delivery phase marker: one, two or three filled bars. Order is shown by count, not by colour. */
+.phase-mark{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;vertical-align:middle}
+.phase-bars{display:inline-flex;gap:2px}
+.phase-bars i{width:5px;height:13px;border-radius:1.5px;background:var(--line)}
+.phase-mark[data-n="1"] .phase-bars i:nth-child(-n+1),
+.phase-mark[data-n="2"] .phase-bars i:nth-child(-n+2),
+.phase-mark[data-n="3"] .phase-bars i:nth-child(-n+3){background:var(--ink)}
 
 /* ---------- Spoken words: serif voice + highlighter ---------- */
 .say{margin:0}
 .say blockquote{font-family:var(--voice);font-size:16px;line-height:1.62;color:var(--ink)}
-mark{background:linear-gradient(to bottom,transparent 8%,var(--mark) 8%,var(--mark) 92%,transparent 92%);color:inherit;padding:0 .1em;
+mark{background:linear-gradient(to bottom,transparent 8%,var(--mark-soft) 8%,var(--mark-soft) 92%,transparent 92%);color:inherit;padding:0 .1em;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
 .say figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:7px;font-size:13.5px;color:var(--ink-3)}
 .say .who{font-weight:600;color:var(--ink-2)}
@@ -144,7 +148,7 @@ a.ts:hover{border-color:var(--pen);text-decoration:none}
 .person-role{display:block;font-size:13px;color:var(--ink-3);font-weight:400}
 
 /* ---------- Logo ---------- */
-.logo-mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--mark);color:#14213D;flex:none}
+.logo-mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--mark);color:var(--on-mark);flex:none}
 .logo-mark .ico{width:17px;height:17px;stroke-width:3}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

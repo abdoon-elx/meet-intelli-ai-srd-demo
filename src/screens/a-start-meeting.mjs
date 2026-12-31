@@ -27,7 +27,7 @@ export default {
   // ------------------------------------------------------------------ 2. Home
   home: () => appShell('home', `<div class="page">
   <div class="head"><div class="head-main">
-    <h1 class="title">Good afternoon, Farhana</h1>
+    <h1 class="title">Good afternoon, Olivia</h1>
     <p class="sub">Thursday 17 December 2026</p>
   </div></div>
 
@@ -38,13 +38,13 @@ export default {
         <div class="rows">
           <a class="row" href="meeting-summary.html">
             <span class="row-time">11:00</span>
-            <span class="row-main"><span class="row-title">Sprint review</span><span class="row-sub">CRO Dashboard, 38 minutes. Tom confirmed both decisions.</span></span>
+            <span class="row-main"><span class="row-title">Sprint review</span><span class="row-sub">CRO Dashboard, 38 minutes. Paul confirmed both decisions.</span></span>
             <span class="row-end">${pill('ok', 'Confirmed')}</span>
           </a>
           <a class="row" href="live-meeting.html">
             <span class="row-time">15:00</span>
             <span class="row-main"><span class="row-title">Weekly client call</span><span class="row-sub">Checkout Redesign, ${HP}. The notetaker is recording.</span></span>
-            <span class="row-end">${pill('live', 'Live, 32 min')}<span class="btn btn-s btn-dark">Open live meeting</span></span>
+            <span class="row-end">${pill('live', 'Live, 32 min')}<span class="btn btn-s btn-primary">Open live meeting</span></span>
           </a>
           <div class="row">
             <span class="row-time">16:30</span>
@@ -64,7 +64,7 @@ export default {
           </a>
           <a class="row" href="action-items.html">
             <span class="row-ico is-wait">${icon('list')}</span>
-            <span class="row-main"><span class="row-title">1 action item needs your approval</span><span class="row-sub">Implement Design Generation Engine into CRO Dashboard. Abdoon Nur, due Thu 24 Dec.</span></span>
+            <span class="row-main"><span class="row-title">1 action item needs your approval</span><span class="row-sub">Implement Design Generation Engine into CRO Dashboard. Ryan Blake, due Thu 24 Dec.</span></span>
             <span class="row-end"><span class="btn btn-s">Review item</span></span>
           </a>
           <a class="row" href="proposal-draft.html">
@@ -93,7 +93,7 @@ export default {
         <a class="panel" href="opportunities.html" style="display:block;color:inherit">
           <div class="inline">${pill('info', 'New')}<span class="strong">Loyalty app</span></div>
           <div class="mt-s">${say('Next year we’re also thinking about <mark>a loyalty app for our regular customers.</mark>', 'Sarah Bennett', '00:18:20')}</div>
-          <p class="hint mt-s">${HP}. Imran Hossain was told at 15:19.</p>
+          <p class="hint mt-s">${HP}. Henry Walsh was told at 15:19.</p>
         </a>
       </section>
     </aside>
@@ -121,7 +121,7 @@ export default {
       <tr><td><a class="strong" href="meeting-summary.html">Sprint review</a><span class="cell-sub">Project meeting</span></td><td>CRO Dashboard<span class="cell-sub">Internal product</span></td><td class="nowrap">Today, 11:00<span class="cell-sub">38 min</span></td><td>Bengali + English</td><td>2 decisions, 3 action items</td><td>${pill('ok', 'Confirmed')}</td></tr>
       <tr><td><span class="strong">Interview: frontend developer</span><span class="cell-sub">Candidate interview</span></td><td>Hiring<span class="cell-sub">Private</span></td><td class="nowrap">Today, 16:30</td><td class="muted">Detect</td><td class="muted">Not started</td><td>${pill('mute', 'Upcoming')}</td></tr>
       <tr><td><a class="strong" href="proposal-draft.html">Discovery call</a><span class="cell-sub">Sales call</span></td><td>Tidewater Coffee<span class="cell-sub">Prospect</span></td><td class="nowrap">Wed 16 Dec<span class="cell-sub">52 min</span></td><td>English</td><td>Proposal draft</td><td>${pill('info', 'Draft ready')}</td></tr>
-      <tr><td><span class="strong">One-to-one: Farhana and Tanvir</span><span class="cell-sub">One-to-one</span></td><td>Internal<span class="cell-sub">Private</span></td><td class="nowrap">Wed 16 Dec<span class="cell-sub">25 min</span></td><td>Bengali</td><td>2 action items</td><td>${pill('ok', 'Approved')}</td></tr>
+      <tr><td><span class="strong">One-to-one: Olivia and Jack</span><span class="cell-sub">One-to-one</span></td><td>Internal<span class="cell-sub">Private</span></td><td class="nowrap">Wed 16 Dec<span class="cell-sub">25 min</span></td><td>Bengali</td><td>2 action items</td><td>${pill('ok', 'Approved')}</td></tr>
       <tr><td><span class="strong">A/B test planning</span><span class="cell-sub">Client call</span></td><td>Subscription Funnel Tests<span class="cell-sub">Bloomwell</span></td><td class="nowrap">Tue 15 Dec<span class="cell-sub">33 min</span></td><td>English</td><td>1 decision, 2 action items</td><td>${pill('wait', 'Awaiting client')}</td></tr>
       <tr><td><span class="strong">Onboarding session: new QA engineer</span><span class="cell-sub">Onboarding</span></td><td>People<span class="cell-sub">Internal</span></td><td class="nowrap">Tue 15 Dec<span class="cell-sub">44 min</span></td><td>Bengali + English</td><td>Summary, 5 action items</td><td>${pill('ok', 'Approved')}</td></tr>
       <tr><td><span class="strong">Sprint planning</span><span class="cell-sub">Project meeting</span></td><td>CRO Dashboard<span class="cell-sub">Internal product</span></td><td class="nowrap">Mon 14 Dec<span class="cell-sub">52 min</span></td><td>Bengali + English</td><td>1 decision, 6 action items</td><td>${pill('bad', 'Change requested')}</td></tr>
@@ -208,7 +208,7 @@ export default {
   </div>
   ${pill('live', 'Recording')}
   <span class="live-timer">00:32:14</span>
-  ${avatars(['sarah', 'daniel', 'farhana', 'tanvir', 'nusrat'])}
+  ${avatars(['sarah', 'daniel', 'olivia', 'jack', 'grace'])}
   <span class="tag">${icon('globe')}English</span>
   <span class="push inline">${btn('End meeting', 'review.html', 'btn-danger', 'stop')}${pin(5)}</span>
 </div>
@@ -226,11 +226,11 @@ export default {
     <div class="sec-head mt-l"><h2 class="sec-title">Live transcript</h2>${pin(1)}</div>
     ${tline({ t: '00:09:40', who: 'sarah', text: 'We’re happy with the <mark>new checkout design. Please go ahead and build it.</mark>', flags: cap('decision', 'Decision') })}
     ${tline({ t: '00:14:10', who: 'sarah', text: 'One change, though. Instead of three steps, we’d now like <mark>the whole checkout on one page, with the order summary on the right.</mark>', flags: cap('changed', 'Decision changed since 3 Dec') })}
-    ${tline({ t: '00:18:20', who: 'sarah', text: 'Next year we’re also thinking about <mark>a loyalty app for our regular customers.</mark>', flags: cap('opp', 'Opportunity. Imran Hossain was told') + pin(4) })}
+    ${tline({ t: '00:18:20', who: 'sarah', text: 'Next year we’re also thinking about <mark>a loyalty app for our regular customers.</mark>', flags: cap('opp', 'Opportunity. Henry Walsh was told') + pin(4) })}
     ${tline({ t: '00:21:05', who: 'sarah', text: 'Could you also <mark>add Klarna as a payment option</mark> at&nbsp;checkout?', flags: cap('scope', 'Outside the contract') })}
-    ${tline({ t: '00:21:40', who: 'farhana', text: 'That’s outside our current agreement, so <mark>we’ll send you a quote by Monday.</mark>', flags: cap('action', 'Action item for Farhana Rahman, Mon 21 Dec') })}
+    ${tline({ t: '00:21:40', who: 'olivia', text: 'That’s outside our current agreement, so <mark>we’ll send you a quote by Monday.</mark>', flags: cap('action', 'Action item for Olivia Hart, Mon 21 Dec') })}
     ${tline({ t: '00:22:05', who: 'sarah', text: '<mark>Yes, please add it.</mark> Send me the quote.', flags: cap('decision', 'Decision') })}
-    ${tline({ t: '00:31:50', who: 'tanvir', text: 'For guest checkout we’ll keep the same behaviour as today.' })}
+    ${tline({ t: '00:31:50', who: 'jack', text: 'For guest checkout we’ll keep the same behaviour as today.' })}
     ${tline({ t: '00:32:10', who: 'sarah', text: 'Good. And for the launch date <span class="listening"><i></i><i></i><i></i></span>', cls: 'is-now' })}
   </div>
 
@@ -324,9 +324,9 @@ export default {
     <table class="tbl">
       <thead><tr><th>Task</th><th>Assignee</th><th>Deadline</th><th>Source</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td class="strong">Send the quote for the Klarna integration</td><td>${person('farhana', { size: 's' })}</td><td class="nowrap">Mon 21 Dec<span class="cell-sub">said “by Monday”</span></td><td>${ts('00:21:40')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
-        <tr><td class="strong">Update the checkout tickets to the single-page layout</td><td>${person('tanvir', { size: 's' })}</td><td class="nowrap">Tue 22 Dec</td><td>${ts('00:14:55')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
-        <tr><td class="strong">Share the final checkout design file</td><td>${person('nusrat', { size: 's' })}</td><td class="nowrap">Mon 21 Dec</td><td>${ts('00:10:15')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
+        <tr><td class="strong">Send the quote for the Klarna integration</td><td>${person('olivia', { size: 's' })}</td><td class="nowrap">Mon 21 Dec<span class="cell-sub">said “by Monday”</span></td><td>${ts('00:21:40')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
+        <tr><td class="strong">Update the checkout tickets to the single-page layout</td><td>${person('jack', { size: 's' })}</td><td class="nowrap">Tue 22 Dec</td><td>${ts('00:14:55')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
+        <tr><td class="strong">Share the final checkout design file</td><td>${person('grace', { size: 's' })}</td><td class="nowrap">Mon 21 Dec</td><td>${ts('00:10:15')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
         <tr><td class="strong">Send the Klarna merchant account details<span class="cell-sub">Client’s own action item</span></td><td>${person('sarah', { size: 's' })}</td><td class="nowrap">Wed 23 Dec</td><td>${ts('00:23:10')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
       </tbody>
     </table>
@@ -338,7 +338,7 @@ export default {
       <ul class="approve-list">
         <li>${icon('check')}<span>The 3 decisions are emailed to Sarah Bennett, who confirms with one click.</span></li>
         <li>${icon('check')}<span>3 tickets are created in the CRO Dashboard, project CHK. <a href="create-tickets.html">Preview the tickets</a></span></li>
-        <li>${icon('check')}<span>Tanvir Ahmed and Nusrat Jahan are told about the changed decision.</span></li>
+        <li>${icon('check')}<span>Jack Turner and Grace Palmer are told about the changed decision.</span></li>
       </ul>
     </div>
     <div class="inline">${btn('Save draft', 'meetings.html')}${btn('Approve and send', 'client-email.html', 'btn-primary btn-l', 'check')}${pin(5)}</div>

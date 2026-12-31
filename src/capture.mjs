@@ -210,8 +210,9 @@ async function deck(b) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await b.goto(fileUrl('presentation.html'));
   await b.page('Emulation.setEmulatedMedia', { media: 'print' });
-  // Links to other pages of the package would be written as file paths of this computer, so they go. Links to the sources stay.
-  await b.evaluate(`(function(){document.title=${JSON.stringify('Presentation | ' + meta.product)};document.querySelectorAll('a[href]').forEach(function(a){if(!/^https?:/.test(a.getAttribute('href')))a.removeAttribute('href');});return true;})()`);
+  // Links to other pages of the package would be written as file paths of this computer. In the PDF they lead to the public demo instead,
+  // so a reader can still open the wireframes and the prototype. Links between the slides and links to the sources stay as they are.
+  await b.evaluate(`(function(site){document.title=${JSON.stringify('Presentation | ' + meta.product)};document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h.charAt(0)!=='#'&&!/^https?:/.test(h))a.href=new URL(h,site).href;});return true;})(${JSON.stringify(meta.site)})`);
   const { data } = await b.page('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
   const buf = Buffer.from(data, 'base64');
   fs.writeFileSync(out, buf);

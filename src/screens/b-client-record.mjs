@@ -7,9 +7,9 @@ const T = 'meeting-transcript.html';
 const reviewHead = active => `${crumbs([['Meetings', 'meetings.html'], 'CRO Dashboard'])}
   <div class="head"><div class="head-main">
     <h1 class="title">Sprint review</h1>
-    <div class="meta"><span>${icon('folder')}CRO Dashboard</span><span>${icon('clock')}Thu 17 Dec 2026, 11:00 to 11:38</span><span>${icon('globe')}Bengali + English</span>${avatars(['tom', 'farhana', 'abdoon', 'tanvir', 'nusrat'])}</div>
+    <div class="meta"><span>${icon('folder')}CRO Dashboard</span><span>${icon('clock')}Thu 17 Dec 2026, 11:00 to 11:38</span><span>${icon('globe')}Bengali + English</span>${avatars(['paul', 'olivia', 'ryan', 'jack', 'grace'])}</div>
   </div>
-  <div class="head-actions">${pill('ok', 'Approved by Farhana Rahman, 11:52')}</div></div>
+  <div class="head-actions">${pill('ok', 'Approved by Olivia Hart, 11:52')}</div></div>
   ${tabs([['Summary', 'meeting-summary.html', active === 'summary'], ['Transcript', T, active === 'transcript'], ['Decisions', 'meeting-summary.html#decisions', false, 2], ['Action items', 'meeting-summary.html#actions', false, 3]])}`;
 
 const clientBrand = `<div class="clientpage-brand"><img src="../assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37"><span>Checkout Redesign</span></div>`;
@@ -21,7 +21,7 @@ export default {
     <div class="mail-bar">${icon('mail')}Inbox<span class="push">sarah.bennett@harborandpine.example</span></div>
     <div class="mail-head">
       <div class="mail-subject">Please confirm: 3 decisions from today’s call (Checkout Redesign)</div>
-      <div class="mail-from">${av('farhana')}<span>Farhana Rahman, Echologyx<small>To Sarah Bennett. Thu 17 Dec 2026, 16:02</small></span>${pin(1)}</div>
+      <div class="mail-from">${av('olivia')}<span>Olivia Hart, Echologyx<small>To Sarah Bennett. Thu 17 Dec 2026, 16:02</small></span>${pin(1)}</div>
     </div>
     <div class="mail-body">
       <p>Hi Sarah,</p>
@@ -77,7 +77,7 @@ export default {
     ${clientBrand}
     <div class="change-form">
       <h1 class="title">Request a change</h1>
-      <p class="sub">Tell us what is not right. Farhana Rahman at Echologyx gets your note straight away.</p>
+      <p class="sub">Tell us what is not right. Olivia Hart at Echologyx gets your note straight away.</p>
       <div class="f-row mt-l">
         <div class="f-label">Which decision?${pin(1)}</div>
         <div class="rows">
@@ -98,7 +98,7 @@ export default {
       <span class="banner-ico">${icon('check')}</span>
       <div class="banner-main">
         <div class="banner-title">Request sent</div>
-        <div class="banner-text">Farhana Rahman has your note about the checkout layout. The other 2 decisions are confirmed. You will get a new email once the wording is updated.</div>
+        <div class="banner-text">Olivia Hart has your note about the checkout layout. The other 2 decisions are confirmed. You will get a new email once the wording is updated.</div>
         <p class="mt-m"><a href="client-change.html">Send another request</a></p>
       </div>
     </div>
@@ -112,14 +112,14 @@ export default {
     <div>
       <section class="sec">
         <div class="sec-head"><h2 class="sec-title">Summary</h2>${pin(1)}</div>
-        <p style="font-size:16.5px;line-height:1.55;max-width:66ch">The team reviewed the sprint with Tom. Tom approved the new Client Slide Deck design, and the team chose one fullstack Next.js app instead of a separate frontend and backend. Abdoon will add the Design Generation Engine to the CRO Dashboard by next Thursday.</p>
+        <p style="font-size:16.5px;line-height:1.55;max-width:66ch">The team reviewed the sprint with Paul. Paul approved the new Client Slide Deck design, and the team chose one fullstack Next.js app instead of a separate frontend and backend. Ryan will add the Design Generation Engine to the CRO Dashboard by next Thursday.</p>
       </section>
 
       <section class="sec">
         <div class="sec-head"><h2 class="sec-title">Key points</h2>${pin(2)}</div>
         <div class="rows">
           <div class="row"><span class="row-main">Fullstack Next.js was chosen because it makes deployment simpler.</span>${ts('00:07:12', T + '#t000712')}</div>
-          <div class="row"><span class="row-main">Tom approved the new Client Slide Deck design.</span>${ts('00:18:35', T + '#t001835')}</div>
+          <div class="row"><span class="row-main">Paul approved the new Client Slide Deck design.</span>${ts('00:18:35', T + '#t001835')}</div>
           <div class="row"><span class="row-main">The Design Generation Engine goes into the CRO Dashboard next.</span>${ts('00:24:50', T + '#t002450')}</div>
           <div class="row"><span class="row-main">The updated design file is shared today.</span>${ts('00:27:05', T + '#t002705')}</div>
         </div>
@@ -132,17 +132,17 @@ export default {
             <div class="row-main">
               <div class="row-title">The team agreed to use fullstack Next.js instead of separate frontend and backend.</div>
               <div class="inline mt-s">${tag('Technology selection')}</div>
-              <div class="mt-s" lang="bn">${say('Frontend আর backend আলাদা না রেখে <mark>fullstack Next.js ব্যবহার করলে deployment অনেক সহজ&nbsp;হবে।</mark>', 'Abdoon Nur', '00:07:12', T + '#t000712')}</div>
+              <div class="mt-s" lang="bn">${say('Frontend আর backend আলাদা না রেখে <mark>fullstack Next.js ব্যবহার করলে deployment অনেক সহজ&nbsp;হবে।</mark>', 'Ryan Blake', '00:07:12', T + '#t000712')}</div>
             </div>
             <div class="row-end">${pill('ok', 'Confirmed')}</div>
           </div>
           <div class="row row-top">
             <div class="row-main">
-              <a class="row-title" href="decision-detail.html" style="color:inherit">Tom approved the new Client Slide Deck design. The team will proceed with implementation.</a>
+              <a class="row-title" href="decision-detail.html" style="color:inherit">Paul approved the new Client Slide Deck design. The team will proceed with implementation.</a>
               <div class="inline mt-s">${tag('Design approval')}<a href="decision-detail.html">Open the evidence</a></div>
-              <div class="mt-s">${say('I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>', 'Tom', '00:18:35', T + '#t001835')}</div>
+              <div class="mt-s">${say('I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>', 'Paul', '00:18:35', T + '#t001835')}</div>
             </div>
-            <div class="row-end">${pill('ok', 'Confirmed by Tom')}</div>
+            <div class="row-end">${pill('ok', 'Confirmed by Paul')}</div>
           </div>
         </div>
       </section>
@@ -152,9 +152,9 @@ export default {
         <table class="tbl">
           <thead><tr><th>Task</th><th>Assignee</th><th>Deadline</th><th>Source</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td class="strong">Implement Design Generation Engine into CRO Dashboard</td><td>${person('abdoon', { size: 's' })}</td><td class="nowrap">Thu 24 Dec<span class="cell-sub">said “next Thursday”</span></td><td>${ts('00:24:50', T + '#t002450')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
-            <tr><td class="strong">Build the Client Slide Deck components</td><td>${person('tanvir', { size: 's' })}</td><td class="nowrap">Mon 21 Dec</td><td>${ts('00:19:20', T + '#t001920')}</td><td>${pill('mute', 'To do')}<span class="cell-sub">Ticket CRO-482</span></td></tr>
-            <tr><td class="strong">Share the updated design file</td><td>${person('nusrat', { size: 's' })}</td><td class="nowrap">Thu 17 Dec</td><td>${ts('00:27:05', T + '#t002705')}</td><td>${pill('ok', 'Done')}</td></tr>
+            <tr><td class="strong">Implement Design Generation Engine into CRO Dashboard</td><td>${person('ryan', { size: 's' })}</td><td class="nowrap">Thu 24 Dec<span class="cell-sub">said “next Thursday”</span></td><td>${ts('00:24:50', T + '#t002450')}</td><td>${pill('wait', 'Pending PM approval')}</td></tr>
+            <tr><td class="strong">Build the Client Slide Deck components</td><td>${person('jack', { size: 's' })}</td><td class="nowrap">Mon 21 Dec</td><td>${ts('00:19:20', T + '#t001920')}</td><td>${pill('mute', 'To do')}<span class="cell-sub">Ticket CRO-482</span></td></tr>
+            <tr><td class="strong">Share the updated design file</td><td>${person('grace', { size: 's' })}</td><td class="nowrap">Thu 17 Dec</td><td>${ts('00:27:05', T + '#t002705')}</td><td>${pill('ok', 'Done')}</td></tr>
           </tbody>
         </table>
       </section>
@@ -169,19 +169,19 @@ export default {
       <section class="sec">
         <div class="sec-head"><h2 class="sec-title">Confirmation</h2></div>
         <ul class="rail-list">
-          <li>11:52 Approved by Farhana Rahman</li>
-          <li>11:53 Sent to Tom by email</li>
-          <li>12:07 Tom confirmed both decisions</li>
+          <li>11:52 Approved by Olivia Hart</li>
+          <li>11:53 Sent to Paul by email</li>
+          <li>12:07 Paul confirmed both decisions</li>
         </ul>
       </section>
       <section class="sec">
         <div class="sec-head"><h2 class="sec-title">In the meeting</h2></div>
         <ul class="stack-s">
-          <li>${person('tom', { role: true })}</li>
-          <li>${person('farhana', { role: true })}</li>
-          <li>${person('abdoon', { role: true })}</li>
-          <li>${person('tanvir', { role: true })}</li>
-          <li>${person('nusrat', { role: true })}</li>
+          <li>${person('paul', { role: true })}</li>
+          <li>${person('olivia', { role: true })}</li>
+          <li>${person('ryan', { role: true })}</li>
+          <li>${person('jack', { role: true })}</li>
+          <li>${person('grace', { role: true })}</li>
         </ul>
       </section>
     </aside>
@@ -208,20 +208,20 @@ export default {
   </div>
 
   <div class="tscript">
-    ${tline({ t: '00:07:12', who: 'abdoon', id: 't000712', lang: mixed, bn: true, text: 'Frontend আর backend আলাদা না রেখে <mark>fullstack Next.js ব্যবহার করলে deployment অনেক সহজ&nbsp;হবে।</mark>' + pin(1) })}
-    ${tline({ t: '00:07:31', who: 'farhana', lang: mixed, bn: true, text: '<mark>ঠিক আছে, তাহলে আমরা fullstack Next.js দিয়েই করছি।</mark>',
+    ${tline({ t: '00:07:12', who: 'ryan', id: 't000712', lang: mixed, bn: true, text: 'Frontend আর backend আলাদা না রেখে <mark>fullstack Next.js ব্যবহার করলে deployment অনেক সহজ&nbsp;হবে।</mark>' + pin(1) })}
+    ${tline({ t: '00:07:31', who: 'olivia', lang: mixed, bn: true, text: '<mark>ঠিক আছে, তাহলে আমরা fullstack Next.js দিয়েই করছি।</mark>',
       note: note('Decision', 'check-circle', 'The team agreed to use fullstack Next.js instead of separate frontend and backend.', pill('ok', 'Confirmed'), pin(4)) })}
     <div class="tgap">11 minutes of discussion are hidden. Showing key moments only.</div>
-    ${tline({ t: '00:18:35', who: 'tom', id: 't001835', lang: 'English', text: 'I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>' + pin(3),
-      note: note('Decision', 'check-circle', 'Tom approved the new Client Slide Deck design. The team will proceed with implementation.', pill('ok', 'Confirmed by Tom') + '<a href="decision-detail.html">Evidence</a>') })}
-    ${tline({ t: '00:19:20', who: 'tanvir', id: 't001920', lang: mixed, bn: true, text: 'Client Slide Deck-এর component গুলো আমি <mark>সোমবারের মধ্যে রেডি করে দেব।</mark>',
-      note: note('Action item', 'list', 'Build the Client Slide Deck components', '<span>Tanvir Ahmed, Mon 21 Dec</span>' + pill('mute', 'To do')) })}
+    ${tline({ t: '00:18:35', who: 'paul', id: 't001835', lang: 'English', text: 'I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>' + pin(3),
+      note: note('Decision', 'check-circle', 'Paul approved the new Client Slide Deck design. The team will proceed with implementation.', pill('ok', 'Confirmed by Paul') + '<a href="decision-detail.html">Evidence</a>') })}
+    ${tline({ t: '00:19:20', who: 'jack', id: 't001920', lang: mixed, bn: true, text: 'Client Slide Deck-এর component গুলো আমি <mark>সোমবারের মধ্যে রেডি করে দেব।</mark>',
+      note: note('Action item', 'list', 'Build the Client Slide Deck components', '<span>Jack Turner, Mon 21 Dec</span>' + pill('mute', 'To do')) })}
     <div class="tgap">5 minutes of discussion are hidden.</div>
-    ${tline({ t: '00:24:50', who: 'farhana', id: 't002450', lang: mixed, bn: true, text: 'Abdoon ভাই, <mark>Design Generation Engine-টা CRO dashboard-এ implement করতে হবে।</mark> কবে নাগাদ শেষ করতে পারবেন?' })}
-    ${tline({ t: '00:25:04', who: 'abdoon', lang: mixed, bn: true, text: '<mark>Next Thursday-এর মধ্যে</mark> হয়ে যাবে।',
-      note: note('Action item', 'list', 'Implement Design Generation Engine into CRO Dashboard', '<span>Abdoon Nur, Thu 24 Dec</span>' + pill('wait', 'Pending PM approval')) })}
-    ${tline({ t: '00:27:05', who: 'nusrat', id: 't002705', lang: mixed, bn: true, text: 'Updated design file <mark>আজকেই share করে দিচ্ছি।</mark>',
-      note: note('Action item', 'list', 'Share the updated design file', '<span>Nusrat Jahan, today</span>' + pill('ok', 'Done')) })}
+    ${tline({ t: '00:24:50', who: 'olivia', id: 't002450', lang: mixed, bn: true, text: 'Ryan, <mark>Design Generation Engine-টা CRO dashboard-এ implement করতে হবে।</mark> কবে নাগাদ শেষ করতে পারবেন?' })}
+    ${tline({ t: '00:25:04', who: 'ryan', lang: mixed, bn: true, text: '<mark>Next Thursday-এর মধ্যে</mark> হয়ে যাবে।',
+      note: note('Action item', 'list', 'Implement Design Generation Engine into CRO Dashboard', '<span>Ryan Blake, Thu 24 Dec</span>' + pill('wait', 'Pending PM approval')) })}
+    ${tline({ t: '00:27:05', who: 'grace', id: 't002705', lang: mixed, bn: true, text: 'Updated design file <mark>আজকেই share করে দিচ্ছি।</mark>',
+      note: note('Action item', 'list', 'Share the updated design file', '<span>Grace Palmer, today</span>' + pill('ok', 'Done')) })}
   </div>
 </div>`);
   },

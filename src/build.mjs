@@ -38,12 +38,13 @@ for (const name of ['index', 'srd', 'architecture', 'wireframes', 'presentation'
   out.push(...(Array.isArray(page) ? page : [page]));
 }
 
-// ---- line breaks: a date such as "Thu 17 Dec 2026" and the words "no-training terms" always stay on one line
+// ---- line breaks: a date such as "Thu 17 Dec 2026", "Phase 1" and the words "no-training terms" always stay on one line
 const MONTH = 'Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?';
 const DATE = new RegExp(`\\b(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?\\d{1,2} (?:${MONTH})\\b(?: \\d{4}\\b)?`, 'g');
 const keepTogether = html => html.split(/(<(script|style|title)\b[\s\S]*?<\/\2>)/).filter((part, i) => i % 3 !== 2)
   .map((part, i) => i % 2 ? part : part.replace(/>[^<]+</g, text => text
     .replace(DATE, date => date.replaceAll(' ', '&nbsp;'))
+    .replace(/\bPhase (\d)/g, 'Phase&nbsp;$1')
     .replaceAll('no-training terms', '<span class="nb">no-training terms</span>'))).join('');
 
 for (const { file, html } of out) {

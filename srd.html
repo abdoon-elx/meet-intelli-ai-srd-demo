@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software Requirements Document | MeetIntelli AI</title>
-<meta name="description" content="MeetIntelli AI: software requirements document. 15 features in 3 delivery stages.">
+<meta name="description" content="MeetIntelli AI: software requirements document. 15 features in 3 delivery phases.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFE766'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%2314213D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C94C18'/%3E%3Cpath d='M8 17l5.5 5.5L24 10' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -28,7 +28,7 @@
   <p class="cover-lines">What was agreed.<br>What changed.<br>Who does what next.</p>
   <dl class="cover-meta">
     <dt>Version</dt><dd>1.0</dd>
-    <dt>Date</dt><dd>30&nbsp;December&nbsp;2026</dd>
+    <dt>Date</dt><dd>31&nbsp;December&nbsp;2026</dd>
     <dt>Prepared by</dt><dd>Abdoon Nur, Senior Software Engineer</dd>
     <dt>Status</dt><dd>Draft for management review</dd>
     <dt>Goes with</dt><dd>The presentation, the clickable prototype, the wireframes and the architecture page. Open index.html in the web package.</dd>
@@ -46,7 +46,7 @@
     <li><a href="#architecture"><span>7. System architecture</span><span class="dots"></span><span data-toc-page="architecture"></span></a></li>
     <li><a href="#integrations"><span>8. Integrations</span><span class="dots"></span><span data-toc-page="integrations"></span></a></li>
     <li><a href="#screens"><span>9. Features and screens</span><span class="dots"></span><span data-toc-page="screens"></span></a></li>
-    <li><a href="#stages"><span>10. Delivery in three stages</span><span class="dots"></span><span data-toc-page="stages"></span></a></li>
+    <li><a href="#phases"><span>10. Delivery in three phases</span><span class="dots"></span><span data-toc-page="phases"></span></a></li>
     <li><a href="#assumptions"><span>11. Assumptions and open questions</span><span class="dots"></span><span data-toc-page="assumptions"></span></a></li>
     <li><a href="#glossary"><span>12. Glossary</span><span class="dots"></span><span data-toc-page="glossary"></span></a></li>
   </ol>
@@ -54,14 +54,14 @@
   <h3 class="d-h3">Document history</h3>
   <table class="d-tbl">
     <thead><tr><th>Version</th><th>Date</th><th>Change</th><th>By</th></tr></thead>
-    <tbody><tr><td>1.0</td><td class="nowrap">30&nbsp;December&nbsp;2026</td><td>First draft for management review</td><td class="nowrap">Abdoon Nur</td></tr></tbody>
+    <tbody><tr><td>1.0</td><td class="nowrap">31&nbsp;December&nbsp;2026</td><td>First draft for management review</td><td class="nowrap">Abdoon Nur</td></tr></tbody>
   </table>
 </div>
 <header class="page-head screen-only">
   <p class="kicker"><img src="assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37"><span>MeetIntelli AI</span></p>
   <h1 class="d-title">Software Requirements Document</h1>
   <p class="d-lead">What the product must do, in plain language. 15 features, each with its requirements and the screen where it can be seen.</p>
-  <div class="d-meta"><span>Version 1.0</span><span>30&nbsp;December&nbsp;2026</span><span>Prepared by Abdoon Nur, Senior Software Engineer</span><span>Draft for management review</span></div>
+  <div class="d-meta"><span>Version 1.0</span><span>31&nbsp;December&nbsp;2026</span><span>Prepared by Abdoon Nur, Senior Software Engineer</span><span>Draft for management review</span></div>
 </header>
 
 <div class="srd">
@@ -77,7 +77,7 @@
       <li><a href="#architecture">7. System architecture</a></li>
       <li><a href="#integrations">8. Integrations</a></li>
       <li><a href="#screens">9. Features and screens</a></li>
-      <li><a href="#stages">10. Delivery in three stages</a></li>
+      <li><a href="#phases">10. Delivery in three phases</a></li>
       <li><a href="#assumptions">11. Assumptions and open questions</a></li>
       <li><a href="#glossary">12. Glossary</a></li>
     </ol>
@@ -93,22 +93,22 @@
     <dt>Product</dt><dd>MeetIntelli AI, an internal product of Echologyx. We use it in-house first and sell it later.</dd>
     <dt>Users</dt><dd>Project managers, team members, account directors and management. Clients take part by email and never need an account.</dd>
     <dt>Languages</dt><dd>Bengali, English, and both mixed in one sentence.</dd>
-    <dt>In this document</dt><dd>15 features in 3 delivery stages, shown on 27 screens.</dd>
+    <dt>In this document</dt><dd>15 features in 3 delivery phases, shown on 27 screens.</dd>
     <dt>Architecture</dt><dd>3-Tier Architecture, the initial decision: presentation, application and data.</dd>
-    <dt>Decision needed</dt><dd>Approval to build Stage 1 and run the internal pilot.</dd>
+    <dt>Decision needed</dt><dd>Approval to build Phase&nbsp;1 and run the internal pilot.</dd>
     <dt>Related document</dt><dd>MeetIntelli AI pitch, 23/12/2026: business case, costs and timeline.</dd>
   </dl>
   <h3 class="d-h3">The idea in one picture</h3>
   <figure class="demo demo-wide">
     <div class="demo-part">
       <div class="demo-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Said in the meeting<span class="push">Sprint review, 17&nbsp;December</span></div>
-      <figure class="say"><blockquote>“I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>”</blockquote><figcaption><span class="who">Tom</span><span class="ts">00:18:35</span></figcaption></figure>
+      <figure class="say"><blockquote>“I like the new Client Slide Deck design. <mark>Approved. Please go ahead with implementation.</mark>”</blockquote><figcaption><span class="who">Paul</span><span class="ts">00:18:35</span></figcaption></figure>
     </div>
     <div class="demo-arrow">MeetIntelli AI writes the record. The project manager approves it.</div>
     <div class="demo-part">
       <div class="demo-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Kept as a decision<span class="push"><span class="tag">D-111</span></span></div>
-      <p class="demo-decision">Tom approved the new Client Slide Deck design. The team will proceed with implementation.</p>
-      <div class="demo-row"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed by Tom, 12:07</span><span>Ticket CRO-482 for Tanvir Ahmed, due Mon&nbsp;21&nbsp;Dec</span></div>
+      <p class="demo-decision">Paul approved the new Client Slide Deck design. The team will proceed with implementation.</p>
+      <div class="demo-row"><span class="pill pill-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirmed by Paul, 12:07</span><span>Ticket CRO-482 for Jack Turner, due Mon&nbsp;21&nbsp;Dec</span></div>
     </div>
     <figcaption class="demo-foot">Sample data from the prototype.</figcaption>
   </figure>
@@ -161,8 +161,8 @@
 <section id="features" data-toc="5. Features and requirements">
   <h2 class="d-h2">5. Features and requirements</h2>
   <p>The 15 features come from the product brief and keep its order. Each one has a few requirements. A requirement number such as FR-04.2 means feature 4, requirement 2. “The system” means MeetIntelli AI.</p>
-  <div class="stage-block">
-  <div class="stage-head" id="stage-1"><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span><h3 class="d-h3">Stage 1: Capture and confirm</h3><span class="d-note">Internal pilot</span><p>Every pilot meeting ends with a short record that the client has confirmed.</p></div>
+  <div class="phase-block">
+  <div class="phase-head" id="phase-1"><span class="phase-mark" data-n="1" title="Delivery phase 1"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;1</span></span><h3 class="d-h3">Phase&nbsp;1: Capture and confirm</h3><span class="d-note">Internal pilot</span><p>Every pilot meeting ends with a short record that the client has confirmed.</p></div>
   <article class="feat" id="f-01">
     <header class="feat-head"><span class="feat-id">F-01</span><h4 class="feat-name">AI meeting transcription</h4><a class="feat-screen" href="prototype/meeting-transcript.html">Screen 11: Transcript</a></header>
     <p class="feat-short">Turns the meeting conversation into a written transcript.</p>
@@ -212,7 +212,7 @@
       <li><span class="req-id">FR-05.4</span><span>Owners are reminded before the deadline, and an item stays open until it is done.</span></li>
     </ol>
     <div class="example"><div class="example-title">Example from the brief</div>
-      <dl><dt>Task</dt><dd>Implement Design Generation Engine into CRO dashboard.</dd><dt>Assignee</dt><dd>Abdoon Nur</dd><dt>Deadline</dt><dd>Next Thursday</dd><dt>Source</dt><dd>Meeting transcript</dd><dt>Status</dt><dd>Pending PM approval</dd></dl>
+      <dl><dt>Task</dt><dd>Implement Design Generation Engine into CRO dashboard.</dd><dt>Assignee</dt><dd>Ryan Blake</dd><dt>Deadline</dt><dd>Next Thursday</dd><dt>Source</dt><dd>Meeting transcript</dd><dt>Status</dt><dd>Pending PM approval</dd></dl>
     </div>
   </article>
   <article class="feat" id="f-07">
@@ -235,8 +235,8 @@
     </ol>
   </article>
   </div>
-  <div class="stage-block">
-  <div class="stage-head" id="stage-2"><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span><h3 class="d-h3">Stage 2: Track and alert</h3><span class="d-note">Company roll-out, ready to sell</span><p>Commitments get done, nobody builds from an old decision, and extra work is spotted while the client is still on the call.</p></div>
+  <div class="phase-block">
+  <div class="phase-head" id="phase-2"><span class="phase-mark" data-n="2" title="Delivery phase 2"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;2</span></span><h3 class="d-h3">Phase&nbsp;2: Track and alert</h3><span class="d-note">Company roll-out, ready to sell</span><p>Commitments get done, nobody builds from an old decision, and extra work is spotted while the client is still on the call.</p></div>
   <article class="feat" id="f-06">
     <header class="feat-head"><span class="feat-id">F-06</span><h4 class="feat-name">Decision-to-task automation</h4><a class="feat-screen" href="prototype/create-tickets.html">Screen 16: Create tickets</a></header>
     <p class="feat-short">Creates tickets from final decisions in the CRO Dashboard, Trello, Jira or another project tool.</p>
@@ -285,7 +285,7 @@
       <li><span class="req-id">FR-12.4</span><span>If the answer is not in the records, the chatbot says so and does not guess.</span></li>
     </ol>
     <div class="example"><div class="example-title">Example from the brief</div>
-      <dl><dt>User asks</dt><dd>“What did Tom decide about the new CRO dashboard in our last meeting?”</dd><dt>Chatbot answers</dt><dd>“In the December 17 meeting, Tom approved the new Client Slide Deck design. The team agreed to proceed with implementation. [Meeting transcript reference: 00:18:35]”</dd></dl>
+      <dl><dt>User asks</dt><dd>“What did Paul decide about the new CRO dashboard in our last meeting?”</dd><dt>Chatbot answers</dt><dd>“In the December 17 meeting, Paul approved the new Client Slide Deck design. The team agreed to proceed with implementation. [Meeting transcript reference: 00:18:35]”</dd></dl>
     </div>
   </article>
   <article class="feat" id="f-14">
@@ -298,8 +298,8 @@
     </ol>
   </article>
   </div>
-  <div class="stage-block">
-  <div class="stage-head" id="stage-3"><span class="stage-mark" data-n="3" title="Delivery stage 3"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 3</span></span><h3 class="d-h3">Stage 3: Grow and protect</h3><span class="d-note">After launch</span><p>Proposals go out faster, and every client approval has proof behind it.</p></div>
+  <div class="phase-block">
+  <div class="phase-head" id="phase-3"><span class="phase-mark" data-n="3" title="Delivery phase 3"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;3</span></span><h3 class="d-h3">Phase&nbsp;3: Grow and protect</h3><span class="d-note">After launch</span><p>Proposals go out faster, and every client approval has proof behind it.</p></div>
   <article class="feat" id="f-13">
     <header class="feat-head"><span class="feat-id">F-13</span><h4 class="feat-name">Proposal from a discovery call</h4><a class="feat-screen" href="prototype/proposal-draft.html">Screen 24: Proposal draft</a></header>
     <p class="feat-short">After a sales call, the AI drafts the scope, hours and price from our rates and past projects.</p>
@@ -378,23 +378,23 @@
   <h2 class="d-h2">9. Features and screens</h2>
   <p>Every feature can be seen in the prototype. The numbers are the screen numbers used in the prototype and on the wireframe board.</p>
   <table class="d-tbl">
-    <thead><tr><th>Feature</th><th>Stage</th><th>Main screen</th><th>Also shown on</th></tr></thead>
+    <thead><tr><th>Feature</th><th>Phase</th><th>Main screen</th><th>Also shown on</th></tr></thead>
     <tbody>
-      <tr><td class="fcell"><span class="strong">F-01</span> AI meeting transcription</td><td class="nowrap"><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/meeting-transcript.html">11.&nbsp;Transcript</a></td><td><a class="scr" href="prototype/meetings.html">3.&nbsp;Meetings</a>, <a class="scr" href="prototype/new-meeting.html">4.&nbsp;New meeting</a>, <a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a>, <a class="scr" href="prototype/integrations.html">26.&nbsp;Integrations</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-02</span> Multilingual transcription</td><td class="nowrap"><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/meeting-transcript.html">11.&nbsp;Transcript</a></td><td><a class="scr" href="prototype/new-meeting.html">4.&nbsp;New meeting</a>, <a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a>, <a class="scr" href="prototype/settings.html">27.&nbsp;Settings</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-03</span> AI meeting summary</td><td class="nowrap"><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/meeting-summary.html">10.&nbsp;Meeting summary</a></td><td><a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-04</span> Decision extraction</td><td class="nowrap"><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/decisions.html">12.&nbsp;Decisions</a></td><td><a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a>, <a class="scr" href="prototype/meeting-summary.html">10.&nbsp;Meeting summary</a>, <a class="scr" href="prototype/meeting-transcript.html">11.&nbsp;Transcript</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-05</span> Action item extraction</td><td class="nowrap"><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/action-items.html">15.&nbsp;Action items</a></td><td><a class="scr" href="prototype/home.html">2.&nbsp;Home</a>, <a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a>, <a class="scr" href="prototype/meeting-summary.html">10.&nbsp;Meeting summary</a>, <a class="scr" href="prototype/meeting-transcript.html">11.&nbsp;Transcript</a>, <a class="scr" href="prototype/alerts.html">25.&nbsp;Alerts</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-06</span> Decision-to-task automation</td><td class="nowrap"><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/create-tickets.html">16.&nbsp;Create tickets</a></td><td><a class="scr" href="prototype/decision-detail.html">13.&nbsp;Decision and evidence</a>, <a class="scr" href="prototype/action-items.html">15.&nbsp;Action items</a>, <a class="scr" href="prototype/integrations.html">26.&nbsp;Integrations</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-07</span> Project-based organization</td><td class="nowrap"><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/project-overview.html">19.&nbsp;Project overview</a></td><td><a class="scr" href="prototype/meetings.html">3.&nbsp;Meetings</a>, <a class="scr" href="prototype/new-meeting.html">4.&nbsp;New meeting</a>, <a class="scr" href="prototype/decisions.html">12.&nbsp;Decisions</a>, <a class="scr" href="prototype/projects.html">18.&nbsp;Projects</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-08</span> Live in-meeting AI query</td><td class="nowrap"><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a></td><td></td></tr>
-      <tr><td class="fcell"><span class="strong">F-09</span> Client decision confirmation</td><td class="nowrap"><span class="stage-mark" data-n="1" title="Delivery stage 1"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/client-email.html">7.&nbsp;Confirmation email</a></td><td><a class="scr" href="prototype/home.html">2.&nbsp;Home</a>, <a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a>, <a class="scr" href="prototype/client-confirmed.html">8.&nbsp;Confirmation page</a>, <a class="scr" href="prototype/client-change.html">9.&nbsp;Request a change</a>, <a class="scr" href="prototype/decisions.html">12.&nbsp;Decisions</a>, <a class="scr" href="prototype/decision-detail.html">13.&nbsp;Decision and evidence</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-10</span> Contract scope detection</td><td class="nowrap"><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/scope-alert.html">21.&nbsp;Scope alert</a></td><td><a class="scr" href="prototype/home.html">2.&nbsp;Home</a>, <a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a>, <a class="scr" href="prototype/contract-scope.html">20.&nbsp;Contract and scope</a>, <a class="scr" href="prototype/alerts.html">25.&nbsp;Alerts</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-11</span> Decision version comparison</td><td class="nowrap"><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/decision-changes.html">14.&nbsp;Decision changes</a></td><td><a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a>, <a class="scr" href="prototype/decisions.html">12.&nbsp;Decisions</a>, <a class="scr" href="prototype/alerts.html">25.&nbsp;Alerts</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-12</span> AI meeting chatbot</td><td class="nowrap"><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/ask-ai.html">17.&nbsp;Ask AI</a></td><td></td></tr>
-      <tr><td class="fcell"><span class="strong">F-13</span> Proposal from a discovery call</td><td class="nowrap"><span class="stage-mark" data-n="3" title="Delivery stage 3"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 3</span></span> 3</td><td class="nowrap"><a class="scr" href="prototype/proposal-draft.html">24.&nbsp;Proposal draft</a></td><td><a class="scr" href="prototype/proposals.html">23.&nbsp;Proposals</a>, <a class="scr" href="prototype/settings.html">27.&nbsp;Settings</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-14</span> New-work opportunities</td><td class="nowrap"><span class="stage-mark" data-n="2" title="Delivery stage 2"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/opportunities.html">22.&nbsp;Opportunities</a></td><td><a class="scr" href="prototype/home.html">2.&nbsp;Home</a>, <a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a>, <a class="scr" href="prototype/alerts.html">25.&nbsp;Alerts</a>, <a class="scr" href="prototype/settings.html">27.&nbsp;Settings</a></td></tr>
-      <tr><td class="fcell"><span class="strong">F-15</span> Evidence-backed client approval</td><td class="nowrap"><span class="stage-mark" data-n="3" title="Delivery stage 3"><span class="stage-bars"><i></i><i></i><i></i></span><span class="vh">Stage 3</span></span> 3</td><td class="nowrap"><a class="scr" href="prototype/decision-detail.html">13.&nbsp;Decision and evidence</a></td><td><a class="scr" href="prototype/client-confirmed.html">8.&nbsp;Confirmation page</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-01</span> AI meeting transcription</td><td class="nowrap"><span class="phase-mark" data-n="1" title="Delivery phase 1"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/meeting-transcript.html">11.&nbsp;Transcript</a></td><td><a class="scr" href="prototype/meetings.html">3.&nbsp;Meetings</a>, <a class="scr" href="prototype/new-meeting.html">4.&nbsp;New meeting</a>, <a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a>, <a class="scr" href="prototype/integrations.html">26.&nbsp;Integrations</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-02</span> Multilingual transcription</td><td class="nowrap"><span class="phase-mark" data-n="1" title="Delivery phase 1"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/meeting-transcript.html">11.&nbsp;Transcript</a></td><td><a class="scr" href="prototype/new-meeting.html">4.&nbsp;New meeting</a>, <a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a>, <a class="scr" href="prototype/settings.html">27.&nbsp;Settings</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-03</span> AI meeting summary</td><td class="nowrap"><span class="phase-mark" data-n="1" title="Delivery phase 1"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/meeting-summary.html">10.&nbsp;Meeting summary</a></td><td><a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-04</span> Decision extraction</td><td class="nowrap"><span class="phase-mark" data-n="1" title="Delivery phase 1"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/decisions.html">12.&nbsp;Decisions</a></td><td><a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a>, <a class="scr" href="prototype/meeting-summary.html">10.&nbsp;Meeting summary</a>, <a class="scr" href="prototype/meeting-transcript.html">11.&nbsp;Transcript</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-05</span> Action item extraction</td><td class="nowrap"><span class="phase-mark" data-n="1" title="Delivery phase 1"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/action-items.html">15.&nbsp;Action items</a></td><td><a class="scr" href="prototype/home.html">2.&nbsp;Home</a>, <a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a>, <a class="scr" href="prototype/meeting-summary.html">10.&nbsp;Meeting summary</a>, <a class="scr" href="prototype/meeting-transcript.html">11.&nbsp;Transcript</a>, <a class="scr" href="prototype/alerts.html">25.&nbsp;Alerts</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-06</span> Decision-to-task automation</td><td class="nowrap"><span class="phase-mark" data-n="2" title="Delivery phase 2"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/create-tickets.html">16.&nbsp;Create tickets</a></td><td><a class="scr" href="prototype/decision-detail.html">13.&nbsp;Decision and evidence</a>, <a class="scr" href="prototype/action-items.html">15.&nbsp;Action items</a>, <a class="scr" href="prototype/integrations.html">26.&nbsp;Integrations</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-07</span> Project-based organization</td><td class="nowrap"><span class="phase-mark" data-n="1" title="Delivery phase 1"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/project-overview.html">19.&nbsp;Project overview</a></td><td><a class="scr" href="prototype/meetings.html">3.&nbsp;Meetings</a>, <a class="scr" href="prototype/new-meeting.html">4.&nbsp;New meeting</a>, <a class="scr" href="prototype/decisions.html">12.&nbsp;Decisions</a>, <a class="scr" href="prototype/projects.html">18.&nbsp;Projects</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-08</span> Live in-meeting AI query</td><td class="nowrap"><span class="phase-mark" data-n="2" title="Delivery phase 2"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a></td><td></td></tr>
+      <tr><td class="fcell"><span class="strong">F-09</span> Client decision confirmation</td><td class="nowrap"><span class="phase-mark" data-n="1" title="Delivery phase 1"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;1</span></span> 1</td><td class="nowrap"><a class="scr" href="prototype/client-email.html">7.&nbsp;Confirmation email</a></td><td><a class="scr" href="prototype/home.html">2.&nbsp;Home</a>, <a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a>, <a class="scr" href="prototype/client-confirmed.html">8.&nbsp;Confirmation page</a>, <a class="scr" href="prototype/client-change.html">9.&nbsp;Request a change</a>, <a class="scr" href="prototype/decisions.html">12.&nbsp;Decisions</a>, <a class="scr" href="prototype/decision-detail.html">13.&nbsp;Decision and evidence</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-10</span> Contract scope detection</td><td class="nowrap"><span class="phase-mark" data-n="2" title="Delivery phase 2"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/scope-alert.html">21.&nbsp;Scope alert</a></td><td><a class="scr" href="prototype/home.html">2.&nbsp;Home</a>, <a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a>, <a class="scr" href="prototype/contract-scope.html">20.&nbsp;Contract and scope</a>, <a class="scr" href="prototype/alerts.html">25.&nbsp;Alerts</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-11</span> Decision version comparison</td><td class="nowrap"><span class="phase-mark" data-n="2" title="Delivery phase 2"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/decision-changes.html">14.&nbsp;Decision changes</a></td><td><a class="scr" href="prototype/review.html">6.&nbsp;Review and approve</a>, <a class="scr" href="prototype/decisions.html">12.&nbsp;Decisions</a>, <a class="scr" href="prototype/alerts.html">25.&nbsp;Alerts</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-12</span> AI meeting chatbot</td><td class="nowrap"><span class="phase-mark" data-n="2" title="Delivery phase 2"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/ask-ai.html">17.&nbsp;Ask AI</a></td><td></td></tr>
+      <tr><td class="fcell"><span class="strong">F-13</span> Proposal from a discovery call</td><td class="nowrap"><span class="phase-mark" data-n="3" title="Delivery phase 3"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;3</span></span> 3</td><td class="nowrap"><a class="scr" href="prototype/proposal-draft.html">24.&nbsp;Proposal draft</a></td><td><a class="scr" href="prototype/proposals.html">23.&nbsp;Proposals</a>, <a class="scr" href="prototype/settings.html">27.&nbsp;Settings</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-14</span> New-work opportunities</td><td class="nowrap"><span class="phase-mark" data-n="2" title="Delivery phase 2"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;2</span></span> 2</td><td class="nowrap"><a class="scr" href="prototype/opportunities.html">22.&nbsp;Opportunities</a></td><td><a class="scr" href="prototype/home.html">2.&nbsp;Home</a>, <a class="scr" href="prototype/live-meeting.html">5.&nbsp;Live meeting</a>, <a class="scr" href="prototype/alerts.html">25.&nbsp;Alerts</a>, <a class="scr" href="prototype/settings.html">27.&nbsp;Settings</a></td></tr>
+      <tr><td class="fcell"><span class="strong">F-15</span> Evidence-backed client approval</td><td class="nowrap"><span class="phase-mark" data-n="3" title="Delivery phase 3"><span class="phase-bars"><i></i><i></i><i></i></span><span class="vh">Phase&nbsp;3</span></span> 3</td><td class="nowrap"><a class="scr" href="prototype/decision-detail.html">13.&nbsp;Decision and evidence</a></td><td><a class="scr" href="prototype/client-confirmed.html">8.&nbsp;Confirmation page</a></td></tr>
     </tbody>
   </table>
   <h3 class="d-h3">All 27 screens</h3>
@@ -415,26 +415,26 @@
   </table>
 </section>
 
-<section id="stages" data-toc="10. Delivery in three stages">
-  <h2 class="d-h2">10. Delivery in three stages</h2>
-  <p>The product is built in three stages. Each stage is useful on its own, and each one ends with a decision by management.</p>
+<section id="phases" data-toc="10. Delivery in three phases">
+  <h2 class="d-h2">10. Delivery in three phases</h2>
+  <p>The product is built in three phases. Each phase is useful on its own, and each one ends with a decision by management.</p>
   <table class="d-tbl">
-    <thead><tr><th>Stage</th><th>What it delivers</th><th>Features</th><th>When</th></tr></thead>
+    <thead><tr><th>Phase</th><th>What it delivers</th><th>Features</th><th>When</th></tr></thead>
     <tbody>
-      <tr><td class="nowrap"><span class="strong">Stage 1</span><small>Capture and confirm</small></td><td>Every pilot meeting ends with a short record that the client has confirmed.<small>Internal pilot</small></td><td class="chips"><a class="fchip" href="#f-01" title="AI meeting transcription">F-01</a> <a class="fchip" href="#f-02" title="Multilingual transcription">F-02</a> <a class="fchip" href="#f-03" title="AI meeting summary">F-03</a> <a class="fchip" href="#f-04" title="Decision extraction">F-04</a> <a class="fchip" href="#f-05" title="Action item extraction">F-05</a> <a class="fchip" href="#f-07" title="Project-based organization">F-07</a> <a class="fchip" href="#f-09" title="Client decision confirmation">F-09</a></td><td>Pilot starts 1 February 2027. Go or no-go on 15 February 2027.</td></tr>
-      <tr><td class="nowrap"><span class="strong">Stage 2</span><small>Track and alert</small></td><td>Commitments get done, nobody builds from an old decision, and extra work is spotted while the client is still on the call.<small>Company roll-out, ready to sell</small></td><td class="chips"><a class="fchip" href="#f-06" title="Decision-to-task automation">F-06</a> <a class="fchip" href="#f-08" title="Live in-meeting AI query">F-08</a> <a class="fchip" href="#f-10" title="Contract scope detection">F-10</a> <a class="fchip" href="#f-11" title="Decision version comparison">F-11</a> <a class="fchip" href="#f-12" title="AI meeting chatbot">F-12</a> <a class="fchip" href="#f-14" title="New-work opportunities">F-14</a></td><td>Ready to sell from around 1 August 2027.</td></tr>
-      <tr><td class="nowrap"><span class="strong">Stage 3</span><small>Grow and protect</small></td><td>Proposals go out faster, and every client approval has proof behind it.<small>After launch</small></td><td class="chips"><a class="fchip" href="#f-13" title="Proposal from a discovery call">F-13</a> <a class="fchip" href="#f-15" title="Evidence-backed client approval">F-15</a></td><td>After launch. The date is set at the Stage 2 review.</td></tr>
+      <tr><td class="nowrap"><span class="strong">Phase&nbsp;1</span><small>Capture and confirm</small></td><td>Every pilot meeting ends with a short record that the client has confirmed.<small>Internal pilot</small></td><td class="chips"><a class="fchip" href="#f-01" title="AI meeting transcription">F-01</a> <a class="fchip" href="#f-02" title="Multilingual transcription">F-02</a> <a class="fchip" href="#f-03" title="AI meeting summary">F-03</a> <a class="fchip" href="#f-04" title="Decision extraction">F-04</a> <a class="fchip" href="#f-05" title="Action item extraction">F-05</a> <a class="fchip" href="#f-07" title="Project-based organization">F-07</a> <a class="fchip" href="#f-09" title="Client decision confirmation">F-09</a></td><td>Pilot starts 1 February 2027. Go or no-go on 15 February 2027.</td></tr>
+      <tr><td class="nowrap"><span class="strong">Phase&nbsp;2</span><small>Track and alert</small></td><td>Commitments get done, nobody builds from an old decision, and extra work is spotted while the client is still on the call.<small>Company roll-out, ready to sell</small></td><td class="chips"><a class="fchip" href="#f-06" title="Decision-to-task automation">F-06</a> <a class="fchip" href="#f-08" title="Live in-meeting AI query">F-08</a> <a class="fchip" href="#f-10" title="Contract scope detection">F-10</a> <a class="fchip" href="#f-11" title="Decision version comparison">F-11</a> <a class="fchip" href="#f-12" title="AI meeting chatbot">F-12</a> <a class="fchip" href="#f-14" title="New-work opportunities">F-14</a></td><td>Ready to sell from around 1 August 2027.</td></tr>
+      <tr><td class="nowrap"><span class="strong">Phase&nbsp;3</span><small>Grow and protect</small></td><td>Proposals go out faster, and every client approval has proof behind it.<small>After launch</small></td><td class="chips"><a class="fchip" href="#f-13" title="Proposal from a discovery call">F-13</a> <a class="fchip" href="#f-15" title="Evidence-backed client approval">F-15</a></td><td>After launch. The date is set at the Phase&nbsp;2 review.</td></tr>
     </tbody>
   </table>
-  <h3 class="d-h3">Gate to pass before Stage 2</h3>
+  <h3 class="d-h3">Gate to pass before Phase&nbsp;2</h3>
   <ul class="d-list keep">
     <li>About 90% of pilot meetings are captured</li>
     <li>About 80% of AI notes are kept as written</li>
     <li>About 60% of clients confirm within 3 days</li>
     <li>About 70% of pilot users keep using it</li>
-    <li>At least 1 request outside the contract becomes a paid quote (spotted from the notes; automatic alerts arrive in Stage 2)</li>
+    <li>At least 1 request outside the contract becomes a paid quote (spotted from the notes; automatic alerts arrive in Phase 2)</li>
   </ul>
-  <p class="d-note">Dates and gates come from the MeetIntelli AI pitch, 23/12/2026, and the stages follow its Steps 1, 2 and 3. Costs, hours and the possible profit are in the presentation and in the pitch.</p>
+  <p class="d-note">Dates and gates come from the MeetIntelli AI pitch, 23/12/2026, and the phases follow its Steps 1, 2 and 3. Costs, hours and the possible profit are in the presentation and in the pitch.</p>
 </section>
 
 <section id="assumptions" data-toc="11. Assumptions and open questions">
@@ -464,7 +464,8 @@
     <li>Languages other than Bengali and English.</li>
     <li>Sending anything to a client without a person approving it first.</li>
     <li>Replacing the project tools. Tickets stay in the CRO Dashboard, Trello or Jira.</li>
-    <li>Invoicing and time tracking.</li>
+    <li>Invoicing and time tracking for client projects.</li>
+    <li>Accounts and billing for outside customers. They come with Phase&nbsp;2, before we sell.</li>
   </ul>
 </section>
 
@@ -478,14 +479,14 @@
     <dt>Evidence pack</dt><dd>The statement, the transcript reference, the audio clip and the confirmation record of one decision.</dd>
     <dt>Scope alert</dt><dd>A warning that a client request is not covered by the contract.</dd>
     <dt>Opportunity</dt><dd>Possible new work that a client mentioned without asking for it.</dd>
-    <dt>Stage</dt><dd>One of the three delivery stages of the product. Stage 1 is the internal pilot.</dd>
+    <dt>Phase</dt><dd>One of the three delivery phases of the product. Phase&nbsp;1 is the internal pilot.</dd>
     <dt>3-Tier Architecture</dt><dd>A system built in three separate tiers: what people see, what the system does, and what is kept.</dd>
   </dl>
   <div class="screen-only">
   <h3 class="d-h3">Document history</h3>
   <table class="d-tbl">
     <thead><tr><th>Version</th><th>Date</th><th>Change</th><th>By</th></tr></thead>
-    <tbody><tr><td>1.0</td><td class="nowrap">30&nbsp;December&nbsp;2026</td><td>First draft for management review</td><td class="nowrap">Abdoon Nur</td></tr></tbody>
+    <tbody><tr><td>1.0</td><td class="nowrap">31&nbsp;December&nbsp;2026</td><td>First draft for management review</td><td class="nowrap">Abdoon Nur</td></tr></tbody>
   </table>
   </div>
 </section>
@@ -495,7 +496,7 @@
 </main>
 <footer class="site-foot">
   <img src="assets/img/echologyx-logo.jpg" alt="Echologyx" width="453" height="37">
-  <p>Strictly confidential. EchoLogyx Ltd. Version 1.0, 30&nbsp;December&nbsp;2026.</p>
+  <p>Strictly confidential. EchoLogyx Ltd. Version 1.0, 31&nbsp;December&nbsp;2026.</p>
   <p>Names, clients and figures inside the screens are sample data.</p>
 </footer>
 

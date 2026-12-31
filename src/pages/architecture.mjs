@@ -1,5 +1,5 @@
 // Architecture: the initial decision (3-Tier Architecture), how one meeting moves through the tiers, and how it is kept safe.
-import { meta, architecture, tiers, stages, features, services, flow, nfrs, choices, screenById } from '../data.mjs';
+import { meta, architecture, tiers, phases, features, services, flow, nfrs, choices, screenById } from '../data.mjs';
 import { docPage, icon, featChip, say, HP } from '../lib.mjs';
 import { srdSection } from './srd.mjs';
 
@@ -51,7 +51,7 @@ export default function () {
       </ul>
     </section>`;
   const link = label => `<div class="tier-link"><i></i><span>${label}</span><i></i></div>`;
-  const first = features.filter(f => f.stage === 1);
+  const first = features.filter(f => f.phase === 1);
 
   const body = `<div class="wrap">
 <header class="page-head">
@@ -78,7 +78,7 @@ export default function () {
     ${link(architecture.links[1])}
     ${tierBox(tiers[2])}
   </div>
-  <p class="d-note">This is the complete product. Stage 1, the ${stages[0].label.toLowerCase()}, builds the parts for ${first.length} of the ${features.length} features. The <a href="srd.html#stages">SRD, section ${srdSection('stages')}</a>, shows what is delivered when.</p>
+  <p class="d-note">This is the complete product. Phase 1, the ${phases[0].label.toLowerCase()}, builds the parts for ${first.length} of the ${features.length} features. The <a href="srd.html#phases">SRD, section ${srdSection('phases')}</a>, shows what is delivered when.</p>
 </section>
 
 <section class="wrap d-sec" id="why">

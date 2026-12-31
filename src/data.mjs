@@ -4,7 +4,7 @@
 //
 // Two words to keep apart:
 //   tier  = a part of the system in the 3-Tier Architecture (presentation, application, data)
-//   stage = when something is delivered (stage 1 is the internal pilot)
+//   phase = when something is delivered (phase 1 is the internal pilot)
 
 export const meta = {
   product: 'MeetIntelli AI',
@@ -14,10 +14,11 @@ export const meta = {
   authorRole: 'Senior Software Engineer',
   version: '1.0',
   status: 'Draft for management review',
-  date: '30 December 2026',
+  date: '31 December 2026',
   pitchRef: 'MeetIntelli AI pitch, 23/12/2026',
   srdPdf: 'docs/MeetIntelli-AI-SRD.pdf',
   deckPdf: 'docs/MeetIntelli-AI-presentation.pdf',
+  site: 'https://abdoon-elx.github.io/meet-intelli-ai-srd-demo/',   // the public demo; links in the slides PDF lead there
   promise: 'MeetIntelli AI turns every client call and team meeting into a short, tracked list of what was agreed, what changed and who does what next.',
   promise2: 'Clients confirm it in one click, commitments are tracked until done, and the team can ask the AI during or after a meeting.',
 };
@@ -32,9 +33,9 @@ export const problems = [
   { id: 'P6', head: 'Recaps take time', text: 'Writing recaps, minutes and follow-ups after every meeting takes a lot of time.', feats: ['F-03', 'F-04', 'F-05'], fix: 'The AI writes the draft. A person only approves it.' },
 ];
 
-// ---------------------------------------------------------------- Delivery stages
+// ---------------------------------------------------------------- Delivery phases
 // They follow Steps 1, 2 and 3 of the pitch. The dates and the pilot gate come from the pitch too.
-export const stages = [
+export const phases = [
   {
     n: 1, name: 'Capture and confirm', label: 'Internal pilot',
     goal: 'Every pilot meeting ends with a short record that the client has confirmed.',
@@ -48,33 +49,33 @@ export const stages = [
   {
     n: 3, name: 'Grow and protect', label: 'After launch',
     goal: 'Proposals go out faster, and every client approval has proof behind it.',
-    when: 'After launch. The date is set at the Stage 2 review.',
+    when: 'After launch. The date is set at the Phase 2 review.',
   },
 ];
 export const pilotGate = {
-  title: 'Gate to pass before Stage 2',
+  title: 'Gate to pass before Phase 2',
   items: [
     'About 90% of pilot meetings are captured',
     'About 80% of AI notes are kept as written',
     'About 60% of clients confirm within 3 days',
     'About 70% of pilot users keep using it',
-    'At least 1 request outside the contract becomes a paid quote (spotted from the notes; automatic alerts arrive in Stage\u00a02)',
+    'At least 1 request outside the contract becomes a paid quote (spotted from the notes; automatic alerts arrive in Phase\u00a02)',
   ],
 };
 
 // The decisions management makes along the way (presentation).
 export const milestones = [
-  { when: 'Now', short: 'Approval', what: 'Approve building Stage 1 and running the internal pilot.' },
+  { when: 'Now', short: 'Approval', what: 'Approve building Phase 1 and running the internal pilot.' },
   { when: '1 February 2027', short: 'Pilot starts', what: '' },
-  { when: '15 February 2027', short: 'Go or no-go', what: 'Go or no-go for Stage 2.' },
+  { when: '15 February 2027', short: 'Go or no-go', what: 'Go or no-go for Phase 2.' },
   { when: 'Around 1 August 2027', short: 'Ready to sell', what: 'Approve the commercial launch.' },
-  { when: 'After launch', short: 'Stage 3', what: 'Set the date for Stage 3.' },
+  { when: 'After launch', short: 'Phase 3', what: 'Set the date for Phase 3.' },
 ];
 
 // ---------------------------------------------------------------- Features (numbered in the order of the brief)
 export const features = [
   {
-    id: 'F-01', name: 'AI meeting transcription', stage: 1, screen: 'meeting-transcript',
+    id: 'F-01', name: 'AI meeting transcription', phase: 1, screen: 'meeting-transcript',
     short: 'Turns the meeting conversation into a written transcript.',
     reqs: [
       'The system records the meeting, with consent, and produces a written transcript.',
@@ -83,7 +84,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-02', name: 'Multilingual transcription', stage: 1, screen: 'meeting-transcript',
+    id: 'F-02', name: 'Multilingual transcription', phase: 1, screen: 'meeting-transcript',
     short: 'Understands Bengali, English and mixed-language speech.',
     reqs: [
       'The system transcribes Bengali, English and mixed Bengali and English in the same meeting.',
@@ -92,7 +93,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-03', name: 'AI meeting summary', stage: 1, screen: 'meeting-summary',
+    id: 'F-03', name: 'AI meeting summary', phase: 1, screen: 'meeting-summary',
     short: 'A short summary of the whole meeting with the key discussion points.',
     reqs: [
       'After each meeting the system writes a short summary with the key points.',
@@ -101,7 +102,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-04', name: 'Decision extraction', stage: 1, screen: 'decisions',
+    id: 'F-04', name: 'Decision extraction', phase: 1, screen: 'decisions',
     short: 'Finds the important decisions made in a meeting and lists them.',
     reqs: [
       'The system lists the decisions made in the meeting, such as a technology choice, a scope change or a design approval.',
@@ -118,7 +119,7 @@ export const features = [
     },
   },
   {
-    id: 'F-05', name: 'Action item extraction', stage: 1, screen: 'action-items',
+    id: 'F-05', name: 'Action item extraction', phase: 1, screen: 'action-items',
     short: 'Finds the tasks and commitments people agreed to in a meeting.',
     reqs: [
       'The system lists each task with its assignee, deadline, source and status.',
@@ -130,7 +131,7 @@ export const features = [
       title: 'Example from the brief',
       rows: [
         ['Task', 'Implement Design Generation Engine into CRO dashboard.'],
-        ['Assignee', 'Abdoon Nur'],
+        ['Assignee', 'Ryan Blake'],
         ['Deadline', 'Next Thursday'],
         ['Source', 'Meeting transcript'],
         ['Status', 'Pending PM approval'],
@@ -138,7 +139,7 @@ export const features = [
     },
   },
   {
-    id: 'F-06', name: 'Decision-to-task automation', stage: 2, screen: 'create-tickets',
+    id: 'F-06', name: 'Decision-to-task automation', phase: 2, screen: 'create-tickets',
     short: 'Creates tickets from final decisions in the CRO Dashboard, Trello, Jira or another project tool.',
     reqs: [
       'From an approved decision or action item, the system creates a ticket in the project’s connected tool.',
@@ -148,7 +149,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-07', name: 'Project-based organization', stage: 1, screen: 'project-overview',
+    id: 'F-07', name: 'Project-based organization', phase: 1, screen: 'project-overview',
     short: 'Keeps meetings, decisions and related information together by project.',
     reqs: [
       'Every meeting belongs to a project, taken from the calendar invite or chosen by the organizer.',
@@ -157,7 +158,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-08', name: 'Live in-meeting AI query', stage: 2, screen: 'live-meeting',
+    id: 'F-08', name: 'Live in-meeting AI query', phase: 2, screen: 'live-meeting',
     short: 'Ask the AI about context you do not know, or any general question, while the meeting is running.',
     reqs: [
       'During a meeting a user can ask the AI a question and gets the answer privately.',
@@ -166,7 +167,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-09', name: 'Client decision confirmation', stage: 1, screen: 'client-email',
+    id: 'F-09', name: 'Client decision confirmation', phase: 1, screen: 'client-email',
     short: 'Clients confirm decisions with one click from an email, without logging in.',
     reqs: [
       'After the project manager approves, the system emails the client the list of decisions.',
@@ -176,7 +177,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-10', name: 'Contract scope detection', stage: 2, screen: 'scope-alert',
+    id: 'F-10', name: 'Contract scope detection', phase: 2, screen: 'scope-alert',
     short: 'Compares new client requests with the contract and alerts the PM or developer in the meeting.',
     reqs: [
       'The project manager uploads the contract, and the system reads its scope items.',
@@ -186,7 +187,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-11', name: 'Decision version comparison', stage: 2, screen: 'decision-changes',
+    id: 'F-11', name: 'Decision version comparison', phase: 2, screen: 'decision-changes',
     short: 'Compares previous and current decisions to show what changed in the requirements.',
     reqs: [
       'When a new decision replaces or contradicts an earlier one, the system links them as versions.',
@@ -195,7 +196,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-12', name: 'AI meeting chatbot', stage: 2, screen: 'ask-ai',
+    id: 'F-12', name: 'AI meeting chatbot', phase: 2, screen: 'ask-ai',
     short: 'Ask about past meetings and decisions and get an answer with its transcript reference.',
     reqs: [
       'Users ask questions in plain language about past meetings and decisions.',
@@ -206,13 +207,13 @@ export const features = [
     example: {
       title: 'Example from the brief',
       rows: [
-        ['User asks', '“What did Tom decide about the new CRO dashboard in our last meeting?”'],
-        ['Chatbot answers', '“In the December 17 meeting, Tom approved the new Client Slide Deck design. The team agreed to proceed with implementation. [Meeting transcript reference: 00:18:35]”'],
+        ['User asks', '“What did Paul decide about the new CRO dashboard in our last meeting?”'],
+        ['Chatbot answers', '“In the December 17 meeting, Paul approved the new Client Slide Deck design. The team agreed to proceed with implementation. [Meeting transcript reference: 00:18:35]”'],
       ],
     },
   },
   {
-    id: 'F-13', name: 'Proposal from a discovery call', stage: 3, screen: 'proposal-draft',
+    id: 'F-13', name: 'Proposal from a discovery call', phase: 3, screen: 'proposal-draft',
     short: 'After a sales call, the AI drafts the scope, hours and price from our rates and past projects.',
     reqs: [
       'After a discovery call the system drafts a proposal with scope, hours and price.',
@@ -221,7 +222,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-14', name: 'New-work opportunities', stage: 2, screen: 'opportunities',
+    id: 'F-14', name: 'New-work opportunities', phase: 2, screen: 'opportunities',
     short: 'When a client only mentions a need, such as “we are thinking about a loyalty app”, the account director is told.',
     reqs: [
       'The system notices when a client mentions a possible future need.',
@@ -230,7 +231,7 @@ export const features = [
     ],
   },
   {
-    id: 'F-15', name: 'Evidence-backed client approval', stage: 3, screen: 'decision-detail',
+    id: 'F-15', name: 'Evidence-backed client approval', phase: 3, screen: 'decision-detail',
     short: 'Keeps the meeting statements, transcript references and audio with each client-approved decision.',
     reqs: [
       'Each client-approved decision keeps its evidence: statement, transcript reference and audio clip.',
@@ -351,14 +352,14 @@ export const services = [
 ];
 // Technology choices that are still open. Kept vendor-neutral on purpose.
 export const choices = [
-  ['Speech-to-text service', 'A service that handles Bengali, English and both mixed in one sentence.', 'Chosen by an accuracy test on our own recordings, before Stage 1 is built.'],
+  ['Speech-to-text service', 'A service that handles Bengali, English and both mixed in one sentence.', 'Chosen by an accuracy test on our own recordings, before Phase 1 is built.'],
   ['AI language model', 'A large language model used through an API, for example Claude, under no-training terms.', 'Chosen with the same test recordings, on quality and cost.'],
-  ['AI notetaker', 'A meeting bot that joins Google Meet, Zoom and Microsoft Teams calls.', 'Build it, or use a licensed service. Decided before Stage 1 is built.'],
+  ['AI notetaker', 'A meeting bot that joins Google Meet, Zoom and Microsoft Teams calls.', 'Build it, or use a licensed service. Decided before Phase 1 is built.'],
   ['Hosting and storage', 'A managed database and encrypted file storage.', 'The hosting region needs a decision from management and a check against client contracts.'],
 ];
 
 // The slides of the presentation, in order. Other pages link to a slide by its name through slideNo().
-export const deckOrder = ['title', 'market', 'traction', 'gap', 'need', 'buyers', 'offer', 'savings', 'earn', 'payback', 'risks', 'decision', 'sources'];
+export const deckOrder = ['title', 'market', 'traction', 'rivals', 'gap', 'need', 'buyers', 'offer', 'scope', 'pricing', 'firstten', 'savings', 'earn', 'payback', 'risks', 'decision', 'sources'];
 export const slideNo = id => {
   const i = deckOrder.indexOf(id);
   if (i < 0) throw new Error(`Unknown slide ${id}`);
@@ -388,7 +389,8 @@ export const outOfScope = [
   'Languages other than Bengali and English.',
   'Sending anything to a client without a person approving it first.',
   'Replacing the project tools. Tickets stay in the CRO Dashboard, Trello or Jira.',
-  'Invoicing and time tracking.',
+  'Invoicing and time tracking for client projects.',
+  'Accounts and billing for outside customers. They come with Phase 2, before we sell.',
 ];
 export const glossary = [
   ['Decision', 'Something the meeting agreed on, such as a technology choice, a scope change or a design approval.'],
@@ -398,7 +400,7 @@ export const glossary = [
   ['Evidence pack', 'The statement, the transcript reference, the audio clip and the confirmation record of one decision.'],
   ['Scope alert', 'A warning that a client request is not covered by the contract.'],
   ['Opportunity', 'Possible new work that a client mentioned without asking for it.'],
-  ['Stage', 'One of the three delivery stages of the product. Stage 1 is the internal pilot.'],
+  ['Phase', 'One of the three delivery phases of the product. Phase 1 is the internal pilot.'],
   ['3-Tier Architecture', 'A system built in three separate tiers: what people see, what the system does, and what is kept.'],
 ];
 
@@ -416,7 +418,7 @@ export const groups = [
   { id: 'admin', name: 'Alerts and setup' },
 ];
 
-const S = (id, title, group, stage, feats, purpose, notes, next = []) => ({ id, title, group, stage, feats, purpose, notes, next });
+const S = (id, title, group, phase, feats, purpose, notes, next = []) => ({ id, title, group, phase, feats, purpose, notes, next });
 
 export const screens = [
   S('sign-in', 'Sign in', 'start', 1, [],

@@ -1,7 +1,7 @@
 /* MeetIntelli AI presentation: the charts and calculators of the business slides.
    One file, used twice. The build (src/pages/presentation.mjs) runs it to draw every chart into the page,
    so the slides and the PDF are complete without JavaScript. In the browser it adds the details on hover,
-   the sliders and the switches, and redraws the three profit charts when a number changes.
+   the sliders and the switches, and redraws the charts that depend on a number when it changes.
    No library. Colours and sizes of the marks are in deck.css. */
 (function (root) {
   'use strict';
@@ -21,6 +21,8 @@
     return s + '$' + Math.round(a);
   }
   function bn(v) { return '$' + v.toFixed(1) + ' bn'; }
+  /** A list price: $14 or $39.75. */
+  function price(v) { return '$' + (v % 1 ? v.toFixed(2) : v); }
   var FORMAT = { bn: bn, usdk: usdK, usd: function (v) { return usd(v, 1); }, plain: function (v) { return group(v); } };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function r1(n) { return Math.round(n * 10) / 10; }
@@ -68,6 +70,14 @@
       }
       return { name: M.rampNames[k], ramp: ramp, pts: pts, back: back };
     });
+  }
+  /** What one person costs a month: the work done by hand, and our own plans when they are full.
+      `fits` is how many people cause the hours a plan includes. */
+  function perPerson(M) {
+    var each = M.meetings * 52 / 12 * M.meetLen / M.perMeeting;   // hours recorded because of one person
+    var hours = M.meetings * 52 / 12 * M.minutes / 60;            // hours of note work one person does by hand
+    var fits = M.plans.map(function (p) { return p.hours / each; });
+    return { hours: hours, hand: hours * M.hour, fits: fits, seats: M.plans.map(function (p, i) { return p.price / fits[i]; }) };
   }
   function monthName(M, t) { return MONTH[t % 12] + ' ' + (M.startYear + Math.floor(t / 12)); }
 
@@ -187,6 +197,39 @@
     return o.join('');
   }
 
+  /** Prices from the cheapest to the most expensive plan, one name per row. The solid bar ends at the cheapest plan, the light bar at the
+      most expensive one. A dashed bar is our own estimate. A row without `to` shows only its text.
+      c: { w, rowH, nameW, valueW, ticks, fmt, rows:[{name, sub, from, to, text, cls, est, tip, note}], label } */
+  function rangeChart(c) {
+    var rowH = c.rowH || 44, barH = 20, top = 2, base = top + c.rows.length * rowH, h = base + 24, pw = c.w - c.nameW - c.valueW, o = [];
+    var X = function (v) { return r1(c.nameW + v / c.ticks[c.ticks.length - 1] * pw); };
+    o.push(svgOpen('viz-range', c.w, h, c.label));
+    o.push('<g class="viz-grid">');
+    c.ticks.forEach(function (v) {
+      if (v) o.push('<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + top + '" y2="' + base + '"/>');
+      o.push('<text x="' + X(v) + '" y="' + (base + 19) + '" text-anchor="middle">' + esc(c.fmt(v)) + '</text>');
+    });
+    o.push('</g>');
+    c.rows.forEach(function (b, i) {
+      var y = top + i * rowH, mid = y + rowH / 2, by = mid - barH / 2, cls = ' viz-' + (b.cls || 'mute') + '" style="--i:' + i + '" d="';
+      o.push('<g class="viz-row"' + tipAttrs(b.tip || b.text, b.name, b.note) + '>');
+      o.push('<rect class="viz-hover" x="0" y="' + y + '" width="' + c.w + '" height="' + rowH + '"/>');
+      o.push('<text class="viz-name" x="0" y="' + (b.sub ? mid - 8 : mid) + '" dy=".34em">' + esc(b.name) + '</text>');
+      if (b.sub) o.push('<text class="viz-sub" x="0" y="' + (mid + 10) + '" dy=".34em">' + esc(b.sub) + '</text>');
+      if (b.est) o.push('<path class="viz-est viz-grow-x' + cls + barPath(c.nameW, by, X(b.to) - c.nameW, barH, 'right') + '"/>');
+      else if (b.to != null) {
+        // Two pixels of paper keep the solid and the light part apart.
+        o.push('<path class="viz-bar viz-grow-x' + cls + 'M' + c.nameW + ',' + by + 'H' + X(b.from) + 'V' + (by + barH) + 'H' + c.nameW + 'Z"/>');
+        o.push('<path class="viz-upto viz-grow-x' + cls + barPath(X(b.from) + 2, by, X(b.to) - X(b.from) - 2, barH, 'right') + '"/>');
+      }
+      o.push('<text class="viz-value' + (b.to == null ? ' viz-none' : '') + '" x="' + r1((b.to == null ? c.nameW : X(b.to)) + 10) + '" y="' + mid + '" dy=".34em">' + esc(b.text) + '</text>');
+      o.push('</g>');
+    });
+    o.push('<line class="viz-base" x1="' + c.nameW + '" x2="' + c.nameW + '" y1="' + top + '" y2="' + base + '"/>');
+    o.push('</svg>');
+    return o.join('');
+  }
+
   /** What is added and taken away, ending in the result. c: { w, rowH, nameW, valueW, items:[{name, value, kind, note}], label }
       kind: 'add', 'take' (value is positive, drawn backwards) or 'sum'. */
   function waterfall(c) {
@@ -262,10 +305,32 @@
     return out;
   }
 
-  // ------------------------------------------------------------ The three profit slides, for one set of numbers
-  /** Everything those slides show: the texts (out), the charts and the table. Used by the build and in the browser. */
+  // ------------------------------------------------------------ The slides with sliders, for one set of numbers
+  /** Everything those slides show: the texts (out), the charts and the table. Used by the build and in the browser.
+      M is the model, plus `rivals` (their names and list prices) for the price chart. */
   function view(M) {
     var s = savings(M), out = {}, charts = {}, tables = {};
+
+    // --- what each way of doing it costs per person
+    var one = perPerson(M), R = M.rivals, us = one.seats.slice().sort(function (a, b) { return a - b; });
+    var hand = usd(one.hand, 1), ours = usd(us[0], 1) + ' to ' + usd(us[us.length - 1], 1);
+    out['r.hand'] = hand;
+    out['r.hours'] = one.hours.toFixed(1);
+    M.plans.forEach(function (p, i) { out['fit.' + p.id] = group(Math.floor(one.fits[i])); });
+    var priced = R.priced.map(function (r) { return { name: r.name, from: r.low, to: r.high, text: price(r.low) + ' to ' + price(r.high), note: r.note }; });
+    charts.rivals = rangeChart({ w: 800, rowH: 43, nameW: 196, valueW: 168, fmt: function (v) { return '$' + v; },
+      ticks: ticks(0, Math.max(one.hand, us[us.length - 1], Math.max.apply(null, R.priced.map(function (r) { return r.high; }))), 4),
+      label: 'What each way of keeping meeting notes costs per person each month, in US dollars.',
+      rows: [{ name: R.hand.name, sub: R.hand.sub, to: one.hand, est: true, cls: 'ink', text: 'about ' + hand + ' of working time', tip: 'About ' + hand,
+        note: M.meetings + (M.meetings === 1 ? ' meeting' : ' meetings') + ' a week, ' + M.minutes + ' minutes of notes and follow-up each, at $' + M.hour + ' an hour. Our estimate.' }]
+        .concat(priced, R.unpriced, [{ name: R.us.name, sub: R.us.sub, to: us[us.length - 1], est: true, cls: 'main', text: 'about ' + ours + ', when a plan is full', tip: 'About ' + ours,
+          note: 'A plan that is only half full costs twice as much per person. Our estimate.' }]) });
+
+    // --- the first ten customers: free audits needed for five of them
+    var audits = Math.ceil(M.auditGoal * 100 / M.win - 1e-9), calls = audits * M.auditCalls;
+    out['a.audits'] = group(audits);
+    out['a.calls'] = group(calls);
+    out['a.cost'] = usd(calls * M.meetLen * M.runHour, 10);
 
     // --- our own use
     out['m.hour'] = '$' + M.hour;
@@ -326,8 +391,8 @@
     return { out: out, charts: charts, tables: tables };
   }
 
-  var api = { usd: usd, usdK: usdK, bn: bn, group: group, avgPrice: avgPrice, savings: savings, earn: earn, evenAt: evenAt, payback: payback, monthName: monthName,
-    lineChart: lineChart, barChart: barChart, waterfall: waterfall, columnChart: columnChart, table: table, ticks: ticks, view: view };
+  var api = { usd: usd, usdK: usdK, bn: bn, price: price, group: group, avgPrice: avgPrice, savings: savings, earn: earn, evenAt: evenAt, payback: payback, perPerson: perPerson, monthName: monthName,
+    lineChart: lineChart, barChart: barChart, rangeChart: rangeChart, waterfall: waterfall, columnChart: columnChart, table: table, ticks: ticks, view: view };
   root.MIDeck = api;
   if (typeof module === 'object' && module && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
@@ -422,11 +487,11 @@
     hideTip();
   });
 
-  // ------------------------------------------------------------ Sliders and switches of the profit slides
+  // ------------------------------------------------------------ Sliders and switches
   var modelEl = d.getElementById('deck-model');
   if (!modelEl) return;
   var M = JSON.parse(modelEl.textContent);
-  var SHOW = { hour: function (v) { return '$' + v; }, extra: function (v) { return usd(v, 1); } };
+  var SHOW = { hour: function (v) { return '$' + v; }, extra: function (v) { return usd(v, 1); }, win: function (v) { return v + '%'; } };
   function all(sel, fn) { [].forEach.call(d.querySelectorAll(sel), fn); }
   function render(first) {
     var v = view(M);
