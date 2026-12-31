@@ -358,7 +358,7 @@ export const choices = [
 ];
 
 // The slides of the presentation, in order. Other pages link to a slide by its name through slideNo().
-export const deckOrder = ['title', 'problem', 'idea', 'live', 'review', 'confirm', 'evidence', 'changes', 'actions', 'ask', 'architecture', 'flow', 'features', 'stages', 'decision'];
+export const deckOrder = ['title', 'market', 'traction', 'gap', 'need', 'buyers', 'offer', 'savings', 'earn', 'payback', 'risks', 'decision', 'sources'];
 export const slideNo = id => {
   const i = deckOrder.indexOf(id);
   if (i < 0) throw new Error(`Unknown slide ${id}`);

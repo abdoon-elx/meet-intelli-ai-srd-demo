@@ -66,10 +66,10 @@ table{border-collapse:collapse}
 /* Prototype */
 .notes h2,.side-logo,.title,.sec-title,.fig-value,.live-title,.signin-lines,.mail-subject,.brandline,.quote-sum,
 /* Document pages */
-.brand,.d-title,.d-h2,.d-h3,.arch-later,.s-later,.hero-lines,.node b,.feat-name,.tier-head h2,.arch-out header b,.why b,.astep-head h3,.wf-group-head,
+.brand,.d-title,.d-h2,.d-h3,.arch-later,.hero-lines,.node b,.feat-name,.tier-head h2,.arch-out header b,.why b,.astep-head h3,.wf-group-head,
 .cover-title,.cover-lines,
 /* Slides */
-.slide-brand,.s-title,.t-product,.t-lines,.probs b,.sidebox h3,.dtier header b,.fcols header b,.stair b,.dstep b,.safe b,.ask-title{font-family:var(--display);font-weight:400;word-spacing:.06em}
+.slide-brand,.b-title,.t-product,.t-lines,.firsts h3,.back h3,.sidebox h3,.ask-title{font-family:var(--display);font-weight:400;word-spacing:.06em}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border:1px solid var(--line);

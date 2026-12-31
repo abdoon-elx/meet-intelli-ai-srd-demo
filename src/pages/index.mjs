@@ -6,8 +6,8 @@ const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
 export default function () {
   const docs = [
-    { href: 'presentation.html', ico: 'screen', name: 'Presentation', sub: 'Slides for top management. Start here.',
-      links: [[`presentation.html#${slideNo('problem')}`, 'The problem'], [`presentation.html#${slideNo('live')}`, 'Product walkthrough'], [`presentation.html#${slideNo('architecture')}`, architecture.name], [`presentation.html#${slideNo('stages')}`, 'Delivery stages'], [`presentation.html#${slideNo('decision')}`, 'Decision needed'], [meta.deckPdf, 'Slides as PDF']] },
+    { href: 'presentation.html', ico: 'screen', name: 'Presentation', sub: 'The business case for top management. Start here.',
+      links: [[`presentation.html#${slideNo('market')}`, 'The market'], [`presentation.html#${slideNo('gap')}`, 'What the others leave out'], [`presentation.html#${slideNo('need')}`, 'The demand'], [`presentation.html#${slideNo('savings')}`, 'The possible profit'], [`presentation.html#${slideNo('decision')}`, 'Decision needed'], [meta.deckPdf, 'Slides as PDF']] },
     { href: 'srd.html', ico: 'doc', name: 'SRD', sub: 'Software requirements document, kept simple.',
       links: [['srd.html#problems', 'Problems we solve'], ['srd.html#features', `${features.length} features and requirements`], ['srd.html#quality', 'Quality and safety'], ['srd.html#architecture', 'System architecture'], ['srd.html#screens', 'Features and screens'], ['srd.html#stages', 'Delivery in three stages'], [meta.srdPdf, 'Download the PDF']] },
     { href: 'architecture.html', ico: 'layers', name: 'Architecture', sub: `Initial decision: <span class="nb">${architecture.name}</span>.`,
@@ -100,7 +100,7 @@ export default function () {
 <section class="wrap d-sec" id="present">
   <h2 class="d-h2">How to present this package</h2>
   <ol class="steps">
-    <li><div><b>Open the presentation</b><span>The problem, the product, the architecture, the delivery stages and the decision we need, in about ten minutes.</span></div><a class="btn" href="presentation.html">Presentation</a></li>
+    <li><div><b>Open the presentation</b><span>The market, the demand, the possible profit and the decision we need, in about ten minutes. Point at a chart to read it, and move the sliders on the profit slides.</span></div><a class="btn" href="presentation.html">Presentation</a></li>
     <li><div><b>Walk through the prototype</b><span>Follow one client call from the live meeting to the confirmed record. Use the arrow keys to move between screens, or follow the <a href="wireframes.html#path">suggested demo path</a>.</span></div><a class="btn" href="prototype/home.html">Prototype</a></li>
     <li><div><b>Leave the SRD behind</b><span>The requirements, the architecture, the delivery stages and the open questions in one short document.</span></div><a class="btn" href="${meta.srdPdf}">SRD (PDF)</a></li>
   </ol>

@@ -229,7 +229,7 @@ ${open('stages')}
   <ul class="d-list keep">
     ${pilotGate.items.map(g => `<li>${g}</li>`).join('\n    ')}
   </ul>
-  <p class="d-note">Dates and gates come from the ${meta.pitchRef}, and the stages follow its Steps 1, 2 and 3. Costs and hours are only in the pitch.</p>
+  <p class="d-note">Dates and gates come from the ${meta.pitchRef}, and the stages follow its Steps 1, 2 and 3. Costs, hours and the possible profit are in the presentation and in the pitch.</p>
 </section>
 
 ${open('assumptions')}

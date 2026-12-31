@@ -51,6 +51,8 @@
 
   d.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    // A slider or a chart that has the focus uses the arrow keys itself.
+    if (e.target && e.target.closest && e.target.closest('input,select,textarea,[data-keys]')) return;
     var k = e.key;
     if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') {
       // Space and Enter keep their normal job on a focused link or button.
@@ -65,7 +67,7 @@
 
   // Swipe left or right on a touch screen.
   var x0 = null;
-  stage.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchstart', function (e) { x0 = e.target.closest && e.target.closest('input,[data-keys]') ? null : e.changedTouches[0].clientX; }, { passive: true });
   stage.addEventListener('touchend', function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;

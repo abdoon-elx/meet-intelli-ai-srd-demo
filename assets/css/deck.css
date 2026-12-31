@@ -1,13 +1,22 @@
-/* MeetIntelli AI: presentation.
+/* MeetIntelli AI: presentation (the business case).
    Every slide is drawn at 1280 x 720 and scaled to the window by deck.js (--s).
-   Without JavaScript the slides stack as a scrolling page. Printing gives one slide per page. */
+   Without JavaScript the slides stack as a scrolling page. Printing gives one slide per page.
+   The charts are drawn by deck-viz.js. Their colours, sizes and movement are set here. */
 
 html,body{height:100%}
-body.deck{background:#0C152B;color:var(--ink);overflow:hidden;font-size:16px}
+body.deck{background:#0C152B;color:var(--ink);overflow:hidden;font-size:16px;
+  /* Chart colours, by the job they do. Checked for contrast and for colour-blind readers. */
+  --viz-main:var(--pen);   /* the point of the chart */
+  --viz-ink:var(--ink);    /* a total, or the strongest of three */
+  --viz-low:#8FA5EE;       /* the lightest of three */
+  --viz-mute:#8791A8;      /* context: costs, losses, what is decided later */
+  --viz-bad:var(--bad)}    /* a total below zero */
+.viz-main{--c:var(--viz-main)} .viz-ink{--c:var(--viz-ink)} .viz-low{--c:var(--viz-low)} .viz-mute{--c:var(--viz-mute)} .viz-bad{--c:var(--viz-bad)}
+
 .stage{position:fixed;inset:0 0 46px 0;overflow:hidden}
 .slide{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--paper);overflow:hidden;display:none}
 .slide.is-current{display:block}
-.slide-in{position:absolute;inset:0 0 44px 0;padding:50px 64px 0}
+.slide-in{position:absolute;inset:0 0 44px 0;padding:54px 64px 0}
 .slide-foot{position:absolute;left:64px;right:64px;bottom:0;height:44px;display:flex;align-items:center;gap:22px;font-size:13px;color:var(--ink-3)}
 .slide-brand{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
 .slide-brand .logo-mark{width:20px;height:20px;border-radius:6px}
@@ -15,171 +24,319 @@ body.deck{background:#0C152B;color:var(--ink);overflow:hidden;font-size:16px}
 .slide-no{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
 .slide-notes{display:none}
 
+/* ---------- The four parts of the story, at the top of every slide ---------- */
+.parts{position:absolute;left:64px;top:20px;display:flex;font-size:13px;font-weight:650;line-height:1}
+.parts li{display:flex;align-items:center}
+.parts li + li::before{content:"";width:20px;height:1px;margin:0 8px;background:var(--ink-4)}
+.parts a{padding:3px 0 4px;border-bottom:3px solid transparent;color:var(--ink-3)}
+.parts a:hover{color:var(--ink);text-decoration:none}
+.parts .is-on a{color:var(--ink);border-bottom-color:var(--mark)}
+
 /* ---------- Type ---------- */
-.s-title{font-size:52px;line-height:1.08;letter-spacing:-.024em;max-width:1040px;text-wrap:balance}
-.s-title-m{font-size:40px;line-height:1.1;letter-spacing:-.02em}
-.s-lead{font-size:22px;line-height:1.45;color:var(--ink-2);max-width:960px;margin-top:14px}
-.s-points{margin-top:22px}
-.s-points li{position:relative;padding-left:22px;font-size:19px;line-height:1.42}
-.s-points li + li{margin-top:12px}
-.s-points li::before{content:"";position:absolute;left:2px;top:.56em;width:8px;height:8px;border-radius:2px;background:var(--ink)}
-.s-more{display:flex;gap:28px;margin-top:26px;font-size:15.5px;font-weight:600}
-.s-more a{display:inline-flex;align-items:center;gap:7px}
-.s-more .ico{width:16px;height:16px}
-/* Slide 11: the closing line under the diagram, the link under the box beside it */
-.s-more-later{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:36px;align-items:baseline;margin-top:22px}
-.s-later{font-size:22px;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
-.split{display:grid;align-items:center;height:100%;padding-bottom:10px}
-.push{margin-left:auto}
+.b-title{font-size:38px;line-height:1.12;letter-spacing:-.02em;max-width:1100px;text-wrap:balance}
+.b-lead{font-size:19px;line-height:1.42;color:var(--ink-2);max-width:1080px;margin-top:9px}
+.cols{display:grid;align-items:start;margin-top:22px}
+.cols > *{min-width:0}
+/* Words for the live page only, and words for the PDF and the page without JavaScript */
+.only-still{display:none}
+
+/* A small number that leads to the source. The list is on the last slide. */
+.cite{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;margin-left:5px;border-radius:4px;background:var(--desk);color:var(--ink-2);
+  font-family:var(--font);font-size:10.5px;font-weight:750;line-height:1;letter-spacing:0;word-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:.2em}
+a.cite:hover{background:var(--pen-tint);color:var(--pen-dark);text-decoration:none}
+.s-src{position:absolute;left:64px;right:64px;bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 16px;font-size:12.5px;line-height:1.35;color:var(--ink-3)}
+.s-src b{font-weight:700;color:var(--ink-2)}
+.s-src span{display:inline-flex;align-items:center}
+.s-src .cite{margin:0 5px 0 0}
+/* A number that is our own assumption */
+.tag-est{height:24px;border:1.5px dashed var(--ink-4);background:transparent;color:var(--ink-2)}
 
 /* ---------- 1. Title ---------- */
 .t-top img{height:16px;width:auto}
-.t-product{display:flex;align-items:center;gap:12px;margin-top:70px;font-size:29px;line-height:1.3;letter-spacing:-.015em}
+.t-product{display:flex;align-items:center;gap:12px;margin-top:66px;font-size:29px;line-height:1.3;letter-spacing:-.015em}
 .t-product .logo-mark{width:32px;height:32px;border-radius:9px}
 .t-product .logo-mark .ico{width:21px;height:21px}
+.t-product span:last-child{margin-left:6px;padding-left:18px;border-left:1.5px solid var(--ink-4);font-family:var(--font);font-size:19px;font-weight:600;letter-spacing:0;word-spacing:0;color:var(--ink-3)}
 .t-lines{margin-top:22px;padding-left:28px;border-left:10px solid var(--mark);font-size:91px;line-height:1.03;letter-spacing:-.03em}
-.t-lines span{display:block;white-space:nowrap}
-.t-promise{margin-top:28px;font-size:22px;line-height:1.45;color:var(--ink-2);max-width:880px}
+.t-lines a{display:block;width:fit-content;white-space:nowrap;color:inherit}
+.t-lines a:hover{text-decoration:none;background:linear-gradient(to bottom,transparent 60%,var(--mark) 60%,var(--mark) 90%,transparent 90%)}
+.t-promise{margin-top:28px;font-size:22px;line-height:1.45;color:var(--ink-2);max-width:900px}
 .t-meta{position:absolute;left:64px;right:64px;bottom:12px;display:flex;gap:64px;padding-top:13px;border-top:1.5px solid var(--ink)}
 .t-meta dt{font-size:13px;color:var(--ink-3);font-weight:600}
 .t-meta dd{font-size:16.5px;font-weight:650;margin-top:1px}
 .slide-title .slide-foot .slide-brand{display:none}
 
-/* ---------- 2. Problem ---------- */
-.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 44px;margin-top:40px}
-.probs li{border-top:1.5px solid var(--ink);padding-top:14px}
-.prob-id{display:block;font-size:14.5px;font-weight:700;color:var(--ink-3)}
-.probs b{display:block;text-wrap:balance;font-size:30px;line-height:1.16;letter-spacing:-.016em;margin-top:4px}
-.probs p{font-size:20px;line-height:1.45;color:var(--ink-2);margin-top:10px}
-.probs .voice{color:var(--ink);white-space:nowrap}
+/* ---------- Charts ---------- */
+.viz{margin:0;min-width:0}
+.viz-head{display:flex;align-items:center;gap:10px;min-height:30px;margin-bottom:8px}
+.viz-head b{font-size:15px;font-weight:700;line-height:1.3}
+.viz-head > :nth-child(2){margin-left:auto}
+.viz-toggle{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink-2);
+  font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.viz-toggle:hover{border-color:var(--ink-4);color:var(--ink)}
+.viz-toggle[aria-pressed="true"]{background:var(--desk);color:var(--ink)}
+.viz-toggle .ico{width:14px;height:14px}
+.viz-numbers{display:none}
+.viz.is-table .viz-plot{display:none}
+.viz.is-table .viz-numbers{display:block}
+.viz-foot{margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
 
-/* ---------- 3. Idea ---------- */
-.split-idea{grid-template-columns:minmax(0,1fr) 520px;gap:56px}
-.split-idea .s-lead{font-size:20.5px}
-.demo{border:1px solid var(--line);border-radius:16px;background:var(--desk);padding:18px}
-.demo-part{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.demo-label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-3);margin-bottom:8px}
-.demo .say blockquote{font-size:21px;line-height:1.5}
-.demo-arrow{display:flex;align-items:center;gap:10px;margin:8px 0 8px 22px;font-size:13.5px;color:var(--ink-3)}
-.demo-arrow::before{content:"";width:1.5px;height:24px;background:var(--ink-4)}
-.demo-decision{font-weight:650;font-size:18px;line-height:1.4;text-wrap:balance}
-.demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;font-size:14px;color:var(--ink-2)}
-.demo-foot{margin:12px 4px 0;font-size:13.5px;color:var(--ink-3)}
+.viz-svg{display:block;max-width:none;overflow:visible}
+.viz-svg text{font-family:var(--font);font-size:13.5px;fill:var(--ink-2)}
+.viz-grid line{stroke:var(--line);stroke-width:1;shape-rendering:crispEdges}
+.viz-grid line.viz-zero{stroke:var(--ink-2);stroke-width:1.25}
+.viz-grid line.viz-tick{stroke:var(--line-2)}
+.viz-svg .viz-grid text{font-size:13px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.viz-base{stroke:var(--ink-2);stroke-width:1.25;shape-rendering:crispEdges}
+.viz-band{fill:var(--pen);fill-opacity:.07}
+.viz-ref{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:5 4}
+.viz-svg .viz-ref-text{font-size:13px;font-weight:650;fill:var(--ink-2)}
+.viz-l{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.viz-bar{fill:var(--c)}
+.viz-dot,.viz-mark{fill:var(--c);stroke:var(--paper);stroke-width:2}
+.viz-svg .viz-end-v{font-weight:750;fill:var(--ink);font-variant-numeric:tabular-nums}
+.viz-lead,.viz-drop{stroke:var(--ink-4);stroke-width:1}
+.viz-svg .viz-mark-text{font-size:13px;font-weight:750;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.viz-cross{display:none;pointer-events:none}
+.viz-cross.is-on{display:block}
+.viz-cross line{stroke:var(--ink-3);stroke-width:1}
+.viz-hit{fill:transparent;cursor:crosshair}
+.viz-hit:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.viz-row,.viz-col{outline:none}
+.viz-hover{fill:transparent}
+.viz-row:hover .viz-hover,.viz-row:focus-visible .viz-hover,.viz-col:hover .viz-hover,.viz-col:focus-visible .viz-hover,.viz-col.is-on .viz-hover{fill:var(--desk)}
+.viz-svg .viz-name{font-size:15px;font-weight:600;fill:var(--ink)}
+.viz-svg .viz-sub{font-size:12.5px;fill:var(--ink-3)}
+.viz-svg .viz-value{font-size:15px;font-weight:750;fill:var(--ink);font-variant-numeric:tabular-nums}
+.viz-svg .viz-row-sum .viz-name{font-weight:750}
+.viz-link{stroke:var(--ink-4);stroke-width:1}
+.viz-svg .viz-x{font-size:13px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.viz-svg .viz-col.is-on .viz-x{font-weight:750;fill:var(--ink)}
+.viz-svg .viz-x-title{font-size:13px;fill:var(--ink-3)}
 
-/* ---------- 4 to 10. Walkthrough ---------- */
-.slide-walk .slide-in{padding-right:44px}
-.split-walk{grid-template-columns:384px minmax(0,1fr);gap:36px}
-.walk-step{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:650;color:var(--ink-3);margin-bottom:12px}
-.walk-dots{display:inline-flex;gap:4px}
-.walk-dots i{width:16px;height:5px;border-radius:3px;background:var(--line)}
-.walk-dots i.is-on{background:var(--ink)}
-.slide-walk .s-points li{font-size:18.5px}
-.walk-feats{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
-.walk-feats li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink-2);padding:2.5px 0}
-.shot{margin:0}
-.shot > a{display:block;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(20,33,61,.55);background:var(--desk)}
-.shot > a:hover{border-color:var(--pen)}
-.shot img{width:100%;height:auto}
-.shot figcaption{display:flex;align-items:center;gap:16px;margin-top:10px;font-size:13.5px;color:var(--ink-3)}
-.shot figcaption a{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:650}
-.shot figcaption .ico{width:11px;height:11px}
+/* The same numbers as a table */
+.viz-table{width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.viz-table th,.viz-table td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left}
+.viz-table th:first-child{padding-left:0}
+.viz-table .num{text-align:right}
+.viz-table thead th{padding-top:4px;border-bottom:1.5px solid var(--ink);font-size:13px;font-weight:700;color:var(--ink-3)}
+.viz-table tbody th{font-weight:650}
 
-/* ---------- Side box: reasons, gates ---------- */
+/* The marks arrive once, each time a slide opens: bars grow from their baseline, lines are drawn from left to right. */
+@keyframes viz-x{from{transform:scaleX(0)}}
+@keyframes viz-y{from{transform:scaleY(0)}}
+@keyframes viz-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes viz-in{from{opacity:0}}
+.viz-grow-x,.viz-grow-xr,.viz-grow-y,.viz-grow-yd{transform-box:fill-box;animation:viz-x .55s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:calc(var(--i,0) * 60ms + 150ms)}
+.viz-grow-x{transform-origin:0 50%}
+.viz-grow-xr{transform-origin:100% 50%}
+.viz-grow-y{transform-origin:50% 100%;animation-name:viz-y}
+.viz-grow-yd{transform-origin:50% 0;animation-name:viz-y}
+.viz-l{animation:viz-draw .9s cubic-bezier(.3,.6,.3,1) .15s backwards}
+.viz-ends,.viz-mark,.viz-mark-text,.viz-drop,.viz-band{animation:viz-in .35s ease-out .95s backwards}
+.viz-value{animation:viz-in .3s ease-out .55s backwards}
+/* A chart that was redrawn by a slider changes at once. */
+.is-live .viz-bar,.is-live .viz-l,.is-live .viz-ends,.is-live .viz-mark,.is-live .viz-mark-text,.is-live .viz-drop,.is-live .viz-value{animation:none}
+html[data-capture] .slide *{animation:none!important}
+
+/* Details on hover and on keyboard focus */
+.viz-tip{position:absolute;z-index:6;max-width:312px;padding:9px 12px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);box-shadow:var(--shadow-pop);
+  font-size:13.5px;line-height:1.4;color:var(--ink-2);pointer-events:none}
+.viz-tip[hidden]{display:none}
+.viz-tip-head{display:block;margin-bottom:3px;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.viz-tip-row{display:flex;align-items:baseline;gap:7px}
+.viz-tip-key{flex:none;align-self:center;width:9px;height:9px;border-radius:2px;background:var(--c)}
+.viz-tip-v{font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.viz-tip-note{display:block;margin-top:5px;padding-top:5px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+[data-tip-v]{cursor:default}
+
+/* ---------- Facts: one number, one sentence ---------- */
+.fact-v{display:block;font-size:31px;line-height:1.08;font-weight:750;letter-spacing:-.022em;color:var(--ink)}
+.fact-v-l{font-size:50px;letter-spacing:-.03em}
+.fact-v.is-neg{color:var(--bad)}
+.facts li{padding-top:11px;border-top:1.5px solid var(--ink)}
+.facts li > span{display:block;margin-top:5px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.facts-col{display:grid;gap:24px;padding-top:38px}
+.facts-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:24px}
+
+/* ---------- 2. Market, 3. Businesses already pay ---------- */
+.cols-market{grid-template-columns:800px minmax(0,1fr);gap:40px}
+.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+
+/* ---------- 4. The gap ---------- */
+.gap{width:100%;margin-top:16px;table-layout:fixed}
+.gap th,.gap td{height:43px;padding:0 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.gap thead th{height:50px;padding-bottom:7px;border-bottom:1.5px solid var(--ink);font-weight:400;vertical-align:bottom}
+.gap thead b{display:block;font-size:14.5px;font-weight:700;line-height:1.2}
+.gap thead span{display:block;font-size:12px;line-height:1.3;color:var(--ink-3)}
+.gap .gap-need{width:356px;padding-left:0;text-align:left;font-size:13px;font-weight:700;color:var(--ink-3)}
+.gap tbody th{padding-left:0;text-align:left;font-size:16.5px;font-weight:600;line-height:1.25}
+.gap .gap-us{width:150px;background:var(--pen-tint);border-bottom-color:#CFD9F8}
+.gap thead .gap-us{border-radius:10px 10px 0 0;border-bottom-color:var(--ink)}
+.gap tbody tr:last-child th,.gap tbody tr:last-child td{border-bottom:0}
+.gap tbody tr:last-child .gap-us{border-radius:0 0 10px 10px}
+/* Yes, partly, not found, and planned: told apart by shape, not by colour alone. */
+.gm{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;vertical-align:middle}
+.gm .ico{width:13px;height:13px;stroke-width:3}
+.gm-y{background:var(--ink);color:#fff}
+.gm-p{background:linear-gradient(to right,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--ink)}
+.gm-n::before{content:"";width:10px;height:2px;border-radius:1px;background:var(--viz-mute)}
+.gm-us{border:2px dashed var(--pen);background:var(--paper);color:var(--pen)}
+.gm:hover,.gm:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.gap-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+.gap-key > span{display:inline-flex;align-items:center;gap:7px}
+.gap-key .gm{width:18px;height:18px;outline:0}
+.gap-key .gm .ico{width:11px;height:11px}
+.gap-key .gap-key-note{color:var(--ink-3)}
+
+/* ---------- 5. The need ---------- */
+.wafs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:22px}
+.wafs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-content:start;border-radius:6px;outline-offset:8px}
+.waf{display:grid;grid-template-columns:repeat(10,14px);gap:3px}
+.waf i{width:14px;height:14px;border-radius:3px;background:var(--line)}
+.waf i.on{background:var(--pen);animation:waf-on .25s ease-out backwards;animation-delay:calc(var(--i) * 9ms + 150ms)}
+@keyframes waf-on{from{background:var(--line)}}
+.waf-v{align-self:end;font-size:40px;line-height:.95;font-weight:750;letter-spacing:-.03em}
+.wafs p{grid-column:1 / -1;margin-top:12px;font-size:16.5px;line-height:1.38;font-weight:550}
+.wafs small{grid-column:1 / -1;display:flex;align-items:center;margin-top:5px;font-size:12.5px;color:var(--ink-3)}
+/* Our answer to the number above it, signed with the product's mark */
+.wafs .waf-fix{display:flex;align-items:flex-start;gap:9px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line);font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.waf-fix .logo-mark{width:19px;height:19px;margin-top:1px;border-radius:5px}
+.waf-fix .logo-mark .ico{width:12px;height:12px}
+.lost{display:grid;grid-template-columns:392px minmax(0,1fr);gap:9px 44px;align-items:center;margin-top:22px;padding-top:18px;border-top:1.5px solid var(--ink)}
+.lost p{grid-row:1 / 3;font-size:17px;line-height:1.42;color:var(--ink-2)}
+.lost p b{color:var(--ink)}
+/* One bar cut into parts. Two pixels of paper keep the parts apart. */
+.seg-bar{display:flex;gap:2px;height:36px}
+.seg-bar span{display:grid;place-items:center;min-width:0;background:var(--c);color:#fff;font-size:14.5px;font-weight:750;font-variant-numeric:tabular-nums;outline-offset:2px}
+.seg-bar span:first-child{border-radius:4px 0 0 4px}
+.seg-bar span:last-child{border-radius:0 4px 4px 0}
+.seg-bar .viz-low{color:var(--ink)}
+.seg-bar-s{height:18px}
+.seg-key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13.5px;color:var(--ink-2)}
+.seg-key li{display:inline-flex;align-items:center;gap:7px}
+.seg-key i{flex:none;width:11px;height:11px;border-radius:3px;background:var(--c)}
+
+/* ---------- 6. Who will buy ---------- */
+.cols-buyers{grid-template-columns:560px minmax(0,1fr);gap:48px}
+.firsts{margin-top:18px}
+.firsts h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.firsts ul{margin-top:8px;border-bottom:1px solid var(--line)}
+.firsts li{position:relative;padding:6px 0 6px 20px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.35;color:var(--ink-2)}
+.firsts li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:2px;background:var(--ink)}
+.onein{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;padding-top:8px}
+/* One dot for every firm in "1 in N". The marked one is the customer. */
+.dots{display:grid;grid-template-columns:repeat(var(--cols,20),9px);gap:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--viz-mute)}
+.dots i.on{position:relative;z-index:1;background:var(--pen);box-shadow:0 0 0 4px var(--mark)}
+.onein-text p{margin-top:8px;font-size:16.5px;line-height:1.42;color:var(--ink-2)}
+.onein-more{grid-column:1 / -1;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.42;color:var(--ink-2)}
+.onein-more b{color:var(--ink)}
+
+/* ---------- 7. What we offer: the sentence, what happens to it, what it is worth ---------- */
+.paths{margin-top:20px;border-bottom:1px solid var(--line)}
+.paths > li{display:grid;grid-template-columns:400px minmax(0,1fr) 296px;gap:36px;align-items:center;padding:19px 0;border-top:1px solid var(--line)}
+.paths > li:first-child{border-top:1.5px solid var(--ink)}
+.path-say .say blockquote{font-size:20px;line-height:1.4}
+.path-say .say figcaption{margin-top:6px}
+.path-steps{counter-reset:step}
+.path-steps li{counter-increment:step;position:relative;padding:3px 0 3px 32px;font-size:15.5px;line-height:1.35;color:var(--ink-2)}
+.path-steps li::before{content:counter(step);position:absolute;left:0;top:2px;display:grid;place-items:center;width:21px;height:21px;border:1.5px solid var(--ink);border-radius:50%;
+  font-size:12px;font-weight:750;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.path-steps li + li::after{content:"";position:absolute;left:10px;top:-4px;width:1.5px;height:6px;background:var(--ink)}
+.path-end b{display:block;font-size:19px;line-height:1.28;font-weight:750;text-wrap:balance}
+.path-end span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.path-end a:not(.fchip){flex-basis:100%;display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:13.5px;font-weight:650}
+.path-end a .ico{width:10px;height:10px}
+.path-foot{display:flex;align-items:center;gap:10px;margin-top:16px}
+.path-foot span{flex:1;font-size:15.5px;color:var(--ink-2)}
+
+/* ---------- 8 to 10. The three profit slides: numbers you can move ---------- */
+.cols-calc{grid-template-columns:392px minmax(0,1fr);gap:56px}
+.cols-earn{grid-template-columns:660px minmax(0,1fr);gap:48px}
+.cols-payback{grid-template-columns:850px minmax(0,1fr);gap:32px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{height:32px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-2);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.pick:hover{border-color:var(--ink-4);color:var(--ink)}
+.pick[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px}
+.seg .pick{height:26px;padding:0 11px;border:0;font-size:13px}
+.ctl{display:block;margin-top:13px}
+.ctl-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ctl-name{font-size:15px;font-weight:600}
+.ctl-val{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
+.ctl-hint{display:block;font-size:12.5px;line-height:1.35;color:var(--ink-3)}
+.ctl input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:1px 0 0;background:transparent;cursor:pointer}
+.ctl input[type=range]:focus-visible{outline:none}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--pen) var(--p,50%),var(--line) var(--p,50%))}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:2px solid var(--pen);border-radius:50%;background:var(--paper);box-shadow:0 1px 3px rgba(20,33,61,.28)}
+.ctl input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--pen-tint),0 0 0 5.5px var(--pen)}
+.ctl input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+.ctl input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--pen)}
+.ctl input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid var(--pen);border-radius:50%;background:var(--paper)}
+.ctl input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px var(--pen-tint),0 0 0 5.5px var(--pen)}
+.calc-note{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+
+.result-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.result-main{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.result-main > span:not(.tag){font-size:16px;font-weight:650;color:var(--ink-2)}
+.result-side{max-width:236px;padding-bottom:5px;font-size:15px;line-height:1.4;color:var(--ink-2);text-align:right;text-wrap:balance}
+.result-side b{font-weight:750;color:var(--ink);white-space:nowrap}
+.result-main .tag-est{align-self:center;margin:14px 0 0 6px}
+.viz-bare{margin-top:8px}
+.result-note{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink-2)}
+
+.sums{margin-top:16px;border-top:1.5px solid var(--ink)}
+.sums div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.sums dt{color:var(--ink-2)}
+.sums dd{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sums .sums-total{margin-top:-1px;padding:9px 0 0;border-top:1.5px solid var(--ink);border-bottom:0}
+.sums .sums-total dt{font-size:17px;font-weight:750;color:var(--ink)}
+.sums .sums-total dd{font-size:23px;font-weight:800;letter-spacing:-.015em}
+.sums .sums-total.is-neg dd{color:var(--bad)}
+
+.back{padding-top:38px}
+.back h3{font-size:22px;line-height:1.2;letter-spacing:-.012em}
+.back dl{margin-top:10px;border-top:1.5px solid var(--ink)}
+.back dl div{padding:8px 0 10px;border-bottom:1px solid var(--line)}
+.back dt{font-size:13.5px;font-weight:600;color:var(--ink-3)}
+.back dd{margin-top:1px;font-size:25px;line-height:1.15;font-weight:750;letter-spacing:-.02em}
+.back > p{margin-top:9px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+/* What we assumed ourselves: a dashed box, like the dashed tag */
+.assume{margin-top:14px;padding:11px 13px 12px;border:1.5px dashed var(--ink-4);border-radius:10px}
+.assume .tag-est{height:auto;padding:0;border:0;font-size:13px;font-weight:750;color:var(--ink)}
+.assume ul{margin-top:5px}
+.assume li{position:relative;padding:3px 0 3px 14px;font-size:13px;line-height:1.38;color:var(--ink-2)}
+.assume li::before{content:"";position:absolute;left:1px;top:10px;width:5px;height:5px;border-radius:1.5px;background:var(--ink-3)}
+.assume p{margin-top:5px;font-size:13px;line-height:1.48;color:var(--ink-2)}
+
+/* ---------- 11. Risks ---------- */
+.cols-risks{grid-template-columns:minmax(0,1fr) 330px;gap:44px;margin-top:26px}
+.risks{width:100%}
+.risks th,.risks td{padding:15px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.risks thead th{padding:0 0 7px;border-bottom:1.5px solid var(--ink);font-size:13.5px;font-weight:700;color:var(--ink-3)}
+.risks tbody th{width:39%;padding-right:28px;font-size:20px;font-weight:700;line-height:1.3;text-wrap:balance}
+.risks td{font-size:17.5px;line-height:1.45;color:var(--ink-2)}
 .sidebox{background:var(--desk);border-radius:12px;padding:18px 20px 18px}
-.sidebox h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
-.sidebox ul{margin-top:10px}
-.sidebox li{position:relative;padding:8px 0 8px 20px;border-top:1px solid var(--line);font-size:16.5px;line-height:1.35;font-weight:550;text-wrap:balance}
-.sidebox li::before{content:"";position:absolute;left:2px;top:16px;width:7px;height:7px;border-radius:2px;background:var(--ink)}
-.sidebox p{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--ink-3)}
+.sidebox h3{font-size:22px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.sidebox .seg-bar{margin-top:14px}
+.sidebox .seg-key{flex-direction:column;gap:7px;margin-top:11px;font-size:14.5px;line-height:1.35}
+.sidebox .seg-key li{display:block;position:relative;padding-left:19px}
+.sidebox .seg-key i{position:absolute;left:0;top:4px}
+.sidebox .seg-key b{color:var(--ink)}
+.sidebox h4{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);font-size:14.5px;font-weight:750;line-height:1.3}
+.gates{margin-top:5px}
+.gates li{position:relative;padding:4px 0 4px 16px;font-size:14px;line-height:1.36;color:var(--ink-2)}
+.gates li::before{content:"";position:absolute;left:1px;top:11px;width:6px;height:6px;border-radius:2px;background:var(--ink)}
+.sidebox p{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--ink-3)}
 
-/* ---------- 11. The three tiers. The deeper the tier, the darker it is. ---------- */
-.split-arch{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:36px;margin-top:24px}
-.dtier{display:grid;grid-template-columns:206px minmax(0,1fr);gap:20px;align-items:center;border:1.5px solid var(--ink);border-radius:12px;padding:14px 18px;background:var(--paper)}
-.dtier-application{background:var(--desk)}
-.dtier-data{background:var(--ink);color:#fff}
-.dtier header b{display:block;font-size:26px;line-height:1.16;letter-spacing:-.016em}
-.dtier header span{display:block;font-size:16.5px;line-height:1.35;color:var(--ink-3);margin-top:3px}
-.dtier-data header span{color:var(--side-mute)}
-.dtier ul{display:flex;flex-wrap:wrap;gap:7px}
-.dtier li{padding:5px 11px 6px;border-radius:7px;background:var(--desk);font-size:16px;font-weight:600;line-height:1.3}
-.dtier-application li{background:var(--paper)}
-.dtier-data li{background:var(--side-on)}
-.dlink{display:flex;align-items:center;justify-content:center;gap:14px;height:42px;font-size:15.5px;font-weight:600;color:var(--ink-2)}
-.dlink i{flex:none;width:1.5px;height:26px;background:var(--ink-3);position:relative}
-.dlink i::after{content:"";position:absolute;left:-3.25px;width:7px;height:7px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3)}
-.dlink i:first-child::after{bottom:0;transform:rotate(45deg)}
-.dlink i:last-child::after{top:0;transform:rotate(-135deg)}
-.sidebox dl{margin-top:10px}
-.sidebox dt{padding-top:11px;border-top:1px solid var(--line);font-size:18px;font-weight:750;line-height:1.3}
-.sidebox dd{padding:2px 0 12px;font-size:16px;line-height:1.42;color:var(--ink-2)}
-
-/* ---------- 13. Features by delivery stage ---------- */
-.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:28px;align-items:start}
-.fcols section{border-top:1.5px solid var(--ink)}
-.fcols header{display:grid;grid-template-columns:auto;gap:2px;padding:12px 0 12px}
-.fcols header .stage-mark{font-size:13.5px}
-.fcols header b{font-size:28px;line-height:1.15;letter-spacing:-.016em;margin-top:3px}
-.fcols header span:last-child{font-size:14.5px;color:var(--ink-3)}
-.fcols li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:18px;font-weight:600;line-height:1.25}
-.fcols li a{color:var(--ink)}
-.fcols li:last-child{border-bottom:1px solid var(--line)}
-.fcols p{margin-top:12px;font-size:15px;line-height:1.45;color:var(--ink-3)}
-.fcols li a:hover{color:var(--pen)}
-
-/* ---------- 14. Delivery stages ---------- */
-.split-stages{grid-template-columns:minmax(0,1fr) 318px;gap:44px;align-items:start;height:auto;margin-top:30px}
-.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:40px 40px auto 40px 40px;gap:6px 10px}
-.stair{display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);padding:13px 16px 14px;color:var(--ink)}
-a.stair:hover{background:var(--pen-tint);border-color:var(--pen);text-decoration:none}
-.stair-1{grid-column:1;grid-row:3 / 6}
-.stair-2{grid-column:2;grid-row:2 / 5}
-.stair-3{grid-column:3;grid-row:1 / 4}
-.stair-kicker .stage-mark{font-size:13.5px;color:var(--ink)}
-.stair b{font-size:22.5px;line-height:1.2;letter-spacing:-.016em;margin-top:3px}
-.stair-label{font-size:13.5px;color:var(--ink-3);line-height:1.35}
-.stair-goal{font-size:14.5px;line-height:1.4;color:var(--ink-2);margin-top:5px}
-.stair-count{margin-top:auto;padding-top:10px;font-size:13.5px;font-weight:700;color:var(--pen)}
-.stair-base{display:flex;align-items:center;padding:0 16px;border:1.5px dashed var(--ink-4);border-radius:10px;font-size:13.5px;font-weight:600;color:var(--ink-3);background:var(--desk)}
-.stair-base-21{grid-column:2;grid-row:5}
-.stair-base-32{grid-column:3;grid-row:4}
-.stair-base-31{grid-column:3;grid-row:5}
-.rail{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:10px;margin-top:18px;border-top:1.5px solid var(--ink)}
-.rail li{position:relative;padding:13px 0 0;font-size:14px;line-height:1.35;color:var(--ink-2)}
-.rail li::before{content:"";position:absolute;left:0;top:-6.5px;width:11px;height:11px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--paper)}
-.rail b{display:block;font-weight:750;font-size:15px;color:var(--ink);white-space:nowrap}
-.rail-1{grid-column:1}
-.rail-2{grid-column:2}
-.rail-3{grid-column:3 / 5}
-.rail-4{grid-column:5 / 7}
-.rail-5{display:none}
-.rail-3::before,.rail-4::before{left:-5.5px!important}
-
-/* ---------- 12. The six steps and the safeguards ---------- */
-.dflow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:30px}
-.dstep{position:relative;display:flex;flex-direction:column;border-radius:10px;padding:12px 14px 0;border:1.5px solid var(--line);background:var(--paper)}
-.dstep-ai{border:1.5px dashed var(--ink-3)}
-.dstep-person::before{content:"";position:absolute;inset:-1.5px;border:3px solid var(--ink);border-radius:10px;pointer-events:none}
-.dstep-n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:750;font-size:13.5px;font-variant-numeric:tabular-nums}
-.dstep b{font-size:26px;line-height:1.15;letter-spacing:-.014em;margin-top:10px}
-.dstep-who{font-size:15px;color:var(--ink-2);font-weight:600;margin-top:3px}
-.dstep-out{margin:16px -14px 0;padding:9px 14px 11px;border-top:1px solid var(--line);background:var(--desk);border-radius:0 0 9px 9px;font-size:14.5px;font-weight:700;line-height:1.25}
-.dstep-ai .dstep-out{border-top-style:dashed;border-top-color:var(--ink-4)}
-.dstep-out small{display:block;font-size:12.5px;font-weight:500;color:var(--ink-3)}
-.dstep:not(:last-child)::after{content:"";position:absolute;right:-10.5px;top:21px;width:8px;height:8px;border-top:1.5px solid var(--ink);border-right:1.5px solid var(--ink);transform:rotate(45deg)}
-.dzones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.dzone{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;font-size:14.5px;font-weight:650;line-height:1.3}
-.dzone .ico{width:16px;height:16px}
-.dzone-draft{border:1.5px dashed var(--ink-4);color:var(--ink-2)}
-.dzone-shared{background:var(--ok-tint);color:var(--ok)}
-.safe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
-.safe li{border-top:1.5px solid var(--ink);padding-top:12px}
-.safe b{font-size:24px;line-height:1.3;letter-spacing:-.012em}
-.safe p{font-size:16.5px;line-height:1.45;color:var(--ink-2);margin-top:6px}
-
-/* ---------- 15. Decision needed ---------- */
+/* ---------- 12. Decision needed ---------- */
 .slide-ask{background:var(--ink);color:#fff}
 .slide-ask .slide-foot{color:var(--side-mute)}
 .slide-ask .slide-brand{color:#fff}
+.slide-ask .parts a{color:var(--side-mute)}
+.slide-ask .parts a:hover,.slide-ask .parts .is-on a{color:#fff}
+.slide-ask .parts li + li::before{background:#4A5878}
 .ask-kicker{display:inline-block;font-size:15.5px;font-weight:750;color:var(--ink);background:var(--mark);padding:3px 10px;border-radius:5px}
 .ask-title{font-size:63px;line-height:1.05;letter-spacing:-.026em;max-width:1040px;margin-top:18px;text-wrap:balance}
 .ask-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
@@ -191,6 +348,16 @@ a.stair:hover{background:var(--pen-tint);border-color:var(--pen);text-decoration
 .ask-links{display:flex;gap:12px;margin-top:26px}
 .ask-links .btn{border-color:#fff}
 .ask-note{margin-top:16px;font-size:14px;color:var(--side-mute)}
+
+/* ---------- 13. Sources and estimates ---------- */
+.srcs{margin-top:14px;columns:2;column-gap:44px;font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+.srcs li{position:relative;break-inside:avoid;padding:0 0 5px 28px}
+.srcs li::before{content:counter(list-item);position:absolute;left:0;top:0;display:grid;place-items:center;min-width:18px;height:16px;padding:0 4px;border-radius:4px;background:var(--desk);
+  font-size:10.5px;font-weight:750;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.srcs b{font-weight:700;color:var(--ink)}
+.srcs a{font-weight:600;white-space:nowrap}
+.slide-sources .assume{margin-top:6px;padding:9px 13px 10px}
+.slide-sources .assume p{margin-top:3px;line-height:1.42}
 
 /* ---------- Controls ---------- */
 .deck-bar{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0C152B;color:#DCE2EE;font-size:13.5px;border-top:1px solid #25335B}
@@ -212,17 +379,19 @@ html.show-notes #deck-notes-btn{background:#25335B;color:#fff}
 :fullscreen .stage{bottom:0}
 html.show-notes:fullscreen .stage{bottom:138px}
 
-/* ---------- Without JavaScript: a scrolling page of slides ---------- */
+/* ---------- Without JavaScript: a scrolling page of slides. The sliders and switches need JavaScript, so they are left out. ---------- */
 html:not(.js),html:not(.js) body{height:auto}
 html:not(.js) body.deck{overflow:auto;padding-bottom:60px}
 html:not(.js) .stage{position:static;padding:16px 0 0}
 html:not(.js) .slide{position:relative;display:block;left:auto;top:auto;transform:none;margin:0 auto 16px;zoom:.98}
 html:not(.js) .db-nav,html:not(.js) .db-btn,html:not(.js) .db-progress{display:none}
+html:not(.js) .viz-toggle,html:not(.js) .picks,html:not(.js) .ctl input[type=range],html:not(.js) .seg .pick:not([aria-pressed="true"]),html:not(.js) .only-live{display:none}
+html:not(.js) .only-still{display:inline}
 @media (max-width:1300px){html:not(.js) .slide{zoom:.74}}
 @media (max-width:980px){html:not(.js) .slide{zoom:.5}}
 @media (max-width:680px){html:not(.js) .slide{zoom:.27}}
 
-/* ---------- Print: one slide per page ---------- */
+/* ---------- Print: one slide per page. The sliders are left out; their values stay. ---------- */
 @page{size:1280px 720px;margin:0}
 @media print{
   html,body{height:auto!important}
@@ -230,6 +399,9 @@ html:not(.js) .db-nav,html:not(.js) .db-btn,html:not(.js) .db-progress{display:n
   .stage{position:static}
   .slide{position:relative;display:block!important;left:auto;top:auto;transform:none!important;zoom:1!important;margin:0!important;break-after:page;break-inside:avoid}
   .slide:last-child{break-after:auto}
-  .deck-bar,.deck-notes{display:none!important}
-  .shot > a{box-shadow:none}
+  .slide *{animation:none!important;transition:none!important}
+  .deck-bar,.deck-notes,.viz-tip,.viz-cross,.viz-toggle,.picks,.ctl input[type=range],.seg .pick:not([aria-pressed="true"]),.only-live{display:none!important}
+  .only-still{display:inline}
+  .seg{padding:0;border:0}
+  .seg .pick{height:auto;padding:0;background:none;color:var(--ink-2)}
 }

@@ -1,6 +1,7 @@
 // Link check for the generated package (no dependencies):  node src/check.mjs
 // Every href and src must point at a file that exists, every #anchor must exist on its page,
 // and nothing may be loaded from the internet, so the package works offline from a folder.
+// A link that a reader can follow to another website (the sources of the presentation) is allowed, and listed.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -16,7 +17,7 @@ const ids = Object.fromEntries(pages.map(p => [p, new Set([...html[p].matchAll(/
 const decode = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
 
 const problems = [];
-const external = new Set();
+const outside = new Map();   // address of another website -> pages that link to it
 let links = 0, anchors = 0;
 
 for (const page of pages) {
@@ -26,11 +27,16 @@ for (const page of pages) {
     if (seen.has(m[1])) problems.push(`${page}: id "${m[1]}" is used more than once`);
     seen.add(m[1]);
   }
-  for (const m of html[page].matchAll(/\s(href|src)="([^"]*)"/g)) {
-    const raw = decode(m[2]);
-    if (!raw) { problems.push(`${page}: empty ${m[1]}`); continue; }
+  for (const [, tag, attr, value] of html[page].matchAll(/<([a-zA-Z][\w-]*)\b[^>]*?\s(href|src)="([^"]*)"/g)) {
+    const raw = decode(value);
+    if (!raw) { problems.push(`${page}: empty ${attr}`); continue; }
     if (/^(data:|mailto:|tel:)/.test(raw)) continue;
-    if (/^(https?:)?\/\//.test(raw)) { external.add(`${page}: ${raw}`); continue; }
+    if (/^(https?:)?\/\//.test(raw)) {
+      // Following a link is the reader's choice. A style sheet, script, image or font from another website is not.
+      if (tag.toLowerCase() === 'a' && attr === 'href') outside.set(raw, [...(outside.get(raw) || []), page]);
+      else problems.push(`${page}: <${tag}> loads ${raw} from the internet`);
+      continue;
+    }
     links++;
     const [beforeHash, hash = ''] = raw.split('#');
     const file = beforeHash.split('?')[0];
@@ -50,7 +56,7 @@ for (const css of styles) {
   for (const m of text.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) {
     const raw = m[1];
     if (raw.startsWith('data:')) continue;
-    if (/^(https?:)?\/\//.test(raw)) { external.add(`${css}: ${raw}`); continue; }
+    if (/^(https?:)?\/\//.test(raw)) { problems.push(`${css}: url(${raw}) is loaded from the internet`); continue; }
     links++;
     const target = path.posix.normalize(path.posix.join(path.posix.dirname(css), raw.split(/[?#]/)[0]));
     if (!fs.existsSync(path.join(ROOT, target))) problems.push(`${css}: url(${raw}) (file not found: ${target})`);
@@ -58,7 +64,12 @@ for (const css of styles) {
 }
 
 console.log(`Checked ${pages.length} pages and ${styles.length} style sheets: ${links} links, ${anchors} of them to an anchor.`);
-if (external.size) { console.log(`\nLoaded from or linked to the internet (${external.size}):`); for (const e of external) console.log('  ' + e); }
+if (!problems.some(p => p.includes('from the internet'))) console.log('Nothing is loaded from the internet.');
+if (outside.size) {
+  const from = [...new Set([...outside.values()].flat())];
+  console.log(`${outside.size} links lead to other websites, from ${from.join(', ')}.`);
+  if (process.argv.includes('--links')) for (const url of outside.keys()) console.log('  ' + url);
+}
 if (problems.length) {
   console.log(`\n${problems.length} problem${problems.length === 1 ? '' : 's'}:`);
   for (const p of problems) console.log('  ' + p);

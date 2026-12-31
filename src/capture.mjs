@@ -210,7 +210,8 @@ async function deck(b) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await b.goto(fileUrl('presentation.html'));
   await b.page('Emulation.setEmulatedMedia', { media: 'print' });
-  await b.evaluate(`(function(){document.title=${JSON.stringify('Presentation | ' + meta.product)};document.querySelectorAll('a[href]').forEach(function(a){a.removeAttribute('href');});return true;})()`);
+  // Links to other pages of the package would be written as file paths of this computer, so they go. Links to the sources stay.
+  await b.evaluate(`(function(){document.title=${JSON.stringify('Presentation | ' + meta.product)};document.querySelectorAll('a[href]').forEach(function(a){if(!/^https?:/.test(a.getAttribute('href')))a.removeAttribute('href');});return true;})()`);
   const { data } = await b.page('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
   const buf = Buffer.from(data, 'base64');
   fs.writeFileSync(out, buf);
